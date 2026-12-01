@@ -39,10 +39,11 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--repo", required=True, type=Path)
     p.add_argument("--stage", choices=("tests", "reviews"), required=True)
+    p.add_argument("--out-dir", type=Path, default=OUT, help="checkpoint directory, empty for a fresh replication")
     args = p.parse_args()
     manifest = load(ROOT / "fixtures/cases.json")
     for c in manifest["cases"]:
-        d = OUT / c["id"]
+        d = args.out_dir.resolve() / c["id"]
         d.mkdir(parents=True, exist_ok=True)
         refs = ["--repo", args.repo.resolve(), "--base", manifest["base"], "--head", c["head"]]
         run = d / "run"

@@ -52,13 +52,14 @@ def collect(case, base, label, root):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--runs", type=Path, default=ROOT / "evaluation/runs")
     args = parser.parse_args()
     registry = load(ROOT / "fixtures/cases.json")
     labels = load(ROOT / "fixtures/initial-labels.json")
     rows, missing = [], {}
     for case in registry["cases"]:
         try:
-            rows.append(collect(case, registry["base"], labels[case["id"]]["initial"], ROOT / "evaluation/runs"))
+            rows.append(collect(case, registry["base"], labels[case["id"]]["initial"], args.runs))
         except (OSError, KeyError, ValueError, TypeError) as exc:
             missing[case["id"]] = str(exc)
     analysis = {}
