@@ -1,0 +1,85 @@
+[
+  {
+    "case": "directory",
+    "tool": "validate_document",
+    "expected_code": "INTERNAL_ERROR",
+    "passed": false,
+    "is_error": true,
+    "content_types": [
+      "text"
+    ],
+    "response_text": "Error executing tool validate_document"
+  },
+  {
+    "case": "missing-pdf",
+    "tool": "render_pages",
+    "expected_code": "FILE_NOT_FOUND",
+    "passed": false,
+    "is_error": false,
+    "content_types": [
+      "text"
+    ],
+    "response_text": "{\"ok\":false,\"error\":{\"code\":\"FILE_NOT_FOUND\",\"message\":\"<fixture>\\\\missing.pdf does not exist\"}}"
+  },
+  {
+    "case": "encoding",
+    "tool": "validate_document",
+    "expected_code": "ENCODING_NOT_UTF8",
+    "passed": true,
+    "is_error": false,
+    "content_types": [
+      "text"
+    ],
+    "response_text": "{\"ok\":false,\"error\":{\"code\":\"ENCODING_NOT_UTF8\",\"message\":\"<fixture>\\\\invalid.md is not valid UTF-8 ('utf-8' codec can't decode byte 0xff in position 0: invalid start byte)\"}}"
+  }
+]
+
+Tool 'validate_document' raised an unexpected exception
+Traceback (most recent call last):
+  File "<snapshot>\.venv\Lib\site-packages\mcp\server\mcpserver\tools\base.py", line 179, in run
+    result = await self.fn_metadata.call_fn(self.fn, self.is_async, validated, pass_directly)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<snapshot>\.venv\Lib\site-packages\mcp\server\mcpserver\utilities\func_metadata.py", line 164, in call_fn
+    return await anyio.to_thread.run_sync(functools.partial(fn, **kwargs))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<snapshot>\.venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<snapshot>\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "<snapshot>\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<snapshot>\src\typeset_mcp\server.py", line 46, in wrapped
+    return json_text({"ok": True, **function(*args, **kwargs)})
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<snapshot>\src\typeset_mcp\server.py", line 66, in validate_document
+    return {"document": str(resolve(path)), **validate_markdown(resolve(path))}
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<snapshot>\src\typeset_mcp\mdlint.py", line 109, in validate_markdown
+    text = path.read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lhh\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lhh\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: 'C:\\Users\\lhh\\AppData\\Local\\Temp\\tmpmb66febc'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<snapshot>\.venv\Lib\site-packages\mcp\server\mcpserver\server.py", line 442, in _handle_call_tool
+    return await self.call_tool(params.name, params.arguments or {}, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<snapshot>\.venv\Lib\site-packages\mcp\server\mcpserver\server.py", line 548, in call_tool
+    return await self._tool_manager.call_tool(name, arguments, context, convert_result=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<snapshot>\.venv\Lib\site-packages\mcp\server\mcpserver\tools\tool_manager.py", line 87, in call_tool
+    return await tool.run(arguments, context, convert_result=convert_result)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<snapshot>\.venv\Lib\site-packages\mcp\server\mcpserver\tools\base.py", line 213, in run
+    raise UnexpectedToolError(f"Error executing tool {self.name}") from exc
+mcp.server.mcpserver.exceptions.UnexpectedToolError: Error executing tool validate_document

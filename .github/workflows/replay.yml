@@ -1,0 +1,39 @@
+name: Development contract check
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      sample:
+        description: Development change to check
+        type: choice
+        options: ['01', '02', '03', '04', '05', '06', '07', '08']
+        default: '01'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    env:
+      SAMPLE: ${{ inputs.sample || '01' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: '0.13.10'
+          enable-cache: false
+      - run: python scripts/prepare.py .work/subject.git
+      - run: python scripts/replay.py --repo .work/subject.git --base baseline --head "hci-sample-$env:SAMPLE" --out evidence/ci
+      - if: always() && hashFiles('evidence/ci/result.json') != ''
+        run: python scripts/review_packet.py --repo .work/subject.git --base baseline --head "hci-sample-$env:SAMPLE" --result evidence/ci/result.json --out evidence/ci/reviewer-input.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: contract-check-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/ci
+          if-no-files-found: error

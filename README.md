@@ -6,10 +6,36 @@
 
 研究问题是：在同一批代码变更上，增加 Agent 审查和可执行的接口契约检查，能发现多少原流程漏掉的错误处理回归，又增加多少误阻和人工复核成本？
 
-主实验使用 [typeset-mcp](https://github.com/lhh010/typeset-mcp)。例如，客户端调用 `render_pages` 打开不存在的 PDF 时，需要能从响应中读取错误码和空的 `pages` 列表。已有的测试探针和历史复现记录位于上游的[固定提交](https://github.com/lhh010/typeset-mcp/tree/63f379bb89a01dde8008653faf3850e9610ea481/course)。
+主实验使用组员维护、计划开源的 [typeset-mcp](https://github.com/lhh010/typeset-mcp)。例如，客户端调用 `render_pages` 打开不存在的 PDF 时，需要能从响应中读取错误码和空的 `pages` 列表。已有的测试探针和历史复现记录位于上游的[固定提交](https://github.com/lhh010/typeset-mcp/tree/63f379bb89a01dde8008653faf3850e9610ea481/course)。
 
 计划用相同的至少 12 个独立变更对比现有流程与改进流程，覆盖至少 6 个应通过和 6 个应阻断样例。提前留出至少 4 个检验样例，两类各至少 2 个，规则冻结后启用。记录每次判断对应的提交、证据和耗时，比较漏放率、误阻率、中位检查耗时及人工复核比例。
 
 ## 跨仓库验证
 
 其他仓库用于回答一个问题：换一个项目后，哪些审查规则和证据检查可以复用，哪些依赖该项目自己的接口约定？后续按真实缺陷和可复现性选择仓库，固定提交，并单独报告迁移案例的结果。
+
+## 复跑开发样例
+
+需要 Git、Python 3.12 和 uv。首次运行需要下载锁定的 Python 依赖。课程仓库包含固定上游版本的 Git 对象和独立变更包，复跑开发样例可直接从这里开始。以下命令在仓库根目录执行。
+
+```sh
+python -X utf8 scripts/prepare.py .work/subject.git
+python -X utf8 scripts/replay.py --repo .work/subject.git --base baseline --head hci-sample-01 --out .work/run-01
+python -X utf8 scripts/replay.py --repo .work/subject.git --base baseline --head hci-sample-05 --out .work/run-05
+python -X utf8 scripts/review_packet.py --repo .work/subject.git --base baseline --head hci-sample-05 --result .work/run-05/result.json --out .work/review-05.json
+```
+
+样例 01 调整诊断措辞，自动检查退出码为 0。样例 05 将编码错误映射为文件缺失，退出码为 1。退出码 2 表示基础设施异常。每次使用新的输出目录以保留先前的记录。输出包括安装日志、完整 unittest 日志、原始 stdio 响应和带提交号的判断。`review_packet.py` 会拒绝复用其他提交的测试结果。
+
+## 预实验记录
+
+| 目标 | 原有测试 | stdio 探针 |
+| --- | --- | --- |
+| [历史坏版 e37622f](evidence/pilot/before/result.json) | 64 项通过 | 拦下目录输入和缺失 PDF 两种错误响应 |
+| [历史修复 7aa504a](evidence/pilot/after/result.json) | 69 项通过 | 三项通过 |
+| [开发样例 01](evidence/pilot/dev01/result.json) | 84 项通过 | 三项通过 |
+| [开发样例 05](evidence/pilot/dev05/result.json) | 84 项通过 | 拦下无效 UTF-8 的错误码回归 |
+
+这四次运行记录了原有测试和附加探针的表现。Agent 与人工判断均标为待办；正式评测需先完成独立标注复核，再冻结规则。四个留出提交存放于单独的 bundle，默认复跑命令仅展开八个开发样例。
+
+[实验协议](protocol.md) · [样例 SHA 与分组](fixtures/cases.json) · [Agent 审查规则](review.md) · [GitHub Actions 开发样例检查](.github/workflows/replay.yml)
