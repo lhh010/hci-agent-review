@@ -38,4 +38,8 @@ python -X utf8 scripts/review_packet.py --repo .work/subject.git --base baseline
 
 这四次运行记录了原有测试和附加探针的表现。Agent 与人工判断均标为待办；正式评测需先完成独立标注复核，再冻结规则。四个留出提交存放于单独的 bundle，默认复跑命令仅展开八个开发样例。
 
+两个开发变更已在 GitHub 托管的 Windows runner 独立复验。样例 01 的 84 个原有测试和探针均通过。[CI 运行](https://github.com/lhh010/hci-agent-review/actions/runs/46707766062) · [结果与提交号](evidence/ci/dev01/result.json)
+
+样例 05 的 84 个原有测试全部通过。探针收到 `FILE_NOT_FOUND`，预期为 `ENCODING_NOT_UTF8`，因此检查以失败状态结束并归档证据。[CI 运行](https://github.com/lhh010/hci-agent-review/actions/runs/46707861514) · [结果与提交号](evidence/ci/dev05/result.json)
+
 [实验协议](protocol.md) · [样例 SHA 与分组](fixtures/cases.json) · [Agent 审查规则](review.md) · [GitHub Actions 开发样例检查](.github/workflows/replay.yml)
