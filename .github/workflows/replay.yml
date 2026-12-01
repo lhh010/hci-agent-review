@@ -1,24 +1,59 @@
-name: Development contract check
+name: Course review gate
 on:
   pull_request:
   workflow_dispatch:
     inputs:
       sample:
-        description: Development change to check
+        description: Development change
         type: choice
-        options: ['01', '02', '03', '04', '05', '06', '07', '08']
+        options: ['01','02','03','04','05','06','07','08']
         default: '01'
+      human_decision:
+        description: Maintainer decision for the specified subject commits
+        type: choice
+        options: [pending, approve, reject]
+        default: pending
+      reviewed_base:
+        description: Full subject base SHA for a human decision
+      reviewed_head:
+        description: Full subject head SHA for a human decision
+      reason:
+        description: Reason for the maintainer decision
 permissions:
   contents: read
 jobs:
-  replay:
-    runs-on: windows-latest
-    timeout-minutes: 15
-    env:
-      SAMPLE: ${{ inputs.sample || '01' }}
+  framework:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.targets.outputs.matrix }}
     steps:
       - uses: actions/checkout@v4
         with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+      - id: targets
+        run: python scripts/ci_targets.py
+  subject:
+    needs: framework
+    if: needs.framework.outputs.matrix != '[]'
+    runs-on: windows-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        target: ${{ fromJSON(needs.framework.outputs.matrix) }}
+    env:
+      SAMPLE: ${{ matrix.target.sample }}
+      SUBJECT_BASE: ${{ matrix.target.base }}
+      SUBJECT_HEAD: ${{ matrix.target.head }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -28,12 +63,14 @@ jobs:
           version: '0.13.10'
           enable-cache: false
       - run: python scripts/prepare.py .work/subject.git
-      - run: python scripts/replay.py --repo .work/subject.git --base baseline --head "hci-sample-$env:SAMPLE" --out evidence/ci
-      - if: always() && hashFiles('evidence/ci/result.json') != ''
-        run: python scripts/review_packet.py --repo .work/subject.git --base baseline --head "hci-sample-$env:SAMPLE" --result evidence/ci/result.json --out evidence/ci/reviewer-input.json
+      - run: python scripts/replay.py --repo .work/subject.git --base $env:SUBJECT_BASE --head $env:SUBJECT_HEAD --out .work/live
+        continue-on-error: true
+      - name: Enforce final decision
+        run: python scripts/gate.py --repo .work/subject.git --base $env:SUBJECT_BASE --head $env:SUBJECT_HEAD --submission "submissions/dev$env:SAMPLE" --run .work/live --out .work/live/final.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: contract-check-${{ github.run_id }}-${{ github.run_attempt }}
-          path: evidence/ci
+          name: decision-${{ matrix.target.sample }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .work/live
+          include-hidden-files: true
           if-no-files-found: error

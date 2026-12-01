@@ -70,6 +70,7 @@ def main():
                 log = log.replace(prefix, "<snapshot>")
             (out / (stage + ".log")).write_text(log, encoding="utf-8")
             report[stage] = dict(exit_code=code, seconds=seconds, log=stage + ".log",
+                                 log_sha256=digest(log.encode("utf-8")),
                                  command=[str(s).replace(str(snapshot), "<snapshot>").replace(str(ROOT), "<course>")
                                           for s in command])
             return code, stdout, stderr
