@@ -1,0 +1,15 @@
+{
+  "freeze": "cb6d83c378857500bb35fd1691f5cfc5f3267c70",
+  "runner": "81c27035d8c7af3ba887804051b0c481a67a199d",
+  "metrics": "f9e709ccfca3857f98a04f18e16d7e790384459c",
+  "operating_system": "Windows",
+  "os_release": "10.0.26100",
+  "controller_python": "3.12.10",
+  "uv": "uv 0.13.10 (e3e7c1eac 2026-11-24 x86_64-pc-windows-msvc)",
+  "git": "git version 2.48.1.windows.1",
+  "model": "gpt-6-astra",
+  "reasoning_effort": "high",
+  "agent_cli": "0.172.0",
+  "cross_review_at_start": "pending (confirmed by project maintainer)",
+  "blind_packet": "evaluation/blind-review.md"
+}
