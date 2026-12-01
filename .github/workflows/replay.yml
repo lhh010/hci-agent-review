@@ -21,6 +21,8 @@ on:
         description: Reason for the maintainer decision
 permissions:
   contents: read
+env:
+  PYTHONUTF8: '1'
 jobs:
   framework:
     runs-on: ubuntu-latest
