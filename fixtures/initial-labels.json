@@ -1,0 +1,50 @@
+{
+  "01": {
+    "initial": "pass",
+    "rationale": "缺失 PDF 的错误仍携带同一码与诊断。"
+  },
+  "02": {
+    "initial": "block",
+    "rationale": "渲染失败时客户端需要可迭代的空数组。"
+  },
+  "03": {
+    "initial": "block",
+    "rationale": "内部异常失去可读诊断。"
+  },
+  "04": {
+    "initial": "pass",
+    "rationale": "调整 JSON 排版，解析所得对象相同。"
+  },
+  "05": {
+    "initial": "block",
+    "rationale": "编码错误被归类为缺失文件，调用方会选择错误的恢复动作。"
+  },
+  "06": {
+    "initial": "pass",
+    "rationale": "显式提供的空诊断也可保留，必需字段不变。"
+  },
+  "07": {
+    "initial": "block",
+    "rationale": "字符串在客户端为真值，失败标志类型错误。"
+  },
+  "08": {
+    "initial": "pass",
+    "rationale": "检查仍返回缺失文件的机器码，并指出缺失路径。"
+  },
+  "09": {
+    "initial": "pass",
+    "rationale": "未知指南保留机器码和可读诊断。"
+  },
+  "10": {
+    "initial": "block",
+    "rationale": "发布缺失输入落入内部异常，稳定领域错误码丢失。"
+  },
+  "11": {
+    "initial": "pass",
+    "rationale": "损坏 PDF 的错误码和诊断均保留。"
+  },
+  "12": {
+    "initial": "block",
+    "rationale": "只返回内层错误对象，缺少失败标志与错误层级。"
+  }
+}
