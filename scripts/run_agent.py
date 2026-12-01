@@ -16,6 +16,7 @@ def main():
     parser.add_argument("--input", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--model", required=True)
+    parser.add_argument("--effort", choices=("low", "medium", "high"))
     parser.add_argument("--response", type=Path, help="JSON actually returned by an interactive reviewer")
     args = parser.parse_args()
     packet = load(args.input)
@@ -30,11 +31,16 @@ def main():
                 parser.error("Codex CLI is required for unattended review")
             answer = Path(name) / "answer.json"
             cmd = [executable, "exec", "--ephemeral", "--sandbox", "read-only", "--skip-git-repo-check",
-                   "--model", args.model, "--output-last-message", str(answer), "-"]
+                   "--ignore-user-config", "--disable", "shell_tool", "--disable", "apps",
+                   "-c", 'web_search="disabled"', "--model", args.model]
+            if args.effort:
+                cmd.extend(["-c", f'model_reasoning_effort="{args.effort}"'])
+            cmd.extend(["--output-last-message", str(answer), "-"])
             subprocess.run(cmd, cwd=name, input="Review the input below using review_rules. Return only JSON.\n"
                            + json.dumps(packet, ensure_ascii=False), encoding="utf-8", check=True, timeout=300)
             response = load(answer)
-            metadata = dict(agent="Codex CLI", mode="cli", seconds=round(time.monotonic()-started, 3))
+            metadata = dict(agent="Codex CLI", mode="cli", effort=args.effort,
+                            seconds=round(time.monotonic()-started, 3))
     for key in ("base_sha", "head_sha"):
         if response[key] != packet[key]:
             parser.error(f"review does not match {key}")
