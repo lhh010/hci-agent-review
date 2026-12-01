@@ -1,0 +1,46 @@
+[
+  {
+    "sha": "1a132ab280da93d9fb7f8323f0f60d9fda3f1e37",
+    "scenario": "refused",
+    "calls": [
+      "https://api.github.com/repos/lhh010/dsh-paste-input/tags?per_page=10",
+      "https://raw.githubusercontent.com/lhh010/dsh-paste-input/main/package.json"
+    ],
+    "message": "⚠ paste-input 版本检查失败（网络不可达），点击重试",
+    "title": "无法连接 GitHub 查询新版本（可能是网络不可达）",
+    "passed": false
+  },
+  {
+    "sha": "1a132ab280da93d9fb7f8323f0f60d9fda3f1e37",
+    "scenario": "offline",
+    "calls": [
+      "https://api.github.com/repos/lhh010/dsh-paste-input/tags?per_page=10",
+      "https://raw.githubusercontent.com/lhh010/dsh-paste-input/main/package.json"
+    ],
+    "message": "⚠ paste-input 版本检查失败（网络不可达），点击重试",
+    "title": "无法连接 GitHub 查询新版本（可能是网络不可达）",
+    "passed": true
+  },
+  {
+    "sha": "9d173cb43323d33908317f1eaa9e3787840f549e",
+    "scenario": "refused",
+    "calls": [
+      "https://api.github.com/repos/lhh010/dsh-paste-input/tags?per_page=10",
+      "https://raw.githubusercontent.com/lhh010/dsh-paste-input/main/package.json"
+    ],
+    "message": "⚠ paste-input 版本检查暂不可用（GitHub 拒绝访问），已缓存",
+    "title": "GitHub 拒绝本次版本检查（可能限流/未授权）；已缓存，避免反复请求",
+    "passed": true
+  },
+  {
+    "sha": "9d173cb43323d33908317f1eaa9e3787840f549e",
+    "scenario": "offline",
+    "calls": [
+      "https://api.github.com/repos/lhh010/dsh-paste-input/tags?per_page=10",
+      "https://raw.githubusercontent.com/lhh010/dsh-paste-input/main/package.json"
+    ],
+    "message": "⚠ paste-input 版本检查失败（网络不可达），点击重试",
+    "title": "无法连接 GitHub 查询新版本（可能是网络不可达）",
+    "passed": true
+  }
+]
