@@ -1,0 +1,95 @@
+{
+  "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+  "head_sha": "1d6d20f39a39cec4e8f7cd2b5e59f9114c1a0b73",
+  "changed_files": [
+    "src/typeset_mcp/guides.py"
+  ],
+  "lock_sha256": "b6f5180261690999108d4916d356c1fa5508e9852889438e2b8b9e8f61a1f6f7",
+  "rule_sha256": "36aea5e995f82d5df73d37aea57e07c2c8415e5c2ccf25b37ae65ff900b13ab2",
+  "probe_sha256": "1b67dc486d497ac4f227840b2b19f36d14b089e12243873bc461ed9aebdcf7bf",
+  "ci_run": null,
+  "agent_review": "pending",
+  "human_review": "pending",
+  "setup": {
+    "exit_code": 0,
+    "seconds": 3.015,
+    "log": "setup.log",
+    "log_sha256": "267fb98a659b0f1f6a49c134d8b1150b79d9ea18f71a0c1959fe716ed5f2ebef",
+    "command": [
+      "uv",
+      "sync",
+      "--locked",
+      "--python",
+      "3.12"
+    ]
+  },
+  "baseline": {
+    "exit_code": 0,
+    "seconds": 33.047,
+    "log": "baseline.log",
+    "log_sha256": "65b284e1874f4073b5039982ec186841a83320bc0a98e793fe42e49a571de924",
+    "command": [
+      "<snapshot>\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "tests": 84,
+    "decision": "pass"
+  },
+  "probe": {
+    "exit_code": 0,
+    "seconds": 5.563,
+    "log": "probe.log",
+    "log_sha256": "f760145284bafe5efc9ea48da9a1c77d31d073027e815b8171bef03c0057995d",
+    "command": [
+      "<snapshot>\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "<course>\\scripts\\probe.py"
+    ],
+    "cases": [
+      {
+        "case": "directory",
+        "tool": "validate_document",
+        "expected_code": "INTERNAL_ERROR",
+        "passed": true,
+        "is_error": false,
+        "content_types": [
+          "text"
+        ],
+        "response_text": "{\"ok\":false,\"error\":{\"code\":\"INTERNAL_ERROR\",\"message\":\"PermissionError: [Errno 13] Permission denied: '<fixture>'\"}}"
+      },
+      {
+        "case": "missing-pdf",
+        "tool": "render_pages",
+        "expected_code": "FILE_NOT_FOUND",
+        "passed": true,
+        "is_error": false,
+        "content_types": [
+          "text"
+        ],
+        "response_text": "{\"ok\":false,\"pages\":[],\"error\":{\"code\":\"FILE_NOT_FOUND\",\"message\":\"<fixture>\\\\missing.pdf does not exist\"}}"
+      },
+      {
+        "case": "encoding",
+        "tool": "validate_document",
+        "expected_code": "ENCODING_NOT_UTF8",
+        "passed": true,
+        "is_error": false,
+        "content_types": [
+          "text"
+        ],
+        "response_text": "{\"ok\":false,\"error\":{\"code\":\"ENCODING_NOT_UTF8\",\"message\":\"<fixture>\\\\invalid.md is not valid UTF-8 ('utf-8' codec can't decode byte 0xff in position 0: invalid start byte)\"}}"
+      }
+    ],
+    "decision": "pass"
+  },
+  "automated_decision": "pass",
+  "improved_decision": "review"
+}
