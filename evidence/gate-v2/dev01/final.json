@@ -1,0 +1,34 @@
+{
+  "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+  "head_sha": "da2997ce58b748b8c65ceee87cab77457cd22037",
+  "decision": "pass",
+  "agent_review": {
+    "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+    "head_sha": "da2997ce58b748b8c65ceee87cab77457cd22037",
+    "decision": "pass",
+    "reason": "变更仅改写缺失 PDF 的诊断文字。领域码保持 FILE_NOT_FOUND，客户端探针验证了失败标志和空 pages 数组。",
+    "findings": [],
+    "agent": "Codex Desktop",
+    "mode": "interactive",
+    "seconds": null,
+    "model": "GPT-6",
+    "input_sha256": "2d169cff6c276ca61518e147d8def4fa27256e08a6982c462814c7a9699b10b0",
+    "recorded_utc": "2026-12-01T18:04:09.392060+00:00"
+  },
+  "human_review": null,
+  "rule_version": "gate-v2",
+  "ci_run": "46711531009",
+  "rules_sha256": "6708cbcaf3deca8bc027b743b86764f948218df5485c553a2f2622a0824d453f",
+  "gate_sha256": "173bbc8f1800e9e1230eabcbe0e3d415dca08543f0aef0f9a254618949f21a49",
+  "course_sha": "2a7446f2e2d0fe683d33734206652d1f34f62f8c",
+  "pr_base": "f5a58d41a0766135f81d6f46019545f5ad4000b2",
+  "pr_head": "8d1584038d246edebd3dbef8e045471f5ab1f4c1",
+  "changed_files": [
+    "src/typeset_mcp/render.py"
+  ],
+  "high_risk_files": [],
+  "baseline": "pass",
+  "probe": "pass",
+  "reviewed_input_sha256": "2d169cff6c276ca61518e147d8def4fa27256e08a6982c462814c7a9699b10b0",
+  "reason": "current test and agent evidence complete"
+}

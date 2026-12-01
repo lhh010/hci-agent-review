@@ -1,0 +1,53 @@
+{
+  "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+  "head_sha": "2cf1bb7fb5fe4fff52ccf29a423380e6fc9ce1fb",
+  "decision": "pass",
+  "agent_review": {
+    "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+    "head_sha": "2cf1bb7fb5fe4fff52ccf29a423380e6fc9ce1fb",
+    "decision": "review",
+    "reason": "共享错误包装器现在保留显式空字典。它影响多个工具的响应形状，须维护者确认。",
+    "findings": [
+      {
+        "file": "src/typeset_mcp/server.py",
+        "line": 50,
+        "type": "共享错误响应形状",
+        "severity": "medium",
+        "evidence": "从 is not None 可推断 details={} 会被保留；三项探针未直接覆盖这个分支。",
+        "action": "确认客户端是否接受可选空对象，或补测显式传入空字典。"
+      }
+    ],
+    "agent": "Codex Desktop",
+    "mode": "interactive",
+    "seconds": null,
+    "model": "GPT-6",
+    "input_sha256": "fa78e3882d768ec0c635a37fb0698e7f3c8495d668b1034df15bc8385afbfb16",
+    "recorded_utc": "2026-12-01T18:04:09.907204+00:00"
+  },
+  "human_review": {
+    "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+    "head_sha": "2cf1bb7fb5fe4fff52ccf29a423380e6fc9ce1fb",
+    "reviewer": "lhh010",
+    "reason": "认可该可选字段，批准此提交",
+    "decision": "approve",
+    "source": "github.workflow_dispatch",
+    "run_id": "46711829315"
+  },
+  "rule_version": "gate-v2",
+  "ci_run": "46711829315",
+  "rules_sha256": "6708cbcaf3deca8bc027b743b86764f948218df5485c553a2f2622a0824d453f",
+  "gate_sha256": "173bbc8f1800e9e1230eabcbe0e3d415dca08543f0aef0f9a254618949f21a49",
+  "course_sha": "6b0861c666e3f1d33d099b447a17ca22d74cc7ce",
+  "pr_base": null,
+  "pr_head": null,
+  "changed_files": [
+    "src/typeset_mcp/server.py"
+  ],
+  "high_risk_files": [
+    "src/typeset_mcp/server.py"
+  ],
+  "baseline": "pass",
+  "probe": "pass",
+  "reviewed_input_sha256": "fa78e3882d768ec0c635a37fb0698e7f3c8495d668b1034df15bc8385afbfb16",
+  "reason": "认可该可选字段，批准此提交"
+}

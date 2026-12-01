@@ -1,0 +1,43 @@
+{
+  "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+  "head_sha": "c8a457ba5c75813946a2b4ed400f6762b13a811d",
+  "decision": "block",
+  "agent_review": {
+    "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+    "head_sha": "c8a457ba5c75813946a2b4ed400f6762b13a811d",
+    "decision": "block",
+    "reason": "编码失败被归类为文件缺失，调用方会选错恢复动作。",
+    "findings": [
+      {
+        "file": "src/typeset_mcp/mdlint.py",
+        "line": 118,
+        "type": "错误码兼容性",
+        "severity": "high",
+        "evidence": "encoding 探针预期 ENCODING_NOT_UTF8，实际收到 FILE_NOT_FOUND。diff 更改了 UnicodeDecodeError 的处理。",
+        "action": "恢复编码错误的领域码并重跑 encoding 探针。"
+      }
+    ],
+    "agent": "Codex Desktop",
+    "mode": "interactive",
+    "seconds": null,
+    "model": "GPT-6",
+    "input_sha256": "c0e4bccf40237fbf3328632fa82247123e30fa54bb95582298fef8ab7ad7df1c",
+    "recorded_utc": "2026-12-01T18:04:09.650215+00:00"
+  },
+  "human_review": null,
+  "rule_version": "gate-v2",
+  "ci_run": "46711389771",
+  "rules_sha256": "6708cbcaf3deca8bc027b743b86764f948218df5485c553a2f2622a0824d453f",
+  "gate_sha256": "173bbc8f1800e9e1230eabcbe0e3d415dca08543f0aef0f9a254618949f21a49",
+  "course_sha": "f5a58d41a0766135f81d6f46019545f5ad4000b2",
+  "pr_base": null,
+  "pr_head": null,
+  "changed_files": [
+    "src/typeset_mcp/mdlint.py"
+  ],
+  "high_risk_files": [],
+  "baseline": "pass",
+  "probe": "block",
+  "reason": "required test or agent review identified a regression",
+  "reviewed_input_sha256": "c0e4bccf40237fbf3328632fa82247123e30fa54bb95582298fef8ab7ad7df1c"
+}

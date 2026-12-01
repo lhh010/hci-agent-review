@@ -59,3 +59,16 @@ python scripts/gate.py --repo .work/subject.git --base 31f07cf961277fa33d7123c2c
 [旧版样例 01](evidence/ci/dev01/result.json) 同时记录了 `automated_decision=pass`、`improved_decision=review` 和两项 `pending`。当时工作流使用自动检查的退出码，[GitHub 因此显示成功](https://github.com/lhh010/hci-agent-review/actions/runs/46707766062)。对“强制审查证据缺失”的输入，这构成一次漏放。
 
 v2 将 CI 的最终退出码交给 `gate.py`。在**同一个样例 01 的 SHA** 上保留相同测试、日志与输入包，仅移除 Agent 回答，复跑得到 [review，退出码 2](evidence/iteration/missing-review.json)。恢复该提交的实际回答后得到 [pass，退出码 0](submissions/dev01/gate.json)。另外覆盖旧输入指纹、改动的日志、过期人工决定，以及人工批准无法覆盖确定性失败等情形。回归命令为 `python -m unittest discover -s tests -v`。
+
+## 托管 CI 验收记录
+
+下表四次运行都执行了 84 项上游测试，并保存了同次运行的测试日志、探针响应和最终决定。GitHub 将阻断和待复核都显示为失败，具体原因见各自的 `final.json`。
+
+| 检查对象 | 门禁结论 | 可复查证据 |
+| --- | --- | --- |
+| 01，诊断措辞变更 | 通过；记录同时绑定课程 PR 和产品变更的两组 SHA | [草稿 PR #1](https://github.com/lhh010/hci-agent-review/pull/1) · [CI](https://github.com/lhh010/hci-agent-review/actions/runs/46711531009) · [最终记录](evidence/gate-v2/dev01/final.json) |
+| 05，编码错误被报成文件缺失 | 阻断；原有测试全部通过，客户端探针和 Agent 均发现回归 | [CI](https://github.com/lhh010/hci-agent-review/actions/runs/46711389771) · [最终记录](evidence/gate-v2/dev05/final.json) |
+| 06，共享包装器保留空诊断对象，未提供人工决定 | 待复核；原有测试与探针均通过 | [CI](https://github.com/lhh010/hci-agent-review/actions/runs/46711928462) · [最终记录](evidence/gate-v2/dev06-pending/final.json) |
+| 06，同一产品提交与规则版本，提供维护者决定 | 通过；记录含复核人、批准理由和实际复核的 SHA | [CI](https://github.com/lhh010/hci-agent-review/actions/runs/46711829315) · [最终记录](evidence/gate-v2/dev06-approved/final.json) |
+
+首次托管复验 06 时，Windows runner 已写入通过记录，随后打印中文理由触发编码异常。工作流固定 UTF-8 后，同一产品提交携带相同批准理由成功完成。[首次运行](https://github.com/lhh010/hci-agent-review/actions/runs/46711346692) · [工作流修正](https://github.com/lhh010/hci-agent-review/commit/6b0861c666e3f1d33d099b447a17ca22d74cc7ce)

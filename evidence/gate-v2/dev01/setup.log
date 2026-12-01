@@ -1,0 +1,64 @@
+Using CPython 3.12.10 interpreter at: C:\hostedtoolcache\windows\Python\3.12.10\x64\python3.exe
+Creating virtual environment at: .venv
+Resolved 43 packages in 1ms
+   Building typeset-mcp @ <snapshot>
+Downloading pydantic-core (2.2MiB)
+Downloading pywin32 (6.6MiB)
+Downloading pillow (6.9MiB)
+Downloading cryptography (3.6MiB)
+Downloading pypdfium2 (4.0MiB)
+Downloading typst (28.3MiB)
+ Downloaded pydantic-core
+ Downloaded pypdfium2
+ Downloaded cryptography
+ Downloaded pillow
+ Downloaded pywin32
+ Downloaded typst
+      Built typeset-mcp @ <snapshot>
+Prepared 42 packages in 1.19s
+warning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.
+         If the cache and target directories are on different filesystems, hardlinking may not be supported.
+         If this is intentional, set `export UV_LINK_MODE=copy` or use `--link-mode=copy` to suppress this warning.
+Installed 42 packages in 3.02s
+ + annotated-types==0.8.0
+ + anyio==4.16.0
+ + attrs==26.1.0
+ + cffi==2.1.1
+ + click==8.5.1
+ + cryptography==50.0.2
+ + h11==0.16.0
+ + httpcore2==2.16.2
+ + httpx2==2.16.2
+ + idna==3.20
+ + jsonschema==4.26.0
+ + jsonschema-specifications==2025.9.1
+ + markdown-it-py==4.3.0
+ + marko==2.2.5
+ + mcp==2.3.0
+ + mcp-types==2.3.0
+ + md2typst==0.3.7
+ + mdit-py-plugins==0.7.0
+ + mdurl==0.1.2
+ + mistune==3.4.0
+ + opentelemetry-api==1.45.2
+ + pillow==13.0.0
+ + platformdirs==4.14.9
+ + pycparser==3.12
+ + pydantic==2.14.4
+ + pydantic-core==2.50.5
+ + pyjwt==2.15.1
+ + pypdf==7.2.0
+ + pypdfium2==5.15.2
+ + python-multipart==0.0.34
+ + pywin32==312
+ + pyyaml==6.0.4
+ + referencing==0.37.0
+ + rpds-py==2026.9.1
+ + sse-starlette==3.7.1
+ + starlette==1.10.0
+ + truststore==0.10.5
+ + typeset-mcp==0.1.0 (from <snapshot>)
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
+ + typst==0.15.2
+ + uvicorn==0.54.0
