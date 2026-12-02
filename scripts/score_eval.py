@@ -53,24 +53,34 @@ def collect(case, base, label, root):
                 high_risk_files=final["high_risk_files"])
 
 
+def label_for(labels, case_id):
+    entry = labels[case_id]
+    return entry["initial"] if isinstance(entry, dict) else entry
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--runs", type=Path, default=ROOT / "evaluation/runs")
+    parser.add_argument("--labels", type=Path, default=ROOT / "fixtures/initial-labels.json",
+                        help="label file; entries may use the initial-labels shape or plain pass/block strings")
     args = parser.parse_args()
     registry = load(ROOT / "fixtures/cases.json")
-    labels = load(ROOT / "fixtures/initial-labels.json")
+    labels = load(args.labels)
     rows, missing = [], {}
     for case in registry["cases"]:
         try:
-            rows.append(collect(case, registry["base"], labels[case["id"]]["initial"], args.runs))
+            rows.append(collect(case, registry["base"], label_for(labels, case["id"]), args.runs))
         except (OSError, KeyError, ValueError, TypeError) as exc:
             missing[case["id"]] = str(exc)
     analysis = {}
     for group in ("all", "development", "holdout"):
         part = [row for row in rows if group == "all" or row["split"] == group]
         analysis[group] = {arm: summarize(part, arm) for arm in ("baseline", "deterministic", "improved")}
-    report = dict(label_source="preregistered initial labels; independent human review pending",
+    source = ("preregistered initial labels; independent human review pending"
+              if args.labels == ROOT / "fixtures/initial-labels.json"
+              else "labels loaded from " + str(args.labels))
+    report = dict(label_source=source,
                   planned=len(registry["cases"]), complete=len(rows), missing=missing, summary=analysis, rows=rows)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(report, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
