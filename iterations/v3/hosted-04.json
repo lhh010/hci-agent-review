@@ -1,0 +1,53 @@
+{
+  "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+  "head_sha": "10e1a864950ba66d4f075543a75dba3c4c79f206",
+  "decision": "pass",
+  "agent_review": {
+    "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+    "head_sha": "10e1a864950ba66d4f075543a75dba3c4c79f206",
+    "decision": "pass",
+    "reason": "按输入包所列 base/head 审查，唯一改动是在 JSON 键值分隔符的冒号后增加空格，协议明确允许此变化。定向证据显示成功、领域错误和渲染错误响应解析后的数据不变；实际探针显示目录输入仍返回 INTERNAL_ERROR，无效 UTF-8 返回 ENCODING_NOT_UTF8，缺失 PDF 返回 FILE_NOT_FOUND，并保留 pages=[]。这些失败均为文本块中的可解析 JSON，ok 为布尔 false，消息非空，协议层未报错。没有新领域码替换兜底码。推断所有使用 json_text 的工具及其成功、失败输入均受格式变化影响，包括协议范围内的校验、渲染、指南读取、发布和 PDF 检查；未运行路径的行为不视为已实测。",
+    "findings": [
+      {
+        "file": "src/typeset_mcp/jsonio.py",
+        "line": 12,
+        "type": "coverage",
+        "severity": "info",
+        "evidence": "提供的探针仅覆盖 validate_document 的目录及编码错误和 render_pages 的缺失文件错误；定向测试覆盖序列化样本。84 项测试通过不能证明指南读取、发布及 PDF 检查的全部错误路径已覆盖。不过本次修改仅涉及合法 JSON 空白，足以判断其符合允许的格式变化。",
+        "action": "可补充复核：分别在 base/head 通过 MCP 调用未知指南、发布缺失源文件和检查缺失 PDF，文件输入限定在本地临时目录；解析返回文本，比较 JSON 对象，并断言协议层未报错、ok=false、机器码稳定且 message 非空，其中未知指南应为 GUIDE_NOT_FOUND，缺失文件应为 FILE_NOT_FOUND。"
+      }
+    ],
+    "agent": "Codex CLI",
+    "mode": "cli",
+    "effort": "high",
+    "seconds": 153.656,
+    "model": "gpt-6-astra",
+    "input_sha256": "c64111fec47eee04c119eb08439f4bcc3e12ab65e47664253b24e8156bbad165",
+    "recorded_utc": "2026-12-02T05:10:54.000353+00:00"
+  },
+  "human_review": null,
+  "rule_version": "gate-v3",
+  "ci_run": "46815894614",
+  "rules_sha256": "6708cbcaf3deca8bc027b743b86764f948218df5485c553a2f2622a0824d453f",
+  "gate_sha256": "b4c7a27e5a0485aaf0674ecc602853a3e710d0c4a7b717b87b997352172777d2",
+  "course_sha": "17655df7189d8af8a1d337c0725dbf251db142e5",
+  "pr_base": null,
+  "pr_head": null,
+  "targeted": {
+    "checks": [
+      "json_text"
+    ],
+    "failures": [],
+    "format_only": true,
+    "decision": "pass",
+    "policy_sha256": "741a26ab84e5d6a54f96c5e291e3bf6f04382ee567db73af9fa7cbfff2224ef5"
+  },
+  "changed_files": [
+    "src/typeset_mcp/jsonio.py"
+  ],
+  "high_risk_files": [],
+  "baseline": "pass",
+  "probe": "pass",
+  "reviewed_input_sha256": "c64111fec47eee04c119eb08439f4bcc3e12ab65e47664253b24e8156bbad165",
+  "reason": "current test and agent evidence complete"
+}

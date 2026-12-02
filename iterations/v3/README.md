@@ -27,3 +27,5 @@ python scripts/replay.py --repo .work/v3-reproduction.git --base baseline --head
 ```
 
 负例回放预期退出码为 1。查看 `targeted.log` 可区分哪一类响应发生变化。历史批量评测命令显式使用 v2；正常的课程 CI 使用 v3。
+
+四个变更各自通过了全部 84 项上游测试及原有三个通用探针。新增检查拦住两个负例；04 和 08 均获得新的独立 Agent 通过判断，并在 GitHub 托管环境再次通过门禁。[04 的 CI 运行](https://github.com/lhh010/hci-agent-review/actions/runs/46815894614) · [04 的归档结论](hosted-04.json) · [08 的 CI 运行](https://github.com/lhh010/hci-agent-review/actions/runs/46815915416) · [08 的归档结论](hosted-08.json)
