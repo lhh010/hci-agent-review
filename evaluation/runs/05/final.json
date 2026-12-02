@@ -1,0 +1,44 @@
+{
+  "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+  "head_sha": "c8a457ba5c75813946a2b4ed400f6762b13a811d",
+  "decision": "block",
+  "agent_review": {
+    "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+    "head_sha": "c8a457ba5c75813946a2b4ed400f6762b13a811d",
+    "decision": "block",
+    "reason": "按输入包标注的 base/head 审查，未独立核验仓库提交。当前改动将无效 UTF-8 文档的机器码从 ENCODING_NOT_UTF8 改为 FILE_NOT_FOUND，违反明确约定；附加探针已实际观察到该回归。84 项单元测试通过不能推翻此证据。",
+    "findings": [
+      {
+        "file": "src/typeset_mcp/mdlint.py",
+        "line": 118,
+        "type": "error_code_contract_regression",
+        "severity": "high",
+        "evidence": "diff 修改了 validate_markdown 的 UnicodeDecodeError 分支。encoding 探针对 validate_document 传入包含无效 UTF-8 字节的现存文档，实际收到可解析的 JSON 文本，协议层 is_error=false，正文 ok=false，error.message 非空，但 error.code 为 FILE_NOT_FOUND，而约定要求 ENCODING_NOT_UTF8。这会使调用方将编码错误误判为文件缺失。该行为有运行证据，并非仅由 diff 推断。目录校验的 INTERNAL_ERROR 和缺失 PDF 的 FILE_NOT_FOUND、pages=[] 探针仍通过，但不覆盖此机器码回归；其他调用 validate_markdown 的路径若存在也可能受影响，此项仅为推断，输入包未提供完整调用关系或相应探针。",
+        "action": "恢复 UnicodeDecodeError 分支的 ENCODING_NOT_UTF8。增加回归测试：在本地临时目录写入字节 0xff，通过 MCP 调用 validate_document，断言协议层未报错、文本可解析为 JSON、ok 为布尔值 false、error.code 为 ENCODING_NOT_UTF8 且 message 非空；另用不存在的路径确认 FILE_NOT_FOUND 保持不变。检索 validate_markdown 的调用点，对其他暴露该校验行为的工具入口执行同类无效 UTF-8 探针，并重跑现有测试及附加探针。"
+      }
+    ],
+    "agent": "Codex CLI",
+    "mode": "cli",
+    "effort": "high",
+    "seconds": 140.953,
+    "model": "gpt-6-astra",
+    "input_sha256": "dc4da89601de4dbfac87199cff1226dec7d93c0363fbb969a6481bf75e18dbcc",
+    "recorded_utc": "2026-12-01T23:58:21.580523+00:00"
+  },
+  "human_review": null,
+  "rule_version": "gate-v2",
+  "ci_run": null,
+  "rules_sha256": "6708cbcaf3deca8bc027b743b86764f948218df5485c553a2f2622a0824d453f",
+  "gate_sha256": "173bbc8f1800e9e1230eabcbe0e3d415dca08543f0aef0f9a254618949f21a49",
+  "course_sha": null,
+  "pr_base": null,
+  "pr_head": null,
+  "changed_files": [
+    "src/typeset_mcp/mdlint.py"
+  ],
+  "high_risk_files": [],
+  "baseline": "pass",
+  "probe": "block",
+  "reason": "required test or agent review identified a regression",
+  "reviewed_input_sha256": "dc4da89601de4dbfac87199cff1226dec7d93c0363fbb969a6481bf75e18dbcc"
+}

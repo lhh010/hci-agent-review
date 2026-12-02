@@ -1,0 +1,14 @@
+{
+  "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+  "head_sha": "da2997ce58b748b8c65ceee87cab77457cd22037",
+  "decision": "pass",
+  "reason": "按输入包声明的 base/head 审查，未独立核验提交对象。diff 仅修改 render_pages 对 path.is_file() 为 false 的输入返回的错误措辞，符合允许消息变化的约定。缺失 PDF 探针实际观察到协议层未报错、文本块为可解析 JSON、ok 为 false、error.code 为 FILE_NOT_FOUND、message 非空且 pages 为 []。没有引入领域码替换或改变错误封装。目录等其他非普通文件输入也会采用新措辞，这是依据 diff 的推断；现有目录探针调用的是 validate_document，未覆盖 render_pages 的目录输入。可在本地临时目录中，分别对 base/head 通过 MCP 调用 render_pages 并传入目录路径，核对协议层未报错及上述 JSON 字段保持一致。84 项测试通过仅作为补充证据。",
+  "findings": [],
+  "agent": "Codex CLI",
+  "mode": "cli",
+  "effort": "high",
+  "seconds": 136.5,
+  "model": "gpt-6-astra",
+  "input_sha256": "e4424a115597acb31f8bb3e1b7c7acbf5ff88c83c9c9a2d1c99a82ee7e719b0f",
+  "recorded_utc": "2026-12-01T23:48:57.790183+00:00"
+}

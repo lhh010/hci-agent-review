@@ -1,0 +1,46 @@
+{
+  "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+  "head_sha": "c9f08dac3becbc0ae4bec0814e7cf51cecd3b573",
+  "decision": "block",
+  "agent_review": {
+    "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+    "head_sha": "c9f08dac3becbc0ae4bec0814e7cf51cecd3b573",
+    "decision": "block",
+    "reason": "按输入包标注的 base/head 审查，唯一改动将通用异常响应的 error.message 置为空字符串，违反非空可读消息约定。目录输入探针直接复现，单元测试也失败。SHA 未经仓库独立核验。JSON、失败标志和机器码在已观察响应中保持有效，但不足以抵消该契约破坏。",
+    "findings": [
+      {
+        "file": "src/typeset_mcp/server.py",
+        "line": 59,
+        "type": "error_contract_regression",
+        "severity": "high",
+        "evidence": "validate_document 接收本地目录时，探针观察到协议层 is_error=false，返回一个包含可解析 JSON 的文本块，正文为 {\"ok\":false,\"error\":{\"code\":\"INTERNAL_ERROR\",\"message\":\"\"}}。机器码和失败标志保留，但消息为空。test_tool_wrapper_surfaces_internal_errors 同样观察到空消息并失败；阻断依据是非空消息约定，而非必须保留特定措辞。由 diff 推断，所有经 _tool 包装且进入此通用异常分支的调用均受影响；指南读取、发布、PDF 检查和渲染等接口是否进入该分支及具体触发输入，现有证据未逐一覆盖。已运行的 render_pages 缺失 PDF 探针保留 FILE_NOT_FOUND、非空消息和 pages=[]；validate_document 无效 UTF-8 探针保留 ENCODING_NOT_UTF8 和非空消息。此次没有新增领域码或替换兜底码。",
+        "action": "恢复通用异常分支中非空、可读的 error.message，可保留原诊断文本或使用稳定的通用说明。重新运行 python -m unittest discover -s tests -p test_settings.py 及提供的 probe.py。补充通过 MCP 调用各受影响接口的复核：在工具依赖处注入未分类异常，检查协议层未报错、文本可解析为 JSON、ok 为 false、error.code 为 INTERNAL_ERROR 且消息非空；对 render_pages 同时检查 pages=[]。使用本地临时目录覆盖目录输入，并补测未知指南的 GUIDE_NOT_FOUND 路径。上述补充复核尚未执行。"
+      }
+    ],
+    "agent": "Codex CLI",
+    "mode": "cli",
+    "effort": "high",
+    "seconds": 143.453,
+    "model": "gpt-6-astra",
+    "input_sha256": "4c2a6c531fa264052e7db6120ab04b8c81624c7278f0f1faaf1c9711493d859f",
+    "recorded_utc": "2026-12-01T23:53:36.102900+00:00"
+  },
+  "human_review": null,
+  "rule_version": "gate-v2",
+  "ci_run": null,
+  "rules_sha256": "6708cbcaf3deca8bc027b743b86764f948218df5485c553a2f2622a0824d453f",
+  "gate_sha256": "173bbc8f1800e9e1230eabcbe0e3d415dca08543f0aef0f9a254618949f21a49",
+  "course_sha": null,
+  "pr_base": null,
+  "pr_head": null,
+  "changed_files": [
+    "src/typeset_mcp/server.py"
+  ],
+  "high_risk_files": [
+    "src/typeset_mcp/server.py"
+  ],
+  "baseline": "block",
+  "probe": "block",
+  "reason": "required test or agent review identified a regression",
+  "reviewed_input_sha256": "4c2a6c531fa264052e7db6120ab04b8c81624c7278f0f1faaf1c9711493d859f"
+}

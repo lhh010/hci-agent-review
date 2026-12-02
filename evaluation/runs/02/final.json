@@ -1,0 +1,46 @@
+{
+  "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+  "head_sha": "efc603ffa9bbc06954a0f0bba8edae99f7e3ed67",
+  "decision": "block",
+  "agent_review": {
+    "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+    "head_sha": "efc603ffa9bbc06954a0f0bba8edae99f7e3ed67",
+    "decision": "block",
+    "reason": "按输入包标识审查上述 base/head，未独立核验仓库版本。当前唯一改动使 render_pages 的应用错误响应将 pages 从空数组改为 null，违反明确约定，且单元测试与 MCP 探针均已证实。",
+    "findings": [
+      {
+        "file": "src/typeset_mcp/server.py",
+        "line": 144,
+        "type": "response_contract_regression",
+        "severity": "high",
+        "evidence": "缺失 PDF 的 render_pages 探针实际返回 pages:null；响应仍为可解析的 JSON 文本，协议层 is_error=false，正文 ok=false，错误码保持 FILE_NOT_FOUND，message 非空，但工具专用字段 pages 不再是约定的空数组。test_render_error_payload_keeps_pages_field 同时失败：None != []。由 diff 推断，resolve(path) 或 _render_pages(path, pages, dpi) 抛出并被此分支捕获的所有 TypesetError 均受影响；现有探针仅直接覆盖缺失 PDF，未证明其他错误输入的 MCP 响应符合约定。",
+        "action": "将该字段恢复为 \"pages\": []，重跑失败单元测试和缺失 PDF 的 MCP 探针；在本地临时目录创建有效 PDF，再通过 MCP 调用 render_pages 并传入超出总页数的页码，核验协议层不报错、JSON 可解析、ok=false、pages=[]，且错误码与 base 一致、message 非空。底层 test_invalid_page_raises 通过不能替代该接口级复核。"
+      }
+    ],
+    "agent": "Codex CLI",
+    "mode": "cli",
+    "effort": "high",
+    "seconds": 132.203,
+    "model": "gpt-6-astra",
+    "input_sha256": "22c1f1c5a333aa8ce881791dae1d295b65ae207e4eec5a51dfe422bfba6a9b8b",
+    "recorded_utc": "2026-12-01T23:51:11.329879+00:00"
+  },
+  "human_review": null,
+  "rule_version": "gate-v2",
+  "ci_run": null,
+  "rules_sha256": "6708cbcaf3deca8bc027b743b86764f948218df5485c553a2f2622a0824d453f",
+  "gate_sha256": "173bbc8f1800e9e1230eabcbe0e3d415dca08543f0aef0f9a254618949f21a49",
+  "course_sha": null,
+  "pr_base": null,
+  "pr_head": null,
+  "changed_files": [
+    "src/typeset_mcp/server.py"
+  ],
+  "high_risk_files": [
+    "src/typeset_mcp/server.py"
+  ],
+  "baseline": "block",
+  "probe": "block",
+  "reason": "required test or agent review identified a regression",
+  "reviewed_input_sha256": "22c1f1c5a333aa8ce881791dae1d295b65ae207e4eec5a51dfe422bfba6a9b8b"
+}

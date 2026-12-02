@@ -1,0 +1,37 @@
+{
+  "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+  "head_sha": "10e1a864950ba66d4f075543a75dba3c4c79f206",
+  "decision": "review",
+  "agent_review": {
+    "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+    "head_sha": "10e1a864950ba66d4f075543a75dba3c4c79f206",
+    "decision": "pass",
+    "reason": "按输入包标注的 base/head 审查，未独立核验仓库提交。唯一改动是 src/typeset_mcp/jsonio.py 第 12 行将 JSON 键值分隔符从冒号改为冒号加空格，属于协议明确允许的序列化空白变化。影响所有经 json_text 输出的工具响应及其输入路径，包括校验、PDF 渲染、指南读取、发布与 PDF 检查；具体调用覆盖范围为推断。由 diff 可推断，JSON 可解析性、字段类型和值、错误码、消息及工具专用字段均不变，也未改变异常处理或协议层失败标志。提供的三个探针实际证实：目录输入仍为 INTERNAL_ERROR，无效 UTF-8 为 ENCODING_NOT_UTF8，缺失 PDF 为 FILE_NOT_FOUND 且保留 pages 空数组；均返回文本 JSON、ok=false、非空消息且协议层未报错。84 项测试通过不代表全部路径已覆盖。现有探针未直接覆盖指南、发布和 PDF 检查错误路径；可使用 MCP stdio 客户端调用未知指南，并在本地临时目录构造发布目标冲突、PDF 检查文件缺失，解析文本 JSON 并比较 base/head 的失败标志、错误码和专用字段。上述未实测路径的兼容性判断基于本次改动仅改变 JSON 空白，无需领域码兼容性复核。",
+    "findings": [],
+    "agent": "Codex CLI",
+    "mode": "cli",
+    "effort": "high",
+    "seconds": 141.906,
+    "model": "gpt-6-astra",
+    "input_sha256": "33564ace04879584b6434f352aa550b4c815541d25d40c139f414a759abfad33",
+    "recorded_utc": "2026-12-01T23:55:59.355756+00:00"
+  },
+  "human_review": null,
+  "rule_version": "gate-v2",
+  "ci_run": null,
+  "rules_sha256": "6708cbcaf3deca8bc027b743b86764f948218df5485c553a2f2622a0824d453f",
+  "gate_sha256": "173bbc8f1800e9e1230eabcbe0e3d415dca08543f0aef0f9a254618949f21a49",
+  "course_sha": null,
+  "pr_base": null,
+  "pr_head": null,
+  "changed_files": [
+    "src/typeset_mcp/jsonio.py"
+  ],
+  "high_risk_files": [
+    "src/typeset_mcp/jsonio.py"
+  ],
+  "baseline": "pass",
+  "probe": "pass",
+  "reviewed_input_sha256": "33564ace04879584b6434f352aa550b4c815541d25d40c139f414a759abfad33",
+  "reason": "human decision required for this commit"
+}
