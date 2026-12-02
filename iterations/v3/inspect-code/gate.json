@@ -1,0 +1,35 @@
+{
+  "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+  "head_sha": "0f0aad862514566f79e966314a4e4961d9680692",
+  "decision": "block",
+  "agent_review": null,
+  "human_review": null,
+  "rule_version": "gate-v3",
+  "ci_run": null,
+  "rules_sha256": "6708cbcaf3deca8bc027b743b86764f948218df5485c553a2f2622a0824d453f",
+  "gate_sha256": "b4c7a27e5a0485aaf0674ecc602853a3e710d0c4a7b717b87b997352172777d2",
+  "course_sha": null,
+  "pr_base": null,
+  "pr_head": null,
+  "targeted": {
+    "checks": [
+      "inspect_document",
+      "audit_document"
+    ],
+    "failures": [
+      "inspect_document",
+      "audit_document"
+    ],
+    "format_only": false,
+    "decision": "block",
+    "policy_sha256": "741a26ab84e5d6a54f96c5e291e3bf6f04382ee567db73af9fa7cbfff2224ef5"
+  },
+  "changed_files": [
+    "src/typeset_mcp/audit.py"
+  ],
+  "high_risk_files": [],
+  "baseline": "pass",
+  "probe": "pass",
+  "reason": "required automated check failed",
+  "evidence_error": "[Errno 2] No such file or directory: 'iterations\\\\v3\\\\inspect-code\\\\agent.json'"
+}

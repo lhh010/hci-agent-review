@@ -68,7 +68,7 @@ jobs:
       - run: python scripts/replay.py --repo .work/subject.git --base $env:SUBJECT_BASE --head $env:SUBJECT_HEAD --out .work/live
         continue-on-error: true
       - name: Enforce final decision
-        run: python scripts/gate.py --repo .work/subject.git --base $env:SUBJECT_BASE --head $env:SUBJECT_HEAD --submission "submissions/dev$env:SAMPLE" --run .work/live --out .work/live/final.json
+        run: python scripts/gate.py --require-v3 --repo .work/subject.git --base $env:SUBJECT_BASE --head $env:SUBJECT_HEAD --submission "submissions/dev$env:SAMPLE" --run .work/live --out .work/live/final.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

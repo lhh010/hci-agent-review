@@ -11,6 +11,7 @@ import sys
 import tempfile
 import time
 import zipfile
+import targeted
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,6 +34,7 @@ def main():
     parser.add_argument("--base", required=True)
     parser.add_argument("--head", required=True)
     parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--policy", choices=("v2", "v3"), default="v3")
     args = parser.parse_args()
 
     def git(*command):
@@ -52,6 +54,8 @@ def main():
                   rule_sha256=digest((ROOT / "protocol.md").read_bytes().replace(b"\r\n", b"\n")),
                   probe_sha256=digest(PROBE.read_bytes().replace(b"\r\n", b"\n")),
                   ci_run=os.environ.get("GITHUB_RUN_ID"), agent_review="pending", human_review="pending")
+    report["policy"] = args.policy
+    checks = targeted.selected(report["changed_files"]) if args.policy == "v3" else []
     with tempfile.TemporaryDirectory() as tmp:
         snapshot = Path(tmp)
         with zipfile.ZipFile(io.BytesIO(git("archive", "--format=zip", head))) as archive:
@@ -95,12 +99,32 @@ def main():
                 report["probe"]["decision"] = "pass" if all(c["passed"] for c in cases) else "block"
             else:
                 report["probe"]["decision"] = "infrastructure_error"
-    states = {report.get(s, {}).get("decision", "infrastructure_error") for s in ("baseline", "probe")}
+            if checks:
+                command = [python, "-X", "utf8", ROOT / "scripts/targeted.py"]
+                if "inspect_document" in checks:
+                    command.append("--pdf")
+                if "json_text" in checks:
+                    base_module = snapshot / ".tmp" / "baseline_jsonio.py"
+                    exists = subprocess.run(["git", "-C", str(args.repo), "cat-file", "-e",
+                                             base + ":" + targeted.JSONIO], capture_output=True).returncode == 0
+                    if exists:
+                        base_module.write_bytes(git("show", base + ":" + targeted.JSONIO))
+                    command.extend(["--serializer", base_module, snapshot / targeted.JSONIO])
+                code, stdout, _ = run("targeted", command, 120)
+                stage = report["targeted"]
+                stage.update(policy_sha256=targeted.version(), decision="infrastructure_error")
+                if code == 0:
+                    observations = json.loads(stdout)
+                    refs = {"base": base, "head": head}
+                    stage.update(observations=observations, **targeted.assess(observations, report["changed_files"],
+                                 lambda side: git("show", refs[side]+":"+targeted.JSONIO).decode()))
+    stages = ["baseline", "probe"] + (["targeted"] if checks else [])
+    states = {report.get(s, {}).get("decision", "infrastructure_error") for s in stages}
     report["automated_decision"] = ("infrastructure_error" if "infrastructure_error" in states
                                     else "block" if "block" in states else "pass")
     report["improved_decision"] = "block" if report["automated_decision"] == "block" else "review"
     (out / "result.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(report.get("baseline", {}).get("decision"), report.get("probe", {}).get("decision"), out)
+    print(report["automated_decision"], [(s, report.get(s, {}).get("decision")) for s in stages], out)
     return {"infrastructure_error": 2, "block": 1, "pass": 0}[report["automated_decision"]]
 
 

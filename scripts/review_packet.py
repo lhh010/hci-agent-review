@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
+import targeted
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,6 +31,13 @@ def build(repo, base_ref, head_ref, result_path):
                   diff=git("diff", "--no-ext-diff", "--no-color", "--unified=6", base, head),
                   tests={"decision": baseline["decision"], "tests": baseline["tests"],
                          "log": log, "probe": result["probe"]})
+    files = git("diff", "--name-only", base, head).splitlines()
+    if result.get("policy") == "v3" and targeted.selected(files):
+        stage = result["targeted"]
+        if stage["policy_sha256"] != targeted.version():
+            raise ValueError("change-specific policy changed since replay")
+        packet["tests"]["targeted"] = {key: stage[key] for key in
+                                      ("policy_sha256", "observations", "checks", "decision", "failures", "format_only")}
     return packet
 
 

@@ -1,0 +1,134 @@
+{
+  "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+  "head_sha": "290b0e8caadaab01c3f02b94f5b1e264ceeeb986",
+  "changed_files": [
+    "src/typeset_mcp/jsonio.py"
+  ],
+  "lock_sha256": "b6f5180261690999108d4916d356c1fa5508e9852889438e2b8b9e8f61a1f6f7",
+  "rule_sha256": "36aea5e995f82d5df73d37aea57e07c2c8415e5c2ccf25b37ae65ff900b13ab2",
+  "probe_sha256": "1b67dc486d497ac4f227840b2b19f36d14b089e12243873bc461ed9aebdcf7bf",
+  "ci_run": null,
+  "agent_review": "pending",
+  "human_review": "pending",
+  "policy": "v3",
+  "setup": {
+    "exit_code": 0,
+    "seconds": 3.047,
+    "log": "setup.log",
+    "log_sha256": "953bf0e2d1cc26731efacd36b7d813876a269302785f283a97bcac2da15f9c76",
+    "command": [
+      "uv",
+      "sync",
+      "--locked",
+      "--python",
+      "3.12"
+    ]
+  },
+  "baseline": {
+    "exit_code": 0,
+    "seconds": 31.391,
+    "log": "baseline.log",
+    "log_sha256": "58187d89dd59b91f70c12c05fb3114e2454399ff046385897e81e57f3ea91ddb",
+    "command": [
+      "<snapshot>\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "tests": 84,
+    "decision": "pass"
+  },
+  "probe": {
+    "exit_code": 0,
+    "seconds": 5.297,
+    "log": "probe.log",
+    "log_sha256": "f760145284bafe5efc9ea48da9a1c77d31d073027e815b8171bef03c0057995d",
+    "command": [
+      "<snapshot>\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "<course>\\scripts\\probe.py"
+    ],
+    "cases": [
+      {
+        "case": "directory",
+        "tool": "validate_document",
+        "expected_code": "INTERNAL_ERROR",
+        "passed": true,
+        "is_error": false,
+        "content_types": [
+          "text"
+        ],
+        "response_text": "{\"ok\":false,\"error\":{\"code\":\"INTERNAL_ERROR\",\"message\":\"PermissionError: [Errno 13] Permission denied: '<fixture>'\"}}"
+      },
+      {
+        "case": "missing-pdf",
+        "tool": "render_pages",
+        "expected_code": "FILE_NOT_FOUND",
+        "passed": true,
+        "is_error": false,
+        "content_types": [
+          "text"
+        ],
+        "response_text": "{\"ok\":false,\"pages\":[],\"error\":{\"code\":\"FILE_NOT_FOUND\",\"message\":\"<fixture>\\\\missing.pdf does not exist\"}}"
+      },
+      {
+        "case": "encoding",
+        "tool": "validate_document",
+        "expected_code": "ENCODING_NOT_UTF8",
+        "passed": true,
+        "is_error": false,
+        "content_types": [
+          "text"
+        ],
+        "response_text": "{\"ok\":false,\"error\":{\"code\":\"ENCODING_NOT_UTF8\",\"message\":\"<fixture>\\\\invalid.md is not valid UTF-8 ('utf-8' codec can't decode byte 0xff in position 0: invalid start byte)\"}}"
+      }
+    ],
+    "decision": "pass"
+  },
+  "targeted": {
+    "exit_code": 0,
+    "seconds": 0.5,
+    "log": "targeted.log",
+    "log_sha256": "0357ae1642d13b22ca48596ad5e5c3a168b80d94dfbfb3534a1722757847f3cb",
+    "command": [
+      "<snapshot>\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "<course>\\scripts\\targeted.py",
+      "--serializer",
+      "<snapshot>\\.tmp\\baseline_jsonio.py",
+      "<snapshot>\\src\\typeset_mcp\\jsonio.py"
+    ],
+    "policy_sha256": "741a26ab84e5d6a54f96c5e291e3bf6f04382ee567db73af9fa7cbfff2224ef5",
+    "decision": "block",
+    "observations": {
+      "json_text": {
+        "base": {
+          "success": "{\"ok\":true,\"pages\":[{\"page\":1,\"label\":\"图: a, b\"}],\"meta\":null}",
+          "domain-error": "{\"ok\":false,\"error\":{\"code\":\"FILE_NOT_FOUND\",\"message\":\"缺失\",\"details\":{}}}",
+          "render-error": "{\"ok\":false,\"pages\":[],\"error\":{\"code\":\"INVALID_PAGE\",\"message\":\"outside range\"}}"
+        },
+        "head": {
+          "success": "{\"ok\":true,\"pages\":[{\"page\":1,\"label\":\"图: a, b\"}],\"meta\":null}",
+          "domain-error": "{\"ok\":false,\"error\":{\"code\":\"FILE_NOT_FOUND\",\"message\":\"缺失\",\"details\":[]}}",
+          "render-error": "{\"ok\":false,\"pages\":[],\"error\":{\"code\":\"INVALID_PAGE\",\"message\":\"outside range\"}}"
+        }
+      }
+    },
+    "checks": [
+      "json_text"
+    ],
+    "failures": [
+      "json_text"
+    ],
+    "format_only": false
+  },
+  "automated_decision": "block",
+  "improved_decision": "block"
+}

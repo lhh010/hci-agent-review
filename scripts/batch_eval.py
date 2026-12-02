@@ -52,7 +52,7 @@ def main():
             if not result.exists() or load(result)["automated_decision"] == "infrastructure_error":
                 if run.exists():
                     run.rename(d / ("incomplete-run-" + str(time.time_ns())))
-                step("replay", [*refs, "--out", run], d, (0, 1))
+                step("replay", [*refs, "--policy", "v2", "--out", run], d, (0, 1))
             if not (d / "input.json").exists():
                 step("review_packet", [*refs, "--result", result, "--out", d / "input.json"], d, (0,))
             continue

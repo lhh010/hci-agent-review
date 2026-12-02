@@ -60,3 +60,15 @@ class GateTest(unittest.TestCase):
         self.assertIsNone(human_record({"inputs": inputs}, env))
         env["GITHUB_EVENT_NAME"] = "workflow_dispatch"
         self.assertEqual(human_record({"inputs": inputs}, env)["reviewer"], "tester")
+
+    def test_formatting_waiver_needs_review_of_current_evidence(self):
+        submission = ROOT / "submissions/dev04"
+        result = load(submission / "run/result.json")
+        outcome = {k: result[k] for k in ("base_sha", "head_sha")}
+        self.assertEqual(evaluate(self.repo, submission, submission / "run", outcome, None, True)[0], "pass")
+        self.assertEqual(outcome["high_risk_files"], [])
+        old = ROOT / "evaluation/runs/04"
+        with self.assertRaisesRegex(ValueError, "lacks current"):
+            evaluate(self.repo, old, submission / "run", outcome, None, True)
+        with self.assertRaisesRegex(ValueError, "requires a v3"):
+            evaluate(self.repo, old, old / "run", outcome, None, True)

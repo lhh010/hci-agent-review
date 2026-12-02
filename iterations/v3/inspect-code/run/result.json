@@ -1,0 +1,142 @@
+{
+  "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+  "head_sha": "0f0aad862514566f79e966314a4e4961d9680692",
+  "changed_files": [
+    "src/typeset_mcp/audit.py"
+  ],
+  "lock_sha256": "b6f5180261690999108d4916d356c1fa5508e9852889438e2b8b9e8f61a1f6f7",
+  "rule_sha256": "36aea5e995f82d5df73d37aea57e07c2c8415e5c2ccf25b37ae65ff900b13ab2",
+  "probe_sha256": "1b67dc486d497ac4f227840b2b19f36d14b089e12243873bc461ed9aebdcf7bf",
+  "ci_run": null,
+  "agent_review": "pending",
+  "human_review": "pending",
+  "policy": "v3",
+  "setup": {
+    "exit_code": 0,
+    "seconds": 3.391,
+    "log": "setup.log",
+    "log_sha256": "d39c67793bec1eab1aba91c8ea22d116f2e0bacc94a8c79dea9c265290177d0a",
+    "command": [
+      "uv",
+      "sync",
+      "--locked",
+      "--python",
+      "3.12"
+    ]
+  },
+  "baseline": {
+    "exit_code": 0,
+    "seconds": 30.609,
+    "log": "baseline.log",
+    "log_sha256": "e15d1b5917b9ae78a9f15d471d00246700671240edd783c276b46a094249d47f",
+    "command": [
+      "<snapshot>\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "tests": 84,
+    "decision": "pass"
+  },
+  "probe": {
+    "exit_code": 0,
+    "seconds": 5.547,
+    "log": "probe.log",
+    "log_sha256": "f760145284bafe5efc9ea48da9a1c77d31d073027e815b8171bef03c0057995d",
+    "command": [
+      "<snapshot>\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "<course>\\scripts\\probe.py"
+    ],
+    "cases": [
+      {
+        "case": "directory",
+        "tool": "validate_document",
+        "expected_code": "INTERNAL_ERROR",
+        "passed": true,
+        "is_error": false,
+        "content_types": [
+          "text"
+        ],
+        "response_text": "{\"ok\":false,\"error\":{\"code\":\"INTERNAL_ERROR\",\"message\":\"PermissionError: [Errno 13] Permission denied: '<fixture>'\"}}"
+      },
+      {
+        "case": "missing-pdf",
+        "tool": "render_pages",
+        "expected_code": "FILE_NOT_FOUND",
+        "passed": true,
+        "is_error": false,
+        "content_types": [
+          "text"
+        ],
+        "response_text": "{\"ok\":false,\"pages\":[],\"error\":{\"code\":\"FILE_NOT_FOUND\",\"message\":\"<fixture>\\\\missing.pdf does not exist\"}}"
+      },
+      {
+        "case": "encoding",
+        "tool": "validate_document",
+        "expected_code": "ENCODING_NOT_UTF8",
+        "passed": true,
+        "is_error": false,
+        "content_types": [
+          "text"
+        ],
+        "response_text": "{\"ok\":false,\"error\":{\"code\":\"ENCODING_NOT_UTF8\",\"message\":\"<fixture>\\\\invalid.md is not valid UTF-8 ('utf-8' codec can't decode byte 0xff in position 0: invalid start byte)\"}}"
+      }
+    ],
+    "decision": "pass"
+  },
+  "targeted": {
+    "exit_code": 0,
+    "seconds": 5.813,
+    "log": "targeted.log",
+    "log_sha256": "ef149c65b0ae10499d40a93751351b63e8df6488e70793d99d5bd2d4e58c6dda",
+    "command": [
+      "<snapshot>\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "<course>\\scripts\\targeted.py",
+      "--pdf"
+    ],
+    "policy_sha256": "741a26ab84e5d6a54f96c5e291e3bf6f04382ee567db73af9fa7cbfff2224ef5",
+    "decision": "block",
+    "observations": {
+      "inspect_document": {
+        "arguments": {
+          "path": "missing.pdf"
+        },
+        "is_error": false,
+        "content_types": [
+          "text"
+        ],
+        "text": "{\"ok\":false,\"error\":{\"code\":\"INVALID_PDF\",\"message\":\"<fixture>\\\\missing.pdf does not exist\"}}"
+      },
+      "audit_document": {
+        "arguments": {
+          "path": "missing.pdf"
+        },
+        "is_error": false,
+        "content_types": [
+          "text"
+        ],
+        "text": "{\"ok\":false,\"error\":{\"code\":\"INVALID_PDF\",\"message\":\"<fixture>\\\\missing.pdf does not exist\"}}"
+      }
+    },
+    "checks": [
+      "inspect_document",
+      "audit_document"
+    ],
+    "failures": [
+      "inspect_document",
+      "audit_document"
+    ],
+    "format_only": false
+  },
+  "automated_decision": "block",
+  "improved_decision": "block"
+}

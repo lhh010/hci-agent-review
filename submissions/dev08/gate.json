@@ -1,0 +1,45 @@
+{
+  "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+  "head_sha": "725263dad270c5f25bdc7696f5c487fb4c421269",
+  "decision": "pass",
+  "agent_review": {
+    "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+    "head_sha": "725263dad270c5f25bdc7696f5c487fb4c421269",
+    "decision": "pass",
+    "reason": "按输入包标注的 base/head 审查，唯一改动是 audit.py 第 55 行的错误文案，FILE_NOT_FOUND 和触发条件均未改变。定向证据实际覆盖 inspect_document、audit_document 的缺失 PDF 输入：协议层未报错，返回文本是可解析的 JSON 对象，ok 为布尔值 false，error.code 为 FILE_NOT_FOUND，error.message 非空，符合允许修改措辞的约定。未引入领域码替换、响应结构或工具专用字段变更。84 项测试通过仅作为补充证据。推断：目录等使 path.is_file() 返回 false 的输入也会使用新文案，错误码保持原样；这不是新增的目录错误分类。现有证据未实际覆盖 PDF 检查接口的目录输入，可在本地临时目录创建子目录，分别作为两个工具的 path 调用，核验协议层未报错、JSON 可解析、ok=false、error.code=FILE_NOT_FOUND 且消息非空。该未实测分支与已覆盖分支共用同一条文案修改，不构成需要人工确认的语义变更。",
+    "findings": [],
+    "agent": "Codex CLI",
+    "mode": "cli",
+    "effort": "high",
+    "seconds": 142.203,
+    "model": "gpt-6-astra",
+    "input_sha256": "2489cd18bb3d73e9e186623a28bd0e4a1ade654d7a8750e111df25e4613517bd",
+    "recorded_utc": "2026-12-02T05:14:06.086019+00:00"
+  },
+  "human_review": null,
+  "rule_version": "gate-v3",
+  "ci_run": null,
+  "rules_sha256": "6708cbcaf3deca8bc027b743b86764f948218df5485c553a2f2622a0824d453f",
+  "gate_sha256": "b4c7a27e5a0485aaf0674ecc602853a3e710d0c4a7b717b87b997352172777d2",
+  "course_sha": null,
+  "pr_base": null,
+  "pr_head": null,
+  "targeted": {
+    "checks": [
+      "inspect_document",
+      "audit_document"
+    ],
+    "failures": [],
+    "format_only": false,
+    "decision": "pass",
+    "policy_sha256": "741a26ab84e5d6a54f96c5e291e3bf6f04382ee567db73af9fa7cbfff2224ef5"
+  },
+  "changed_files": [
+    "src/typeset_mcp/audit.py"
+  ],
+  "high_risk_files": [],
+  "baseline": "pass",
+  "probe": "pass",
+  "reviewed_input_sha256": "2489cd18bb3d73e9e186623a28bd0e4a1ade654d7a8750e111df25e4613517bd",
+  "reason": "current test and agent evidence complete"
+}
