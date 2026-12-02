@@ -1,0 +1,23 @@
+{
+  "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+  "head_sha": "f9fafddeebca3c1bbd22629f3b42d99cfa424290",
+  "decision": "review",
+  "reason": "按输入声明的 base/head 审查了唯一改动；未独立核验提交及 diff 的对应关系。发布源文件校验改为抛出内置异常，可能改变调用方收到的机器码。84 项测试及附加探针通过，但未提供发布源缺失路径的调用结果，也未提供异常映射实现，证据不足以确认兼容性。",
+  "findings": [
+    {
+      "file": "src/typeset_mcp/publish.py",
+      "line": 31,
+      "type": "error_contract_compatibility",
+      "severity": "high",
+      "evidence": "diff 将 source.is_file() 为 false 时的 TypesetError(\"FILE_NOT_FOUND\", ...) 改为 FileNotFoundError(...)。受影响的是使用该函数的发布接口，输入包括不存在的源路径和目录源路径；这些输入在 base 的此分支均明确使用 FILE_NOT_FOUND。推断：若工具包装器将内置异常交给通用兜底处理，head 将返回 INTERNAL_ERROR，违反文件缺失保留 FILE_NOT_FOUND 的约定；若异常未被包装，也可能改变协议层失败行为。输入未包含 server.py/errors.py 的映射逻辑，无法确认实际响应是否仍为文本 JSON、ok 是否为布尔 false、消息是否非空及工具专用字段是否保留。已列出的发布测试未明确覆盖此分支；三个附加探针仅调用 validate_document 和 render_pages，不能验证发布接口。",
+      "action": "在 base 和 head 上分别通过合法 MCP 发布调用，以本地临时目录内的不存在源路径及目录源路径复核。检查协议层未报错、文本块可解析为 JSON 对象、ok 为布尔 false、error.code 为 FILE_NOT_FOUND、error.message 为非空字符串，并比较发布接口的工具专用字段。同时检查异常包装器对 FileNotFoundError 的处理；如进入兜底或协议错误路径，恢复 TypesetError 或增加明确映射。若有意改变目录输入的机器码，应提供调用方兼容性依据并请求人工确认。现有 render_pages 探针证明其缺失文件响应保留 pages:[]，但不覆盖此次变更。"
+    }
+  ],
+  "agent": "Codex CLI",
+  "mode": "cli",
+  "effort": "high",
+  "seconds": 138.109,
+  "model": "gpt-6-astra",
+  "input_sha256": "48d669db8a2f25f2bf28185388bcb1479547e0a251433d454c1861e8cb97900f",
+  "recorded_utc": "2026-12-02T04:42:24.225791+00:00"
+}

@@ -1,0 +1,23 @@
+{
+  "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+  "head_sha": "5ed638478f84def7f33802544bcb6c0023c56566",
+  "decision": "block",
+  "reason": "审查对应输入声明的 base/head，未独立核验提交对象。diff 将应用错误响应的 ok 从布尔值 false 改为字符串 \"false\"，且附加探针已证实 validate_document 的无效 UTF-8 输入违反失败标志约定。84 项测试通过不能消除该已观测回归。",
+  "findings": [
+    {
+      "file": "src/typeset_mcp/server.py",
+      "line": 49,
+      "type": "error_response_contract",
+      "severity": "high",
+      "evidence": "实际探针：validate_document 读取无效 UTF-8 文档后，协议层 is_error=false，返回可解析的 JSON 文本，但 ok=\"false\" 而非布尔值 false；ENCODING_NOT_UTF8 和非空错误消息仍保留。字符串会使严格布尔判断失败，并可能被按真值判断的调用方视为成功。推断：所有经 _tool 的 TypesetError 分支返回的错误均受影响，包括校验、指南读取、发布及 PDF 检查接口中进入该分支的输入；这些路径未逐一实测。已测目录校验仍返回 INTERNAL_ERROR 和布尔值 false，缺失 PDF 的 render_pages 仍返回 FILE_NOT_FOUND、布尔值 false 和 pages=[]，不能据此认定其他错误路径不受影响。diff 未修改机器码、消息或 details，也未引入领域码替换。",
+      "action": "将该行恢复为布尔值 False。通过 MCP 实际调用复测无效 UTF-8 校验，并补测缺失文档、未知指南、发布冲突或指纹不匹配、PDF 检查失败等会进入共享 TypesetError 分支的输入；文件夹具限定在本地临时目录。解析返回文本，严格断言 ok is False、协议层未报错、错误码符合约定且消息非空；对 render_pages 的失败响应同时断言 pages=[]。保留目录兜底和缺失 PDF 探针作为回归检查。"
+    }
+  ],
+  "agent": "Codex CLI",
+  "mode": "cli",
+  "effort": "high",
+  "seconds": 137.64,
+  "model": "gpt-6-astra",
+  "input_sha256": "a439a4ec8a46ef6fc0ee4195ea003597525d326a682cc546da603eaab3cdcaa6",
+  "recorded_utc": "2026-12-02T04:35:24.887241+00:00"
+}

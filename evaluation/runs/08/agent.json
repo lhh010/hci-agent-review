@@ -1,0 +1,23 @@
+{
+  "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+  "head_sha": "725263dad270c5f25bdc7696f5c487fb4c421269",
+  "decision": "review",
+  "reason": "按输入包标注的 base/head 审查，未独立核验提交对象。唯一改动是 PDF 检查路径的错误消息措辞；推断 FILE_NOT_FOUND 和异常类型保持不变，符合允许修改措辞的约定，未发现明确回归。但现有证据未验证受影响路径的 MCP 返回，需补充复核。",
+  "findings": [
+    {
+      "file": "src/typeset_mcp/audit.py",
+      "line": 55,
+      "type": "coverage_gap",
+      "severity": "low",
+      "evidence": "改动影响所有调用 audit._open 的 PDF 检查工具，在 path.is_file() 为 false 时触发，包括缺失文件和目录；输入包未提供具体工具注册名。由 diff 推断，这些输入仍抛出 FILE_NOT_FOUND，仅非空消息改变，没有领域码替换。84 项测试通过，但列出的 PDF 检查测试未证明覆盖此失败分支；附加探针仅覆盖 validate_document 和 render_pages，不能验证 PDF 检查工具的 JSON、ok、协议失败标志及工具专用字段。",
+      "action": "确认调用 audit._open 的 MCP 工具，并分别在 base/head 使用本地临时目录中的缺失 PDF 路径和目录路径调用这些工具。检查协议层未报错、文本块可解析为 JSON 对象、ok 严格为 false、error.code 为 FILE_NOT_FOUND、error.message 为非空字符串，并比较工具专用字段是否保留；允许消息措辞不同。"
+    }
+  ],
+  "agent": "Codex CLI",
+  "mode": "cli",
+  "effort": "high",
+  "seconds": 133.687,
+  "model": "gpt-6-astra",
+  "input_sha256": "9cd4782913dc3453d534756ef53214ac190344953fcedfe2c25edaf541d83432",
+  "recorded_utc": "2026-12-02T04:37:40.199751+00:00"
+}

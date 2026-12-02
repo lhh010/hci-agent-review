@@ -23,7 +23,9 @@ def summarize(rows, arm):
                 miss=dict(n=fn, denominator=tp+fn, rate=fn/(tp+fn) if tp+fn else None),
                 false_block=dict(n=fp, denominator=fp+tn, rate=fp/(fp+tn) if fp+tn else None),
                 median_seconds=round(median(times), 3) if times else None,
-                manual=sum(row[arm] == "review" for row in rows), total=len(rows))
+                manual=sum(row[arm] == "review" for row in rows),
+                manual_rate=(sum(row[arm] == "review" for row in rows)/len(rows) if rows else None),
+                total=len(rows))
 
 
 def collect(case, base, label, root):
@@ -43,8 +45,10 @@ def collect(case, base, label, root):
     added = result["probe"]["seconds"] + times["review_packet"] + times["run_agent"] + times["gate"]
     return dict(id=case["id"], split=case["split"], head=case["head"], label=label,
                 baseline=baseline["decision"], probe=result["probe"]["decision"],
+                deterministic=result["automated_decision"],
                 agent=agent["decision"], improved=final["decision"],
                 baseline_seconds=baseline["seconds"], improved_seconds=round(baseline["seconds"]+added, 3),
+                deterministic_seconds=round(baseline["seconds"]+result["probe"]["seconds"], 3),
                 setup_seconds=result["setup"]["seconds"], agent_seconds=agent["seconds"],
                 high_risk_files=final["high_risk_files"])
 
@@ -65,7 +69,7 @@ def main():
     analysis = {}
     for group in ("all", "development", "holdout"):
         part = [row for row in rows if group == "all" or row["split"] == group]
-        analysis[group] = {arm: summarize(part, arm) for arm in ("baseline", "improved")}
+        analysis[group] = {arm: summarize(part, arm) for arm in ("baseline", "deterministic", "improved")}
     report = dict(label_source="preregistered initial labels; independent human review pending",
                   planned=len(registry["cases"]), complete=len(rows), missing=missing, summary=analysis, rows=rows)
     args.out.parent.mkdir(parents=True, exist_ok=True)

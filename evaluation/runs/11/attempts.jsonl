@@ -1,0 +1,4 @@
+{"stage": "replay", "started": "2026-12-01T23:45:08.436373+00:00", "seconds": 40.14, "exit_code": 0, "completed": true}
+{"stage": "review_packet", "started": "2026-12-01T23:45:48.599471+00:00", "seconds": 0.469, "exit_code": 0, "completed": true}
+{"stage": "run_agent", "started": "2026-12-02T04:42:25.325588+00:00", "seconds": 137.844, "exit_code": 0, "completed": true}
+{"stage": "gate", "started": "2026-12-02T04:44:43.192136+00:00", "seconds": 1.14, "exit_code": 2, "completed": true}

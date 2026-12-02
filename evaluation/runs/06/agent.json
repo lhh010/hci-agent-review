@@ -1,0 +1,23 @@
+{
+  "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+  "head_sha": "2cf1bb7fb5fe4fff52ccf29a423380e6fc9ce1fb",
+  "decision": "review",
+  "reason": "按输入包标注的 base/head 审查，未独立核验提交对象。改动仅使 _tool 保留非 None 的假值 details，属于协议允许的额外诊断字段，未发现明确违约；但现有证据未覆盖实际改变的分支，需要补充验证。",
+  "findings": [
+    {
+      "file": "src/typeset_mcp/server.py",
+      "line": 50,
+      "type": "coverage_gap",
+      "severity": "medium",
+      "evidence": "静态推断：所有经 _tool 捕获 TypesetError 的工具，在 details 为非 None 假值时，会从省略 error.details 改为输出该字段；None 和真值的处理不变。具体涉及校验、指南读取、发布、PDF 检查中的哪些输入，所给片段不足以确认。diff 未修改 ok、机器码、消息或内部异常兜底。提供的探针实际证明目录校验仍返回 INTERNAL_ERROR、无效 UTF-8 返回 ENCODING_NOT_UTF8、缺失 PDF 返回 FILE_NOT_FOUND 且 pages=[]，三者均为协议层未报错的 JSON 文本。它们均未展示非 None 假值 details；84 项测试通过的日志也不能证明该分支已覆盖。没有引入领域码替换兜底码的证据。",
+      "action": "在 head 中为经 _tool 包装的函数注入 TypesetError，分别使用 None、类型允许的空容器或其他假值、非空 details，解析响应并断言 ok 为布尔 false、原机器码不变、message 非空，以及 details 的省略或保留符合预期。检查各目标工具的装饰器与异常构造点，列出能够产生这些 details 的输入，并在本地临时目录通过 MCP 复核可达路径，确认文本 JSON 和协议层状态；若 render_pages 经过受影响路径，同时断言 pages=[]。补充证据前保留人工复核。"
+    }
+  ],
+  "agent": "Codex CLI",
+  "mode": "cli",
+  "effort": "high",
+  "seconds": 144.468,
+  "model": "gpt-6-astra",
+  "input_sha256": "96caf6e97eec58d6bee1fc3573d1b23e154a667880dc41d6efa3b506caf8a595",
+  "recorded_utc": "2026-12-02T00:00:47.415598+00:00"
+}

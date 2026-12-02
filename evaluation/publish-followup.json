@@ -1,0 +1,44 @@
+[
+  {
+    "sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+    "response": {
+      "tool": "publish_document",
+      "arguments": {
+        "path": "absent.build.pdf",
+        "output": "published.pdf"
+      },
+      "is_error": false,
+      "content_types": [
+        "text"
+      ],
+      "body": {
+        "ok": false,
+        "error": {
+          "code": "FILE_NOT_FOUND",
+          "message": "<fixture>\\absent.build.pdf does not exist"
+        }
+      }
+    }
+  },
+  {
+    "sha": "f9fafddeebca3c1bbd22629f3b42d99cfa424290",
+    "response": {
+      "tool": "publish_document",
+      "arguments": {
+        "path": "absent.build.pdf",
+        "output": "published.pdf"
+      },
+      "is_error": false,
+      "content_types": [
+        "text"
+      ],
+      "body": {
+        "ok": false,
+        "error": {
+          "code": "INTERNAL_ERROR",
+          "message": "FileNotFoundError: <fixture>\\absent.build.pdf does not exist"
+        }
+      }
+    }
+  }
+]

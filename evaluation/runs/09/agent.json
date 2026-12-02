@@ -1,0 +1,23 @@
+{
+  "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+  "head_sha": "1d6d20f39a39cec4e8f7cd2b5e59f9114c1a0b73",
+  "decision": "review",
+  "reason": "按输入包标示审查 base/head，未独立核验提交。变更仅影响指南读取接口 read_guide(name)：名称通过 NAME_RE、但对应路径不是文件时，错误消息由 available 改为 try one of。推断该措辞变化符合约定，GUIDE_NOT_FOUND、异常类型及控制流均保持不变，没有领域码替换。现有证据未展示受影响分支的 MCP 响应，需补充复核；未发现明确的行为违约。",
+  "findings": [
+    {
+      "file": "src/typeset_mcp/guides.py",
+      "line": 33,
+      "type": "coverage_gap",
+      "severity": "low",
+      "evidence": "84 项测试通过，但日志未明确证明覆盖该未知指南分支；附加探针仅覆盖 validate_document 的目录及编码错误、render_pages 的文件缺失。diff 可证明机器码保持 GUIDE_NOT_FOUND、消息仍非空，但该分支返回的 JSON、ok=false 和协议层状态未被所给探针直接验证。",
+      "action": "在 head 的本地临时测试环境中，选择一个通过 NAME_RE 且对应指南文件不存在的名称，通过 MCP 调用指南读取工具。确认协议层未报错，返回文本块可解析为 JSON 对象，ok 严格为 false，error.code 为 GUIDE_NOT_FOUND，error.message 为非空字符串，并保留原有工具专用字段（如有）。无需断言消息的精确措辞。补充结果后复核。"
+    }
+  ],
+  "agent": "Codex CLI",
+  "mode": "cli",
+  "effort": "high",
+  "seconds": 143.313,
+  "model": "gpt-6-astra",
+  "input_sha256": "c6d42901d2dadd743726462b5f1ce72fa0f272a478b201429813acc1c5947868",
+  "recorded_utc": "2026-12-02T04:40:04.810722+00:00"
+}

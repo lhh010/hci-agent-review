@@ -1,0 +1,23 @@
+{
+  "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+  "head_sha": "64c84589f008c495e459d1a62c6853f216e54ed4",
+  "decision": "review",
+  "reason": "按输入包声明的 base/head 审查，唯一改动是 render_pages 在 PDF 打开失败时的错误措辞。由 diff 推断，NOT_A_PDF、异常类型及异常链均保持不变，符合允许修改消息措辞的约定，未引入领域码替换。现有证据未直接覆盖该分支，尚不能确认其完整 MCP 响应；未发现明确功能缺陷。",
+  "findings": [
+    {
+      "file": "src/typeset_mcp/render.py",
+      "line": 28,
+      "type": "coverage_gap",
+      "severity": "low",
+      "evidence": "受影响输入是通过文件存在性与 DPI 校验、但使 pdfium.PdfDocument 抛出异常的文件，例如损坏或伪装成 PDF 的文件。探针仅覆盖 render_pages 的文件缺失路径；84 项测试通过及错误载荷测试名称不能证明 PDF 打开失败分支已被执行。该分支仍产生非空消息和 NOT_A_PDF 可由 diff 推断；可解析 JSON、ok:false、pages:[] 及协议层不报错尚无该分支的直接运行证据。",
+      "action": "分别在声明的 base/head 版本中，于本地临时目录创建内容为普通文本的 existing.pdf，以合法 DPI 经 MCP 调用 render_pages。断言协议层 isError 为 false，返回文本可解析为 JSON 对象，ok 严格为 false、error.code 为 NOT_A_PDF、error.message 为非空字符串且 pages 为 []；允许两版本消息措辞不同。补充结果后复核。"
+    }
+  ],
+  "agent": "Codex CLI",
+  "mode": "cli",
+  "effort": "high",
+  "seconds": 137.64,
+  "model": "gpt-6-astra",
+  "input_sha256": "db523662b9be822e07d36631889ab4862539b95cb8897f93fe65b9754be222db",
+  "recorded_utc": "2026-12-02T04:44:43.167876+00:00"
+}

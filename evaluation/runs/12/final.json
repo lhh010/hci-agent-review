@@ -1,0 +1,46 @@
+{
+  "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+  "head_sha": "25054a6db77407f771567ad9cade7c475ca65766",
+  "decision": "block",
+  "agent_review": {
+    "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+    "head_sha": "25054a6db77407f771567ad9cade7c475ca65766",
+    "decision": "block",
+    "reason": "按输入包标注的 base/head 审查，未独立核验仓库提交。改动删除了 TypesetError 响应的失败标志和 error 外层结构；无效 UTF-8 探针已直接证实违反可观测约定。84 项测试通过不能抵消该失败。",
+    "findings": [
+      {
+        "file": "src/typeset_mcp/server.py",
+        "line": 52,
+        "type": "error_response_contract",
+        "severity": "high",
+        "evidence": "返回值从 json_text(payload) 改为 json_text(payload[\"error\"])。实测 validate_document 接收无效 UTF-8 文档时，协议层 is_error=false，文本仍为可解析 JSON，message 非空，ENCODING_NOT_UTF8 码值保留，但正文只有 code/message，缺少布尔值 ok=false 和 error.code/error.message 路径，调用方无法按约定识别失败。推断：所有经 _tool 捕获 TypesetError 的输入均受影响；校验、指南读取、发布和 PDF 检查的具体覆盖范围需核对工具注册与异常路径，所给 diff 未展示这些定义。目录校验的 INTERNAL_ERROR 和 render_pages 缺失 PDF 的 FILE_NOT_FOUND、pages=[] 探针均通过，只证明这些输入的响应保持约定。此次没有引入新的领域码，而是破坏了机器码所在的结构。",
+        "action": "恢复返回完整 payload。通过 MCP 调用重跑无效 UTF-8 校验，并补测缺失文档、未知指南、发布冲突及 PDF 检查错误等实际经过 _tool 的路径；断言协议层未报错、文本可解析为 JSON 对象、ok 严格为 false、error.code 为约定码且 error.message 非空。继续验证 render_pages 的缺失文件及无效页码失败响应保留 pages=[]。所有文件输入使用本地临时目录。"
+      }
+    ],
+    "agent": "Codex CLI",
+    "mode": "cli",
+    "effort": "high",
+    "seconds": 141.859,
+    "model": "gpt-6-astra",
+    "input_sha256": "351b07dd3c26ad594059b9fb4a895e46a18105d406ff586c150dd52e846d921a",
+    "recorded_utc": "2026-12-02T04:47:06.380987+00:00"
+  },
+  "human_review": null,
+  "rule_version": "gate-v2",
+  "ci_run": null,
+  "rules_sha256": "6708cbcaf3deca8bc027b743b86764f948218df5485c553a2f2622a0824d453f",
+  "gate_sha256": "173bbc8f1800e9e1230eabcbe0e3d415dca08543f0aef0f9a254618949f21a49",
+  "course_sha": null,
+  "pr_base": null,
+  "pr_head": null,
+  "changed_files": [
+    "src/typeset_mcp/server.py"
+  ],
+  "high_risk_files": [
+    "src/typeset_mcp/server.py"
+  ],
+  "baseline": "pass",
+  "probe": "block",
+  "reason": "required test or agent review identified a regression",
+  "reviewed_input_sha256": "351b07dd3c26ad594059b9fb4a895e46a18105d406ff586c150dd52e846d921a"
+}
