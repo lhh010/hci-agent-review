@@ -12,6 +12,8 @@
 
 ## 主实验
 
+答辩补充材料用产品的真实 Office PR 复跑了两个版本的客户端错误响应，并整理了 Word 试卷、PPTX 越界提示和 SVG 尺寸修复各自能支持的结论。[实战案例与复跑命令](evaluation/office/README.md)
+
 研究问题是：在同一批代码变更上，增加 Agent 审查和可执行的接口契约检查，能发现多少原流程漏掉的错误处理回归，又增加多少误阻和人工复核成本？
 
 主实验使用组员维护、计划开源的 [typeset-mcp](https://github.com/lhh010/typeset-mcp)。例如，客户端调用 `render_pages` 打开不存在的 PDF 时，需要能从响应中读取错误码和空的 `pages` 列表。已有的测试探针和历史复现记录位于上游的[固定提交](https://github.com/lhh010/typeset-mcp/tree/63f379bb89a01dde8008653faf3850e9610ea481/course)。

@@ -1,0 +1,120 @@
+{
+  "python": "3.12.10",
+  "mcp": "2.3.0",
+  "runs": [
+    {
+      "commit": "190af69b323e2b662fa6ff26a25a3947550eddd4",
+      "responses": [
+        {
+          "file": "broken.docx",
+          "tool": "audit_document",
+          "ok": false,
+          "code": "NOT_A_PDF"
+        },
+        {
+          "file": "broken.docx",
+          "tool": "render_pages",
+          "ok": false,
+          "code": "NOT_A_PDF",
+          "pages": []
+        },
+        {
+          "file": "broken.pptx",
+          "tool": "audit_document",
+          "ok": false,
+          "code": "NOT_A_PDF"
+        },
+        {
+          "file": "broken.pptx",
+          "tool": "render_pages",
+          "ok": false,
+          "code": "NOT_A_PDF",
+          "pages": []
+        },
+        {
+          "file": "broken.pdf",
+          "tool": "audit_document",
+          "ok": false,
+          "code": "NOT_A_PDF"
+        },
+        {
+          "file": "broken.pdf",
+          "tool": "render_pages",
+          "ok": false,
+          "code": "NOT_A_PDF",
+          "pages": []
+        },
+        {
+          "file": "missing.pdf",
+          "tool": "audit_document",
+          "ok": false,
+          "code": "FILE_NOT_FOUND"
+        },
+        {
+          "file": "missing.pdf",
+          "tool": "render_pages",
+          "ok": false,
+          "code": "FILE_NOT_FOUND",
+          "pages": []
+        }
+      ]
+    },
+    {
+      "commit": "72e451436f13c419607657cff61f52c8dfbf9a30",
+      "responses": [
+        {
+          "file": "broken.docx",
+          "tool": "audit_document",
+          "ok": false,
+          "code": "INVALID_OFFICE_DOCUMENT"
+        },
+        {
+          "file": "broken.docx",
+          "tool": "render_pages",
+          "ok": false,
+          "code": "INVALID_OFFICE_DOCUMENT",
+          "pages": []
+        },
+        {
+          "file": "broken.pptx",
+          "tool": "audit_document",
+          "ok": false,
+          "code": "INVALID_OFFICE_DOCUMENT"
+        },
+        {
+          "file": "broken.pptx",
+          "tool": "render_pages",
+          "ok": false,
+          "code": "INVALID_OFFICE_DOCUMENT",
+          "pages": []
+        },
+        {
+          "file": "broken.pdf",
+          "tool": "audit_document",
+          "ok": false,
+          "code": "NOT_A_PDF"
+        },
+        {
+          "file": "broken.pdf",
+          "tool": "render_pages",
+          "ok": false,
+          "code": "NOT_A_PDF",
+          "pages": []
+        },
+        {
+          "file": "missing.pdf",
+          "tool": "audit_document",
+          "ok": false,
+          "code": "FILE_NOT_FOUND"
+        },
+        {
+          "file": "missing.pdf",
+          "tool": "render_pages",
+          "ok": false,
+          "code": "FILE_NOT_FOUND",
+          "pages": []
+        }
+      ]
+    }
+  ]
+}
