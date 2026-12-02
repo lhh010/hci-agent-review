@@ -1,0 +1,84 @@
+{
+  "papers": [
+    {
+      "artifact": "round4/paper1/paper-final.pdf",
+      "pages": 16,
+      "bytes": 1291443,
+      "sha256": "c1738207cb64b8698c2fcd35557dfe2c299fc1614f56fa879830289d31e50950"
+    },
+    {
+      "artifact": "round4/paper2/paper-final.pdf",
+      "pages": 14,
+      "bytes": 507754,
+      "sha256": "e6beecf4e7eaec6b93bf275646ff3d44740a6c764f5d9e9d1ad131920c48c7b7"
+    },
+    {
+      "artifact": "round4/paper3/paper-final.pdf",
+      "pages": 19,
+      "bytes": 3992005,
+      "sha256": "e271c389e99291b3899302e5ac3be8db8dfe96eb2de529d494c7e526f752fc8d"
+    }
+  ],
+  "fieldLogs": [
+    {
+      "artifact": "codex/logs/C1-render.json",
+      "sha256": "aaf11545aa8c8656fed427ccf8d87897da82c95dd86480f7c73bdf6c63321d56",
+      "summary": {
+        "totalPages": 25,
+        "omitted": 1,
+        "requested": 25,
+        "rendered": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ]
+      }
+    },
+    {
+      "artifact": "codex/logs/C1-render-last.json",
+      "sha256": "d631e05bea2403b830eae49bc5759c996a5e1dd21fc258c005181b4d3eee301a",
+      "summary": {
+        "totalPages": 25,
+        "omitted": 0,
+        "requested": 1,
+        "rendered": [
+          25
+        ]
+      }
+    },
+    {
+      "artifact": "codex/logs/C1-audit.json",
+      "sha256": "aeae12e39f4fa89832d75563cc59ce0566434212aaa97697a884aa266a10503b",
+      "summary": {
+        "counts": {
+          "TEXT_OVERFLOW_RISK": 24,
+          "TABLE_SPLIT_ACROSS_PAGES": 1,
+          "FOOTNOTE_TOO_SMALL": 1
+        },
+        "errorCount": 0,
+        "advisoryCount": 26
+      }
+    }
+  ]
+}
