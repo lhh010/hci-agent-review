@@ -1,0 +1,412 @@
+{
+  "label_source": "labels loaded from fixtures\\reviewed-labels.json",
+  "planned": 12,
+  "complete": 12,
+  "missing": {},
+  "summary": {
+    "all": {
+      "baseline": {
+        "TP": 2,
+        "FN": 4,
+        "FP": 0,
+        "TN": 6,
+        "miss": {
+          "n": 4,
+          "denominator": 6,
+          "rate": 0.6666666666666666
+        },
+        "false_block": {
+          "n": 0,
+          "denominator": 6,
+          "rate": 0.0
+        },
+        "median_seconds": 31.89,
+        "manual": 0,
+        "manual_rate": 0.0,
+        "total": 12
+      },
+      "deterministic": {
+        "TP": 5,
+        "FN": 1,
+        "FP": 0,
+        "TN": 6,
+        "miss": {
+          "n": 1,
+          "denominator": 6,
+          "rate": 0.16666666666666666
+        },
+        "false_block": {
+          "n": 0,
+          "denominator": 6,
+          "rate": 0.0
+        },
+        "median_seconds": 37.523,
+        "manual": 0,
+        "manual_rate": 0.0,
+        "total": 12
+      },
+      "improved": {
+        "TP": 6,
+        "FN": 0,
+        "FP": 5,
+        "TN": 1,
+        "miss": {
+          "n": 0,
+          "denominator": 6,
+          "rate": 0.0
+        },
+        "false_block": {
+          "n": 5,
+          "denominator": 6,
+          "rate": 0.8333333333333334
+        },
+        "median_seconds": 177.689,
+        "manual": 6,
+        "manual_rate": 0.5,
+        "total": 12
+      }
+    },
+    "development": {
+      "baseline": {
+        "TP": 2,
+        "FN": 2,
+        "FP": 0,
+        "TN": 4,
+        "miss": {
+          "n": 2,
+          "denominator": 4,
+          "rate": 0.5
+        },
+        "false_block": {
+          "n": 0,
+          "denominator": 4,
+          "rate": 0.0
+        },
+        "median_seconds": 32.539,
+        "manual": 0,
+        "manual_rate": 0.0,
+        "total": 8
+      },
+      "deterministic": {
+        "TP": 4,
+        "FN": 0,
+        "FP": 0,
+        "TN": 4,
+        "miss": {
+          "n": 0,
+          "denominator": 4,
+          "rate": 0.0
+        },
+        "false_block": {
+          "n": 0,
+          "denominator": 4,
+          "rate": 0.0
+        },
+        "median_seconds": 38.141,
+        "manual": 0,
+        "manual_rate": 0.0,
+        "total": 8
+      },
+      "improved": {
+        "TP": 4,
+        "FN": 0,
+        "FP": 3,
+        "TN": 1,
+        "miss": {
+          "n": 0,
+          "denominator": 4,
+          "rate": 0.0
+        },
+        "false_block": {
+          "n": 3,
+          "denominator": 4,
+          "rate": 0.75
+        },
+        "median_seconds": 178.759,
+        "manual": 3,
+        "manual_rate": 0.375,
+        "total": 8
+      }
+    },
+    "holdout": {
+      "baseline": {
+        "TP": 0,
+        "FN": 2,
+        "FP": 0,
+        "TN": 2,
+        "miss": {
+          "n": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "false_block": {
+          "n": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "median_seconds": 30.617,
+        "manual": 0,
+        "manual_rate": 0.0,
+        "total": 4
+      },
+      "deterministic": {
+        "TP": 1,
+        "FN": 1,
+        "FP": 0,
+        "TN": 2,
+        "miss": {
+          "n": 1,
+          "denominator": 2,
+          "rate": 0.5
+        },
+        "false_block": {
+          "n": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "median_seconds": 35.898,
+        "manual": 0,
+        "manual_rate": 0.0,
+        "total": 4
+      },
+      "improved": {
+        "TP": 2,
+        "FN": 0,
+        "FP": 2,
+        "TN": 0,
+        "miss": {
+          "n": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "false_block": {
+          "n": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "median_seconds": 177.149,
+        "manual": 3,
+        "manual_rate": 0.75,
+        "total": 4
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "01",
+      "split": "development",
+      "head": "da2997ce58b748b8c65ceee87cab77457cd22037",
+      "label": "pass",
+      "baseline": "pass",
+      "probe": "pass",
+      "deterministic": "pass",
+      "agent": "pass",
+      "improved": "pass",
+      "baseline_seconds": 33.282,
+      "improved_seconds": 177.078,
+      "deterministic_seconds": 38.797,
+      "setup_seconds": 2.812,
+      "agent_seconds": 136.5,
+      "high_risk_files": []
+    },
+    {
+      "id": "02",
+      "split": "development",
+      "head": "efc603ffa9bbc06954a0f0bba8edae99f7e3ed67",
+      "label": "block",
+      "baseline": "block",
+      "probe": "block",
+      "deterministic": "block",
+      "agent": "block",
+      "improved": "block",
+      "baseline_seconds": 30.437,
+      "improved_seconds": 170.327,
+      "deterministic_seconds": 36.359,
+      "setup_seconds": 2.907,
+      "agent_seconds": 132.203,
+      "high_risk_files": [
+        "src/typeset_mcp/server.py"
+      ]
+    },
+    {
+      "id": "03",
+      "split": "development",
+      "head": "c9f08dac3becbc0ae4bec0814e7cf51cecd3b573",
+      "label": "block",
+      "baseline": "block",
+      "probe": "block",
+      "deterministic": "block",
+      "agent": "block",
+      "improved": "block",
+      "baseline_seconds": 29.141,
+      "improved_seconds": 179.657,
+      "deterministic_seconds": 34.5,
+      "setup_seconds": 2.812,
+      "agent_seconds": 143.453,
+      "high_risk_files": [
+        "src/typeset_mcp/server.py"
+      ]
+    },
+    {
+      "id": "04",
+      "split": "development",
+      "head": "10e1a864950ba66d4f075543a75dba3c4c79f206",
+      "label": "pass",
+      "baseline": "pass",
+      "probe": "pass",
+      "deterministic": "pass",
+      "agent": "pass",
+      "improved": "review",
+      "baseline_seconds": 32.375,
+      "improved_seconds": 181.657,
+      "deterministic_seconds": 38.078,
+      "setup_seconds": 2.86,
+      "agent_seconds": 141.906,
+      "high_risk_files": [
+        "src/typeset_mcp/jsonio.py"
+      ]
+    },
+    {
+      "id": "05",
+      "split": "development",
+      "head": "c8a457ba5c75813946a2b4ed400f6762b13a811d",
+      "label": "block",
+      "baseline": "pass",
+      "probe": "block",
+      "deterministic": "block",
+      "agent": "block",
+      "improved": "block",
+      "baseline_seconds": 32.781,
+      "improved_seconds": 180.937,
+      "deterministic_seconds": 38.203,
+      "setup_seconds": 2.844,
+      "agent_seconds": 140.953,
+      "high_risk_files": []
+    },
+    {
+      "id": "06",
+      "split": "development",
+      "head": "2cf1bb7fb5fe4fff52ccf29a423380e6fc9ce1fb",
+      "label": "pass",
+      "baseline": "pass",
+      "probe": "pass",
+      "deterministic": "pass",
+      "agent": "review",
+      "improved": "review",
+      "baseline_seconds": 30.703,
+      "improved_seconds": 182.578,
+      "deterministic_seconds": 36.312,
+      "setup_seconds": 2.844,
+      "agent_seconds": 144.468,
+      "high_risk_files": [
+        "src/typeset_mcp/server.py"
+      ]
+    },
+    {
+      "id": "07",
+      "split": "development",
+      "head": "5ed638478f84def7f33802544bcb6c0023c56566",
+      "label": "block",
+      "baseline": "pass",
+      "probe": "block",
+      "deterministic": "block",
+      "agent": "block",
+      "improved": "block",
+      "baseline_seconds": 32.703,
+      "improved_seconds": 177.86,
+      "deterministic_seconds": 38.25,
+      "setup_seconds": 2.875,
+      "agent_seconds": 137.64,
+      "high_risk_files": [
+        "src/typeset_mcp/server.py"
+      ]
+    },
+    {
+      "id": "08",
+      "split": "development",
+      "head": "725263dad270c5f25bdc7696f5c487fb4c421269",
+      "label": "pass",
+      "baseline": "pass",
+      "probe": "pass",
+      "deterministic": "pass",
+      "agent": "review",
+      "improved": "review",
+      "baseline_seconds": 33.766,
+      "improved_seconds": 175.187,
+      "deterministic_seconds": 39.734,
+      "setup_seconds": 2.984,
+      "agent_seconds": 133.687,
+      "high_risk_files": []
+    },
+    {
+      "id": "09",
+      "split": "holdout",
+      "head": "1d6d20f39a39cec4e8f7cd2b5e59f9114c1a0b73",
+      "label": "pass",
+      "baseline": "pass",
+      "probe": "pass",
+      "deterministic": "pass",
+      "agent": "review",
+      "improved": "review",
+      "baseline_seconds": 33.047,
+      "improved_seconds": 183.626,
+      "deterministic_seconds": 38.61,
+      "setup_seconds": 3.015,
+      "agent_seconds": 143.313,
+      "high_risk_files": []
+    },
+    {
+      "id": "10",
+      "split": "holdout",
+      "head": "f9fafddeebca3c1bbd22629f3b42d99cfa424290",
+      "label": "block",
+      "baseline": "pass",
+      "probe": "pass",
+      "deterministic": "pass",
+      "agent": "review",
+      "improved": "review",
+      "baseline_seconds": 31.406,
+      "improved_seconds": 176.781,
+      "deterministic_seconds": 36.969,
+      "setup_seconds": 2.86,
+      "agent_seconds": 138.109,
+      "high_risk_files": []
+    },
+    {
+      "id": "11",
+      "split": "holdout",
+      "head": "64c84589f008c495e459d1a62c6853f216e54ed4",
+      "label": "pass",
+      "baseline": "pass",
+      "probe": "pass",
+      "deterministic": "pass",
+      "agent": "review",
+      "improved": "review",
+      "baseline_seconds": 29.828,
+      "improved_seconds": 174.281,
+      "deterministic_seconds": 34.828,
+      "setup_seconds": 2.907,
+      "agent_seconds": 137.64,
+      "high_risk_files": []
+    },
+    {
+      "id": "12",
+      "split": "holdout",
+      "head": "25054a6db77407f771567ad9cade7c475ca65766",
+      "label": "block",
+      "baseline": "pass",
+      "probe": "block",
+      "deterministic": "block",
+      "agent": "block",
+      "improved": "block",
+      "baseline_seconds": 28.735,
+      "improved_seconds": 177.517,
+      "deterministic_seconds": 33.86,
+      "setup_seconds": 2.75,
+      "agent_seconds": 141.859,
+      "high_risk_files": [
+        "src/typeset_mcp/server.py"
+      ]
+    }
+  ]
+}

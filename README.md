@@ -6,9 +6,9 @@
 
 本轮 12 个提交采用[冻结配置](evaluation/plan.md)。独立复核者可以直接打开[无标签审查材料](evaluation/blind-review.md)，按编号记录预期通过或阻断及理由。保留原始判断、复核时间和对歧义样例的说明，再与初标对照。
 
-12 个提交的机器评测均已完成。[配对实验报告](evaluation/report.md) 汇总原测试、客户端探针和完整流程的漏放、误阻、复核比例及耗时；当前统计依据为预登记初标。
+12 个提交的机器评测均已完成。[配对实验报告](evaluation/report.md) 汇总原测试、客户端探针和完整流程的漏放、误阻、复核比例及耗时，并含 v3 误阻事后分析与基线/改进工作流的启发式评估；标签经组员交叉复核确认，与预登记初标一致。
 
-12 月 3 日完成了一份事后知情人工复核，12 个判断与初标一致。下一轮以四个真实功能需求组织八个候选变更，重点观察功能实现能否正确放行、行为回归由哪个环节发现。追加评测将单独报告。[人工复核记录](evaluation/review/yinweichen.json) · [执行方案](evaluation/functional/proposal.md) · [用例与验收条件](evaluation/functional/cases.md)
+12 月 3 日完成了一份事后知情人工复核，12 个判断与初标一致，最终标签与复核后重算已归档。下一轮以四个真实功能需求组织八个候选变更，重点观察功能实现能否正确放行、行为回归由哪个环节发现。追加评测将单独报告。[交叉复核记录](evaluation/review/cross-check.md) · [复核后重算](evaluation/results-reviewed.json) · [执行方案](evaluation/functional/proposal.md) · [用例与验收条件](evaluation/functional/cases.md)
 
 后续的[门禁 v3 开发复验](iterations/v3/README.md)为改动的 PDF 接口补充客户端证据，并用基线/目标序列化对照收窄格式变更的高风险判定。原先进入复核的 04、08 均通过；两个新增的错误码和字段类型负例均被阻断。
 
