@@ -41,4 +41,4 @@
 
 ## 提交分工备忘
 
-最终交付：仓库打 `course-final` 标签后，按“第 1–4 项全部文件”打包 `studentID_FinalProject.zip`，三名成员各自向 elearning 上传相同内容（截止 2026-12-31 23:59:59），并附 GitHub 仓库地址。
+最终交付：仓库打 `course-final` 标签后，在干净工作树上运行 `python -X utf8 scripts/package.py --student-id 24302010010`，生成 `24302010010_FinalProject.zip`（脚本输出文件数与 sha256 供核对，仅收录 Git 跟踪文件）；三名成员各自向 elearning 上传相同内容（截止 2026-12-31 23:59:59），并附 GitHub 仓库地址。
