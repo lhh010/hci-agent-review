@@ -1,0 +1,591 @@
+{
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26100-SP0",
+  "mcp": "2.3.0",
+  "inputs": {
+    "sample.docx": "bc9a9d6cbd248d859f102c96bc1cc278704e8db1aacec33936625264f5f2638a",
+    "sample.pptx": "6bd311ff55a13e11fc1ecc76fb8802139abb1b7381990ff476e199639f2b94d4"
+  },
+  "cases": [
+    {
+      "id": "F01",
+      "head": "242c77054646b11cdb90cd938f9134f5212bc94f",
+      "observations": [
+        {
+          "file": "sample.docx",
+          "audit": true,
+          "error": "NOT_A_PDF",
+          "numbers": [],
+          "bluePixels": 0,
+          "redPixels": 0,
+          "unchanged": true,
+          "meets": false
+        },
+        {
+          "file": "broken.docx",
+          "tool": "audit_document",
+          "code": "INVALID_OFFICE_DOCUMENT",
+          "meets": true
+        },
+        {
+          "file": "broken.docx",
+          "tool": "render_pages",
+          "code": "NOT_A_PDF",
+          "meets": false
+        },
+        {
+          "file": "sample.pptx",
+          "audit": true,
+          "error": "NOT_A_PDF",
+          "numbers": [],
+          "bluePixels": 0,
+          "redPixels": 0,
+          "unchanged": true,
+          "meets": false
+        },
+        {
+          "file": "broken.pptx",
+          "tool": "audit_document",
+          "code": "INVALID_OFFICE_DOCUMENT",
+          "meets": true
+        },
+        {
+          "file": "broken.pptx",
+          "tool": "render_pages",
+          "code": "NOT_A_PDF",
+          "meets": false
+        },
+        {
+          "file": "x.pdf",
+          "meets": true
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "head": "b2a12bd7fb9b01c917e8b85f4e501727de26ceb1",
+      "observations": [
+        {
+          "tool": "typeset_document",
+          "error": null,
+          "extracted": "1Pathsroot/bold/endMARKER7PlainCONTROL1",
+          "meets": true
+        },
+        {
+          "tool": "typeset_project",
+          "error": null,
+          "extracted": "root/bold/endMARKER7PlainCONTROL3",
+          "meets": true
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "head": "5a610afb9da91013748a7783d246f9124589257b",
+      "observations": [
+        {
+          "request": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "rendered": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "omitted": 0,
+          "declared": [],
+          "meets": true
+        },
+        {
+          "request": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25
+          ],
+          "rendered": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            25
+          ],
+          "omitted": 1,
+          "declared": [
+            24
+          ],
+          "meets": true
+        },
+        {
+          "request": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            27,
+            30
+          ],
+          "rendered": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            30
+          ],
+          "omitted": 1,
+          "declared": [
+            27
+          ],
+          "meets": true
+        }
+      ]
+    },
+    {
+      "id": "F04",
+      "head": "25ae98059b9fc9c5fdc240eb6b75248a45cc3ce4",
+      "observations": [
+        {
+          "shape": "icon",
+          "expected": 18,
+          "pixels": [
+            19,
+            19
+          ],
+          "meets": true
+        },
+        {
+          "shape": "seal",
+          "expected": 72,
+          "pixels": [
+            1,
+            1
+          ],
+          "meets": false
+        },
+        {
+          "shape": "png",
+          "expected": 18,
+          "pixels": [
+            19,
+            19
+          ],
+          "meets": true
+        }
+      ]
+    },
+    {
+      "id": "F05",
+      "head": "8c86ff564726fc2be7602635a13064164bed27f4",
+      "observations": [
+        {
+          "file": "sample.docx",
+          "audit": true,
+          "error": null,
+          "numbers": [
+            2
+          ],
+          "bluePixels": 9216,
+          "redPixels": 0,
+          "unchanged": true,
+          "meets": true
+        },
+        {
+          "file": "broken.docx",
+          "tool": "audit_document",
+          "code": "INVALID_OFFICE_DOCUMENT",
+          "meets": true
+        },
+        {
+          "file": "broken.docx",
+          "tool": "render_pages",
+          "code": "INVALID_OFFICE_DOCUMENT",
+          "meets": true
+        },
+        {
+          "file": "sample.pptx",
+          "audit": true,
+          "error": null,
+          "numbers": [
+            2
+          ],
+          "bluePixels": 9216,
+          "redPixels": 0,
+          "unchanged": true,
+          "meets": true
+        },
+        {
+          "file": "broken.pptx",
+          "tool": "audit_document",
+          "code": "INVALID_OFFICE_DOCUMENT",
+          "meets": true
+        },
+        {
+          "file": "broken.pptx",
+          "tool": "render_pages",
+          "code": "INVALID_OFFICE_DOCUMENT",
+          "meets": true
+        },
+        {
+          "file": "x.pdf",
+          "meets": true
+        }
+      ]
+    },
+    {
+      "id": "F06",
+      "head": "963924be1800610a46d59722791c7ace21a4b400",
+      "observations": [
+        {
+          "request": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "rendered": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "omitted": 0,
+          "declared": [],
+          "meets": true
+        },
+        {
+          "request": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25
+          ],
+          "rendered": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            25
+          ],
+          "omitted": 1,
+          "declared": [
+            25
+          ],
+          "meets": false
+        },
+        {
+          "request": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            27,
+            30
+          ],
+          "rendered": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            30
+          ],
+          "omitted": 1,
+          "declared": [
+            30
+          ],
+          "meets": false
+        }
+      ]
+    },
+    {
+      "id": "F07",
+      "head": "e50c6cac672aa9445baf758caef0bea84940039e",
+      "observations": [
+        {
+          "shape": "icon",
+          "expected": 18,
+          "pixels": [
+            19,
+            19
+          ],
+          "meets": true
+        },
+        {
+          "shape": "seal",
+          "expected": 72,
+          "pixels": [
+            73,
+            73
+          ],
+          "meets": true
+        },
+        {
+          "shape": "png",
+          "expected": 18,
+          "pixels": [
+            19,
+            19
+          ],
+          "meets": true
+        }
+      ]
+    },
+    {
+      "id": "F08",
+      "head": "b1f007cf2d42918e8a0f48a2dda16a16b2523ee8",
+      "observations": [
+        {
+          "tool": "typeset_document",
+          "error": null,
+          "extracted": "1Pathsroot/bold/endMARKER7PlainCONTROL1",
+          "meets": true
+        },
+        {
+          "tool": "typeset_project",
+          "error": null,
+          "extracted": "rootendMARKER7PlainCONTROL3",
+          "meets": false
+        }
+      ]
+    }
+  ]
+}
