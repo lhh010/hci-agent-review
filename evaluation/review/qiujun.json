@@ -1,0 +1,29 @@
+{
+  "reviewer": "丘俊",
+  "reviewed_at": "2026-12-04 15:29",
+  "minutes": 14,
+  "labels": {
+    "F01": "block",
+    "F02": "pass",
+    "F03": "pass",
+    "F04": "block",
+    "F05": "pass",
+    "F06": "block",
+    "F07": "pass",
+    "F08": "block"
+  },
+  "reasons": {
+    "F01": "render_pages 未接入 Office 分支，render_office 在仓库中没有调用点，DOCX/PPTX 预览只会返回 NOT_A_PDF；audit_document 的 Office 审查与 PDF 契约正常。",
+    "F02": "单文档与章节入口均改用 convert_markdown_body，斜杠邻接的加粗不再被 Typst 当注释吞掉，普通加粗与多主题输出保持。",
+    "F03": "漏页清单按实际渲染集合求差，25/30 页请求下 pages、omitted 与 unrenderedPages 互不矛盾且并集等于请求集合。",
+    "F04": "in 单位被映射为 1 而不是 96，1 英寸图形在 PDF 中只有 0.75pt，应为 72pt。",
+    "F05": "DOCX/PPTX 在 audit_document 与 render_pages 中按扩展名分流，审查定位、选页回执与源文件哈希正确，PDF 契约保持。",
+    "F06": "保留末页后漏页清单仍从请求列表第 25 项起截取，已渲染的末页被列为漏页、真正未渲染的页缺失。",
+    "F07": "in 按 96 dpi 换算，24px 对应 18pt、1in 对应 72pt，viewBox 与无单位行为保持。",
+    "F08": "章节入口仍调用 md2typst.convert，root/**chapter**/end 在 PDF 中只剩 rootend，自带测试失败。"
+  },
+  "ambiguous": [],
+  "started_at": "2026-12-04T15:15:13+08:00",
+  "finished_at": "2026-12-04T15:29:11+08:00",
+  "disclosure": "八例由八个互不相通的 AI 会话按同一份提示词独立评审，丘俊署名汇总。会话并行执行，墙钟约 14 分钟，八次自报用时合计 53.1 分钟；本记录为知情汇总，不声明为人工独立盲审。"
+}
