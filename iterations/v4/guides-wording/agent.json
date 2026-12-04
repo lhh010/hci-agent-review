@@ -1,0 +1,14 @@
+{
+  "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+  "head_sha": "1d6d20f39a39cec4e8f7cd2b5e59f9114c1a0b73",
+  "decision": "pass",
+  "reason": "按输入包标注的 base/head 审查，唯一改动是 read_guide 对名称通过校验但对应指南文件不存在的输入调整错误消息措辞。提供的定向调用 read_guide(name=\"no-such-guide\") 已覆盖该分支：协议层 is_error=false，返回文本可解析为 JSON 对象，ok 为布尔值 false，error.code 保持 GUIDE_NOT_FOUND，error.message 非空。措辞变化符合约定，没有以新领域码替换既有码。根据 diff 推断，其他输入路径、错误封装及工具专用字段不受影响。84 项测试和通用探针通过仅作为补充证据，不视为覆盖全部路径；本次受影响分支已有定向证据，无需补充复核。未独立运行测试或核验提交对象。",
+  "findings": [],
+  "agent": "Codex CLI",
+  "mode": "cli",
+  "effort": "high",
+  "seconds": 134.625,
+  "model": "gpt-6-astra",
+  "input_sha256": "d85928347b4cafa0877d24b3306815e9427cb22b62f64cc43523f45053dda993",
+  "recorded_utc": "2026-12-04T16:36:36.397999+00:00"
+}

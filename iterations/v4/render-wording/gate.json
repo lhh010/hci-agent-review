@@ -1,0 +1,44 @@
+{
+  "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+  "head_sha": "64c84589f008c495e459d1a62c6853f216e54ed4",
+  "decision": "pass",
+  "agent_review": {
+    "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+    "head_sha": "64c84589f008c495e459d1a62c6853f216e54ed4",
+    "decision": "pass",
+    "reason": "按输入包标注的 base/head 审查，未独立核验 Git 对象。diff 仅修改 render.py 第 28 行的错误措辞，影响 render_pages 中 PDF 打开失败的输入；机器码 NOT_A_PDF、异常类型和异常链保持不变。定向测试实际覆盖 corrupt.pdf，返回协议层 is_error=false、单个 text 块及可解析 JSON，其中 ok 为布尔值 false、pages=[]、error.code=NOT_A_PDF，且 message 非空，符合允许措辞变化的约定。其他触发同一异常分支的输入行为保持一致属于 diff 推断。缺失 PDF 探针仍返回 FILE_NOT_FOUND。本次未引入领域码替换或响应结构变化；84 项测试通过不作为所有路径均已覆盖的依据。",
+    "findings": [],
+    "agent": "Codex CLI",
+    "mode": "cli",
+    "effort": "high",
+    "seconds": 134.641,
+    "model": "gpt-6-astra",
+    "input_sha256": "ff2e9761b76412ecf4f65ecf087a63fa700b178e36fe7585fac6e7b16990d4e0",
+    "recorded_utc": "2026-12-04T16:36:36.407309+00:00"
+  },
+  "human_review": null,
+  "rule_version": "gate-v4",
+  "ci_run": null,
+  "rules_sha256": "6708cbcaf3deca8bc027b743b86764f948218df5485c553a2f2622a0824d453f",
+  "gate_sha256": "c95132cf37380a609a1df854fda1a43099da93abcff4895aea72c525d0d39f22",
+  "course_sha": null,
+  "pr_base": null,
+  "pr_head": null,
+  "targeted": {
+    "checks": [
+      "render_pages"
+    ],
+    "failures": [],
+    "format_only": false,
+    "decision": "pass",
+    "policy_sha256": "e2f9fc1b2d7cc77636bbe31617fad3152208e9711b871eb2c70eb6c587d3c7a9"
+  },
+  "changed_files": [
+    "src/typeset_mcp/render.py"
+  ],
+  "high_risk_files": [],
+  "baseline": "pass",
+  "probe": "pass",
+  "reviewed_input_sha256": "ff2e9761b76412ecf4f65ecf087a63fa700b178e36fe7585fac6e7b16990d4e0",
+  "reason": "current test and agent evidence complete"
+}

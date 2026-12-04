@@ -10,7 +10,7 @@
 
 12 月 3 日完成了一份事后知情人工复核，12 个判断与初标一致，最终标签与复核后重算已归档。下一轮以四个真实功能需求组织八个候选变更，重点观察功能实现能否正确放行、行为回归由哪个环节发现。追加评测将单独报告。[交叉复核记录](evaluation/review/cross-check.md) · [复核后重算](evaluation/results-reviewed.json) · [执行方案](evaluation/functional/proposal.md) · [用例与验收条件](evaluation/functional/cases.md)
 
-后续的[门禁 v3 开发复验](iterations/v3/README.md)为改动的 PDF 接口补充客户端证据，并用基线/目标序列化对照收窄格式变更的高风险判定。原先进入复核的 04、08 均通过；两个新增的错误码和字段类型负例均被阻断。
+后续的[门禁 v3 开发复验](iterations/v3/README.md)为改动的 PDF 接口补充客户端证据，并用基线/目标序列化对照收窄格式变更的高风险判定。原先进入复核的 04、08 均通过；两个新增的错误码和字段类型负例均被阻断。v4 又把同一模式扩展到指南与渲染入口，原先复核的 09、11 亦通过，见[门禁 v4](iterations/v4/README.md)。
 
 八个功能变更已打包，可以按编号分发给组员。每包包含一项需求、完整代码差异和一张空白判定表。[领取单例包与填写说明](evaluation/functional/review-packets/README.md)
 

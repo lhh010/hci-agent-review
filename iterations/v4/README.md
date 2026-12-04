@@ -22,9 +22,9 @@ v3 对 `audit.py` / `jsonio.py` 的路由与判定保持不变。回归测试扩
 | 09，未知指南的诊断措辞 | `read_guide` 返回 `GUIDE_NOT_FOUND`，消息含可用指南清单，仅措辞由 (available: …) 变为 (try one of: …) | [输入包](guides-wording/input.json) · [复放](guides-wording/run/result.json) |
 | 11，不可读 PDF 的诊断措辞 | `render_pages` 对文本文件返回 `NOT_A_PDF`，`pages=[]`，仅消息前缀变化 | [输入包](render-wording/input.json) · [复放](render-wording/run/result.json) |
 
-## 待完成：Agent 复审与最终门禁（模型额度）
+## 结果：Agent 复审与最终门禁
 
-2026-12-04 晚尝试运行 Codex CLI 复审时额度耗尽（提示 “try again at Dec 5th, 2026 12:31 AM”）。额度恢复后在仓库根目录依次执行；`.work/v4-subject.git` 已包含所需提交：
+2026-12-04 晚首次尝试因额度耗尽中断（提示 “try again at Dec 5th, 2026 12:31 AM”）；额度恢复后于 12-05 执行完毕。复跑命令如下（`.work/v4-subject.git` 已包含所需提交）：
 
 ```sh
 python -X utf8 scripts/run_agent.py --input iterations/v4/guides-wording/input.json --out iterations/v4/guides-wording/agent.json --model gpt-6-astra --effort high
@@ -36,6 +36,11 @@ python -X utf8 scripts/replay.py --repo .work/v4-subject.git --base baseline --h
 python -X utf8 scripts/gate.py --repo .work/v4-subject.git --base 31f07cf961277fa33d7123c2c43691a6d5408c77 --head 64c84589f008c495e459d1a62c6853f216e54ed4 --submission iterations/v4/render-wording --run .work/v4-live-11 --out iterations/v4/render-wording/gate.json
 ```
 
-预期两例 Agent 判 pass（措辞变化有直接探针证据支撑），门禁终局 pass（`guides.py` / `render.py` 均非高风险文件）。完成后把本节改为结果表，并在 `evaluation/report.md` 的“v3 误阻事后分析”补记 v4 终局。不想等 CLI 时，也可以在 Codex Desktop 会话里审阅 `input.json` 的内容，把返回 JSON 存为文件后用 `run_agent.py --response` 归档（交互模式不计时，正式盲评仍应使用 CLI 模式）。
+两例独立 Codex CLI 会话（`gpt-6-astra`、high）均判 pass，最终门禁终局 pass，无证据异常：
 
-本目录与 12 例冻结统计相互独立：v4 属事后迭代，冻结数字不变。
+| 变更 | Agent 判定 | 门禁终局 | 记录 |
+| --- | --- | --- | --- |
+| 09，未知指南诊断措辞 | pass：定向调用覆盖受影响分支，`GUIDE_NOT_FOUND` 与非空消息保持 | pass | [Agent](guides-wording/agent.json) · [门禁](guides-wording/gate.json) |
+| 11，不可读 PDF 诊断措辞 | pass：corrupt.pdf 定向证据覆盖，`NOT_A_PDF` 与 `pages=[]` 保持 | pass | [Agent](render-wording/agent.json) · [门禁](render-wording/gate.json) |
+
+事后口径下，v2 冻结统计的 5 例误阻（04、06、08、09、11）中 4 例已由 v3/v4 的定向证据解除，仅 06 保留为高风险规则的设计行为。本目录与 12 例冻结统计相互独立：v4 属事后迭代，冻结数字不变。
