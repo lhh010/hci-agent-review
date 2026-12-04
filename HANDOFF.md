@@ -7,7 +7,7 @@
 
 - **任务 A 已完成**：印伟辰 12 例复核（12/12 一致）、`evaluation/review/cross-check.md`、`fixtures/reviewed-labels.json`、`evaluation/results-reviewed.json` 均已归档；报告已改为正式口径，并新增“启发式评估”与“v3 误阻事后分析”两节（提交 `cb783a4`）。`CONTRIBUTIONS.md` 已建立，你们俩的学号待补。
 - **v4 定向检查已完成**：`guides.py` / `render.py` 的措辞类变更现在有直接探针证据；两例的 Agent 复审与最终门禁已于 12-05 执行并全部通过，误阻事后口径降至 1/6，见 [iterations/v4/README.md](iterations/v4/README.md)。
-- **你们当前最重要的任务仍是功能批独立标注**：按 [evaluation/functional/review-packets/README.md](evaluation/functional/review-packets/README.md) 领包，先写下自己的判定，再看任何 AI 结论。
+- **你们当前最重要的任务仍是功能批独立标注**：直接看 [evaluation/functional/TODO.md](evaluation/functional/TODO.md)（印伟辰 F01–F04，丘俊 F05–F08），材料就在 `evaluation/functional/annotations/`，先写下自己的判定，再看任何 AI 结论。
 - **稳定性抽查与打包脚本已就绪**：四例二次采样 4/4 判定一致，见 [evaluation/stability/README.md](evaluation/stability/README.md)；最终打包在干净工作树上运行 `python -X utf8 scripts/package.py --student-id <学号>`，截止 2026-12-31 23:59:59，三人各传一份。
 
 ## 0. 一句话现状

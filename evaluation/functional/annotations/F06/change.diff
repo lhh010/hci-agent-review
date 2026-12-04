@@ -1,0 +1,45 @@
+diff --git a/src/typeset_mcp/audit.py b/src/typeset_mcp/audit.py
+index 31d36e8..6865898 100644
+--- a/src/typeset_mcp/audit.py
++++ b/src/typeset_mcp/audit.py
+@@ -85,6 +85,9 @@ def _page_fonts(page) -> dict[str, dict]:
+             embedded = any(
+                 key in descriptor for key in ("/FontFile", "/FontFile2", "/FontFile3")
+             )
++        # Type3 fonts with /CharProcs are self-contained glyph programs
++        if not embedded and str(font.get("/Subtype")) == "/Type3" and "/CharProcs" in font:
++            embedded = True
+         name = str(base) if base is not None else str(_name)
+         name = name.split("+")[-1].lstrip("/")
+         fonts[name] = {
+diff --git a/src/typeset_mcp/mdlint.py b/src/typeset_mcp/mdlint.py
+index 4eea424..c8b95cd 100644
+--- a/src/typeset_mcp/mdlint.py
++++ b/src/typeset_mcp/mdlint.py
+@@ -351,7 +351,11 @@ def _check_frontmatter(frontmatter: dict, findings: list[Finding]) -> None:
+ def _cells(line: str) -> list[str]:
+     row = TABLE_ROW_RE.match(line)
+     inner = row.group(1) if row else line.strip().strip("|")
+-    return inner.split("|")
++    # GFM: \| inside a cell is an escaped pipe, not a column separator
++    # use a placeholder to protect it before splitting
++    inner = inner.replace("\\|", "\x00PIPE\x00")
++    cells = inner.split("|")
++    return [cell.replace("\x00PIPE\x00", "|") for cell in cells]
+ 
+ 
+ def _is_remote(target: str) -> bool:
+diff --git a/src/typeset_mcp/render.py b/src/typeset_mcp/render.py
+index 351cfce..d1a9f98 100644
+--- a/src/typeset_mcp/render.py
++++ b/src/typeset_mcp/render.py
+@@ -42,6 +42,9 @@ def render_pages(
+                 f"page numbers {invalid} are outside 1..{total}",
+             )
+     rendered = requested[:MAX_PAGES]
++    # always include the last page for visual review completeness
++    if len(requested) > MAX_PAGES and requested[-1] not in rendered:
++        rendered = rendered[:-1] + [requested[-1]]
+     omitted = len(requested) - len(rendered)
+     output_dir = path.parent / (path.stem + ".pages")
+     output_dir.mkdir(exist_ok=True)

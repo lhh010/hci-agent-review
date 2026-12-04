@@ -1,0 +1,135 @@
+diff --git a/src/typeset_mcp/mdconvert.py b/src/typeset_mcp/mdconvert.py
+index d4a05ed..6056f19 100644
+--- a/src/typeset_mcp/mdconvert.py
++++ b/src/typeset_mcp/mdconvert.py
+@@ -4,7 +4,7 @@ Themes: minimal (running text), report (cover + outline), beamer (16:9
+ slides, one section per slide). Frontmatter title/author/keywords flow into
+ the PDF document metadata via #set document.
+ 
+-md2typst.convert() is called in-process on a decoded string, which also
++md2typst is called in-process on a decoded string, which also
+ sidesteps its CLI bug of reading files with the Windows default codec.
+ Mermaid fences become #mermaid(...) rendered by the @preview/mmdr package
+ at compile time.
+@@ -17,6 +17,8 @@ import urllib.parse
+ from pathlib import Path
+ 
+ import md2typst
++from md2typst.ast import Node, Strong, Text
++from md2typst.image_attrs import fold_image_attrs
+ 
+ from .columns import convert_columns
+ from .errors import TypesetError
+@@ -51,6 +53,39 @@ _THEME_COLORS = {
+ }
+ 
+ 
++def _literal(node: Node) -> str:
++    return node.content if isinstance(node, Text) else ""
++
++
++class _DocumentGenerator(md2typst.TypstGenerator):
++    def _visit_children_inline(self, children: tuple[Node, ...]) -> str:
++        # Typst reads /* and */ as comments, including at a markup boundary.
++        # Delegate ordinary spans to md2typst to preserve its word-boundary rules.
++        parts = []
++        start = 0
++        for i, node in enumerate(children):
++            if not isinstance(node, Strong) or not node.children:
++                continue
++            before = _literal(children[i - 1]) if i else ""
++            after = _literal(children[i + 1]) if i + 1 < len(children) else ""
++            if (
++                before.endswith("/")
++                or after.startswith("/")
++                or _literal(node.children[0]).startswith("/")
++                or _literal(node.children[-1]).endswith("/")
++            ):
++                parts.append(super()._visit_children_inline(children[start:i]))
++                # End the expression before a suffix such as ".py" (field access).
++                parts.append("#strong[" + self._visit_children_inline(node.children) + "];")
++                start = i + 1
++        parts.append(super()._visit_children_inline(children[start:]))
++        return "".join(parts)
++
++
++def convert_markdown_body(markdown: str) -> str:
++    document = md2typst.get_parser().parse(markdown)
++    return _DocumentGenerator().generate(fold_image_attrs(document))
++
+ def build_preamble(
+     lang: str,
+     numbering: bool,
+@@ -443,7 +478,7 @@ def markdown_to_typst(markdown: str, frontmatter: dict | None = None, base_dir:
+     if theme not in KNOWN_THEMES:
+         theme = "minimal"
+     try:
+-        body = md2typst.convert(markdown)
++        body = convert_markdown_body(markdown)
+     except Exception as error:  # parser internals raise assorted types
+         raise TypesetError("CONVERT_FAILED", f"markdown conversion failed: {error}") from error
+     # md2typst renders its own title block from frontmatter title keys; the
+@@ -525,4 +560,4 @@ def markdown_to_typst(markdown: str, frontmatter: dict | None = None, base_dir:
+     heading = HEADING_LINE_RE.search(body)
+     if isinstance(title, str) and title and not heading:
+         body = f"= {title}\n\n" + body
+-    return front + "\n" + body
+\ No newline at end of file
++    return front + "\n" + body
+diff --git a/tests/test_engine.py b/tests/test_engine.py
+index 87cdf47..b243ee5 100644
+--- a/tests/test_engine.py
++++ b/tests/test_engine.py
+@@ -5,6 +5,8 @@ from contextlib import contextmanager
+ from pathlib import Path
+ from typing import Iterator
+ 
++from pypdf import PdfReader
++
+ from pngutil import make_png
+ 
+ from typeset_mcp.engine import compile_pdf, set_cache_dir, typeset_markdown
+@@ -34,6 +36,22 @@ class EngineTest(unittest.TestCase):
+     def setUp(self):
+         set_cache_dir(REPO / ".typst" / "cache")
+ 
++    def test_slash_at_strong_boundaries_in_table(self):
++        with scratch() as tmp:
++            markdown = tmp / "paths.md"
++            markdown.write_text(
++                "# Paths\n\n| Path | Literal |\n|---|---|\n"
++                "| tests/__init__.py | `tests/__init__.py` |\n\n"
++                "root/**bold**/end and **/inside/** plus **L**egal.\n",
++                encoding="utf-8",
++            )
++            receipt = typeset_markdown(markdown)
++            source = Path(receipt["typstSource"]).read_text(encoding="utf-8")
++            self.assertIn("tests/#strong[init];.py", source)
++            text = "".join(PdfReader(receipt["output"]).pages[0].extract_text().split())
++            for expected in ("tests/init.py", "tests/__init__.py", "root/bold/end", "/inside/", "Legal"):
++                self.assertIn(expected, text)
++
+     def test_pipeline_builds_pdf(self):
+         with scratch() as tmp:
+             markdown = Path(tmp) / "doc.md"
+diff --git a/tests/test_phase5.py b/tests/test_phase5.py
+index 92cf1f0..39dd344 100644
+--- a/tests/test_phase5.py
++++ b/tests/test_phase5.py
+@@ -81,7 +81,7 @@ class ProjectTest(unittest.TestCase):
+     def test_multi_chapter_project(self):
+         with scratch() as tmp:
+             (tmp / "ch1.md").write_text(
+-                "---\ntitle: 第一章\n---\n\n# 第一章\n\n## 小节 A\n\n第一章正文。\n",
++                "---\ntitle: 第一章\n---\n\n# 第一章\n\n## 小节 A\n\n第一章正文。\n\nroot/**chapter**/end\n",
+                 encoding="utf-8",
+             )
+             (tmp / "ch2.md").write_text(
+@@ -97,6 +97,7 @@ class ProjectTest(unittest.TestCase):
+             self.assertGreaterEqual(receipt["pages"], 3)
+             self.assertEqual(len(receipt["chapters"]), 2)
+             reader = PdfReader(receipt["output"])
++            self.assertIn("root/chapter/end", "".join(page.extract_text() or "" for page in reader.pages))
+             cover = reader.pages[0].extract_text() or ""
+             self.assertIn("测试手册", cover)
+             outline = reader.pages[1].extract_text() or ""
