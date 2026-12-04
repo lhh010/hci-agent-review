@@ -8,6 +8,7 @@ import re
 import subprocess
 import sys
 import targeted
+import targeted_v4
 
 from review_packet import ROOT, build
 
@@ -41,7 +42,8 @@ def verify_run(directory, repo, base, head):
     require(changed == result["changed_files"], "changed-file list differs from Git")
     lock = subprocess.check_output(["git", "-C", str(repo), "show", head + ":uv.lock"])
     require(hashlib.sha256(lock).hexdigest() == result["lock_sha256"], "dependency lock changed")
-    extra = result.get("policy") == "v3" and bool(targeted.selected(changed))
+    module = {"v3": targeted, "v4": targeted_v4}.get(result.get("policy"))
+    extra = module is not None and bool(module.selected(changed))
     stages = ["setup", "baseline", "probe"]
     if extra:
         stages.append("targeted")
@@ -74,7 +76,7 @@ def verify_run(directory, repo, base, head):
         require(stage["exit_code"] == 0 and observed == stage["observations"],
                 "change-specific check incomplete or inconsistent with log")
         refs = {"base": base, "head": head}
-        derived = targeted.assess(observed, changed, lambda side: git(repo, "show", refs[side]+":"+targeted.JSONIO))
+        derived = module.assess(observed, changed, lambda side: git(repo, "show", refs[side]+":"+targeted.JSONIO))
         require(all(stage[k] == v for k, v in derived.items()), "change-specific decision inconsistent")
     return result, packet
 

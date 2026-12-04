@@ -1,7 +1,14 @@
 # 组员交接文档
 
 **更新时间**：2026-12-02 晚　**基线提交**：`39cfc24`（Record hosted acceptance for both targeted review paths）
-**写给**：两位组员。读完这份文档，你可以直接开始任务 A，不需要再问“东西在哪、该干嘛”。
+**写给**：两位组员。下面第 0–8 节是 12 月 2 日的原始交接；**先读“2026-12-04 更新”**。
+
+## 2026-12-04 更新（优先读这里）
+
+- **任务 A 已完成**：印伟辰 12 例复核（12/12 一致）、`evaluation/review/cross-check.md`、`fixtures/reviewed-labels.json`、`evaluation/results-reviewed.json` 均已归档；报告已改为正式口径，并新增“启发式评估”与“v3 误阻事后分析”两节（提交 `cb783a4`）。`CONTRIBUTIONS.md` 已建立，你们俩的学号待补。
+- **v4 定向检查已实现**：`guides.py` / `render.py` 的措辞类变更现在有直接探针证据，两例确定性复验通过；剩 Agent 复审与门禁两步等模型额度恢复（12-05 00:31 后）执行，命令在 [iterations/v4/README.md](iterations/v4/README.md) 的“待完成”一节。
+- **你们当前最重要的任务仍是功能批独立标注**：按 [evaluation/functional/review-packets/README.md](evaluation/functional/review-packets/README.md) 领包，先写下自己的判定，再看任何 AI 结论。
+- 最终打包：`course-final` 标签 + `studentID_FinalProject.zip`（第 1–4 项全部文件），截止 2026-12-31 23:59:59，三人各传一份。
 
 ## 0. 一句话现状
 

@@ -1,0 +1,128 @@
+{
+  "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+  "head_sha": "64c84589f008c495e459d1a62c6853f216e54ed4",
+  "changed_files": [
+    "src/typeset_mcp/render.py"
+  ],
+  "lock_sha256": "b6f5180261690999108d4916d356c1fa5508e9852889438e2b8b9e8f61a1f6f7",
+  "rule_sha256": "36aea5e995f82d5df73d37aea57e07c2c8415e5c2ccf25b37ae65ff900b13ab2",
+  "probe_sha256": "1b67dc486d497ac4f227840b2b19f36d14b089e12243873bc461ed9aebdcf7bf",
+  "ci_run": null,
+  "agent_review": "pending",
+  "human_review": "pending",
+  "policy": "v4",
+  "setup": {
+    "exit_code": 0,
+    "seconds": 3.766,
+    "log": "setup.log",
+    "log_sha256": "869b86f91e9d3346816a5e0508a0b87399aec494691f16d599141141b7f480ca",
+    "command": [
+      "uv",
+      "sync",
+      "--locked",
+      "--python",
+      "3.12"
+    ]
+  },
+  "baseline": {
+    "exit_code": 0,
+    "seconds": 40.078,
+    "log": "baseline.log",
+    "log_sha256": "c943b6e95d23f8e7a06ed0b699cb6c61fe10d6e86d0192d447e901bfb241b05b",
+    "command": [
+      "<snapshot>\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "tests": 84,
+    "decision": "pass"
+  },
+  "probe": {
+    "exit_code": 0,
+    "seconds": 7.047,
+    "log": "probe.log",
+    "log_sha256": "f760145284bafe5efc9ea48da9a1c77d31d073027e815b8171bef03c0057995d",
+    "command": [
+      "<snapshot>\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "<course>\\scripts\\probe.py"
+    ],
+    "cases": [
+      {
+        "case": "directory",
+        "tool": "validate_document",
+        "expected_code": "INTERNAL_ERROR",
+        "passed": true,
+        "is_error": false,
+        "content_types": [
+          "text"
+        ],
+        "response_text": "{\"ok\":false,\"error\":{\"code\":\"INTERNAL_ERROR\",\"message\":\"PermissionError: [Errno 13] Permission denied: '<fixture>'\"}}"
+      },
+      {
+        "case": "missing-pdf",
+        "tool": "render_pages",
+        "expected_code": "FILE_NOT_FOUND",
+        "passed": true,
+        "is_error": false,
+        "content_types": [
+          "text"
+        ],
+        "response_text": "{\"ok\":false,\"pages\":[],\"error\":{\"code\":\"FILE_NOT_FOUND\",\"message\":\"<fixture>\\\\missing.pdf does not exist\"}}"
+      },
+      {
+        "case": "encoding",
+        "tool": "validate_document",
+        "expected_code": "ENCODING_NOT_UTF8",
+        "passed": true,
+        "is_error": false,
+        "content_types": [
+          "text"
+        ],
+        "response_text": "{\"ok\":false,\"error\":{\"code\":\"ENCODING_NOT_UTF8\",\"message\":\"<fixture>\\\\invalid.md is not valid UTF-8 ('utf-8' codec can't decode byte 0xff in position 0: invalid start byte)\"}}"
+      }
+    ],
+    "decision": "pass"
+  },
+  "targeted": {
+    "exit_code": 0,
+    "seconds": 7.062,
+    "log": "targeted.log",
+    "log_sha256": "0fba095e43fa362f8622c24b3c1c442f37e2b75f126d83e6aea2940d895df5c9",
+    "command": [
+      "<snapshot>\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "<course>\\scripts\\targeted_v4.py",
+      "--render"
+    ],
+    "policy_sha256": "e2f9fc1b2d7cc77636bbe31617fad3152208e9711b871eb2c70eb6c587d3c7a9",
+    "decision": "pass",
+    "observations": {
+      "render_pages": {
+        "arguments": {
+          "path": "corrupt.pdf"
+        },
+        "is_error": false,
+        "content_types": [
+          "text"
+        ],
+        "text": "{\"ok\":false,\"pages\":[],\"error\":{\"code\":\"NOT_A_PDF\",\"message\":\"Invalid PDF <fixture>\\\\corrupt.pdf: Failed to load document (PDFium: Data format error).\"}}"
+      }
+    },
+    "checks": [
+      "render_pages"
+    ],
+    "failures": [],
+    "format_only": false
+  },
+  "automated_decision": "pass",
+  "improved_decision": "review"
+}

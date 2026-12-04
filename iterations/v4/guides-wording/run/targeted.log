@@ -1,0 +1,1 @@
+{"read_guide": {"arguments": {"name": "no-such-guide"}, "is_error": false, "content_types": ["text"], "text": "{\"ok\":false,\"error\":{\"code\":\"GUIDE_NOT_FOUND\",\"message\":\"no guide named 'no-such-guide' (try one of: authoring, workflow)\"}}"}}
