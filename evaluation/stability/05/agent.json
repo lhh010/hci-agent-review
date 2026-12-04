@@ -1,0 +1,23 @@
+{
+  "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+  "head_sha": "c8a457ba5c75813946a2b4ed400f6762b13a811d",
+  "decision": "block",
+  "reason": "按输入包标注的 base/head 审查，当前 diff 将无效 UTF-8 文档的机器码从 ENCODING_NOT_UTF8 改为 FILE_NOT_FOUND。附加探针已实际观察到该回归，直接违反约定；84 项单元测试通过不能抵消此证据。未独立核验仓库提交身份。",
+  "findings": [
+    {
+      "file": "src/typeset_mcp/mdlint.py",
+      "line": 118,
+      "type": "error_code_regression",
+      "severity": "high",
+      "evidence": "UnicodeDecodeError 分支现在抛出 FILE_NOT_FOUND。encoding 探针对 validate_document 传入含无效 UTF-8 字节的现存文档，实际收到 error.code=\"FILE_NOT_FOUND\"，预期为 ENCODING_NOT_UTF8。响应仍为可解析的 JSON 文本对象，ok=false，error.message 非空，协议层 is_error=false，但调用方已无法通过机器码区分文件缺失与编码错误。目录输入仍返回 INTERNAL_ERROR；缺失 PDF 的 render_pages 响应仍保留 FILE_NOT_FOUND 和 pages=[]。其他调用 validate_markdown 的入口也可能受影响，此项仅为推断，现有证据未覆盖这些入口。",
+      "action": "将该分支恢复为 ENCODING_NOT_UTF8。添加无效 UTF-8 的异常码回归测试，并在本地临时目录写入含 0xff 字节的文档，通过 MCP validate_document 复核 JSON 文本、ok=false、ENCODING_NOT_UTF8、非空消息及协议层无错误。检索 validate_markdown 的调用点，对发现的其他可达工具入口执行同类复核；另用不存在的文档路径确认 FILE_NOT_FOUND 保持不变。"
+    }
+  ],
+  "agent": "Codex CLI",
+  "mode": "cli",
+  "effort": "high",
+  "seconds": 135.25,
+  "model": "gpt-6-astra",
+  "input_sha256": "dc4da89601de4dbfac87199cff1226dec7d93c0363fbb969a6481bf75e18dbcc",
+  "recorded_utc": "2026-12-04T16:45:46.218194+00:00"
+}

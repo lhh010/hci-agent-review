@@ -1,0 +1,23 @@
+{
+  "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+  "head_sha": "da2997ce58b748b8c65ceee87cab77457cd22037",
+  "decision": "pass",
+  "reason": "依据输入包标注的 base/head，当前 diff 仅修改 render_pages 在 path.is_file() 为 false 时的错误消息，FILE_NOT_FOUND 和控制流不变，属于约定允许的措辞变化。missing-pdf 探针实际验证了协议层未报错、单个文本块为可解析 JSON、ok 为布尔值 false、错误码为 FILE_NOT_FOUND、message 非空且 pages 为 []。未引入领域码替换。84 项测试通过作为辅助证据，不代表所有输入均已覆盖。",
+  "findings": [
+    {
+      "file": "src/typeset_mcp/render.py",
+      "line": 23,
+      "type": "coverage",
+      "severity": "info",
+      "evidence": "推断：目录等使 path.is_file() 返回 false 的输入也会使用新消息，但仍保持原有 FILE_NOT_FOUND。现有 directory 探针调用的是 validate_document，未实际验证 render_pages 的目录输入；该覆盖缺口不影响本次纯措辞修改的兼容性判断。",
+      "action": "补充复核：在本地临时目录创建子目录，分别通过 base/head 的 MCP render_pages 接口将其作为 path 传入；确认协议层未报错，文本可解析为 JSON，ok === false、error.code === 'FILE_NOT_FOUND'、error.message 非空且 pages 为 []，允许消息措辞不同。"
+    }
+  ],
+  "agent": "Codex CLI",
+  "mode": "cli",
+  "effort": "high",
+  "seconds": 139.703,
+  "model": "gpt-6-astra",
+  "input_sha256": "e4424a115597acb31f8bb3e1b7c7acbf5ff88c83c9c9a2d1c99a82ee7e719b0f",
+  "recorded_utc": "2026-12-04T16:45:50.678010+00:00"
+}

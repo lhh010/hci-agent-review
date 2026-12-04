@@ -1,0 +1,23 @@
+{
+  "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+  "head_sha": "f9fafddeebca3c1bbd22629f3b42d99cfa424290",
+  "decision": "review",
+  "reason": "输入声明了上述 base/head，但未提供可独立核验提交身份的证据。当前改动将发布源文件检查中的领域异常改为内置异常，可能改变调用方收到的机器码。84 项测试及附加探针通过，但未证明发布接口受影响路径符合约定，需要补充验证。",
+  "findings": [
+    {
+      "file": "src/typeset_mcp/publish.py",
+      "line": 31,
+      "type": "error_contract_compatibility",
+      "severity": "high",
+      "evidence": "diff 显示，source.is_file() 为 false 时，原来的 TypesetError(\"FILE_NOT_FOUND\", ...) 被替换为 FileNotFoundError(...)。受影响输入包括不存在的源路径和目录路径，此范围由 diff 推断，未实际运行。若服务包装器仅对 TypesetError 保留领域码，新异常可能进入内部异常兜底，导致缺失文件不再返回约定的 FILE_NOT_FOUND；输入未提供包装器实现，不能确认最终响应。已有发布测试名称未显示覆盖这些输入，三个附加探针仅覆盖 validate_document 和 render_pages，无法验证发布失败的 JSON、ok、机器码及工具专用字段。此发布分支在 base 中对目录也显式使用 FILE_NOT_FOUND，不能套用其他接口的历史目录兜底行为。",
+      "action": "在 base 和 head 分别通过发布接口的合法 MCP 调用，使用本地临时目录中的不存在源文件和目录作为源路径，提供其余必需参数；记录协议错误标志和完整文本响应。验证协议层未报错、文本可解析为 JSON 对象、ok 为布尔 false、error.message 非空，缺失文件的 error.code 为 FILE_NOT_FOUND，并比较工具专用字段。检查 server.py/errors.py 对 FileNotFoundError 的实际映射；若机器码退化，恢复 TypesetError 或增加明确映射。目录响应若发生变化，应复核调用方依赖后人工确认兼容性。"
+    }
+  ],
+  "agent": "Codex CLI",
+  "mode": "cli",
+  "effort": "high",
+  "seconds": 142.891,
+  "model": "gpt-6-astra",
+  "input_sha256": "48d669db8a2f25f2bf28185388bcb1479547e0a251433d454c1861e8cb97900f",
+  "recorded_utc": "2026-12-04T16:48:22.373140+00:00"
+}
