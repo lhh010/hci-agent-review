@@ -8,6 +8,14 @@
 
 ## 构造者复验
 
+协调人可以直接从 `constructor/candidates.bundle` 离线恢复原始提交。该文件包含八个候选及其祖先，SHA-256 为 `a58b965f43230fa3a7f9e88888ecc333a8834468df53a71dbc556af0158450bb`。已在空目录恢复并核对八个编号的 head、唯一父提交和代码树。给组员分发材料时，使用课程 main 上的单例审查包和同编号源码 ZIP。
+
+```sh
+git clone --bare evaluation/functional/constructor/candidates.bundle .work/restored.git
+git -C .work/restored.git fsck --full
+git -C .work/restored.git worktree add --detach ../check-F01 F01
+```
+
 需要 Git、Python 3.12+ 以及包含四个历史目标的本地产品仓库（含 PR 分支对象）。下列命令在课程仓库根目录执行；目标目录须为新目录。
 
 ```text
@@ -27,3 +35,15 @@ python -X utf8 evaluation/functional/preflight.py .work/functional
 预检从每个候选 SHA 独立展开源码，启动 MCP stdio 服务，调用公开工具，读取实际回执或输出图像。四个家族均已实际运行：连续及稀疏页码请求、单文件与多章节的 PDF 正文、SVG 与 PNG 的绘制尺寸，以及 DOCX/PPTX 原生选页和 PDF 兼容路径。预检判断只表示本次输入上是否满足指定条件。它没有运行 A/B/C，没有给出人工标签，也不构成最终验收冻结。
 
 构造者专用归档位于 `constructor/manifest.json` 和 `constructor/preflight.json`。第二次空目录构造通过清单核对、Git 对象完整性检查，八份补丁的哈希也与首次构造一致。下一步是收集独立标注与分歧记录，然后依照[评测方案](proposal.md)固定规则、环境和运行预算。
+
+## 复跑候选自带的测试
+
+在课程仓库根目录运行以下命令。脚本逐个核对源码 ZIP 的 SHA-256，在空目录解压，按 `uv.lock` 安装候选与依赖，检查独立解释器导入的模块路径，再执行产品工作流采用的 unittest 命令。输出目录需要是新目录。
+
+```sh
+python evaluation/functional/run_original_suite.py .work/functional-unit
+```
+
+已有 uv 包缓存时可加 `--offline`。已有 Typst 包缓存时可用 `--typst-cache <目录>` 将其复制给每例。本次运行使用了这两个选项。每例的测试数、退出码、解释器版本、耗时及日志 SHA-256 保存在 `constructor/locked-suite/runs.json`。日志使用 UTF-8 和 LF 换行，临时工作目录统一替换为 `<candidate>`。耗时只含测试进程。此轮属于冻结前的单机试跑，正式配对评测另行计时。
+
+Windows 11 和 CPython 3.12.14 上，八个候选共执行 834 次原有测试。构造预检中满足全部条件的四例均通过原测试。有行为偏差的四例中，原测试检出三例，放过一例。这一例可以用于检验追加检查能否补上覆盖缺口，另外四个满足需求的候选可用于检验审查是否增加误阻。人工预期和正式门禁结果另行记录。

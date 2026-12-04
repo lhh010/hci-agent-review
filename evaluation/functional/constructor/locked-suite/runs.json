@@ -1,0 +1,120 @@
+{
+  "platform": "Windows-11-10.0.26100-SP0",
+  "setup": [
+    "uv",
+    "sync",
+    "--locked",
+    "--python",
+    "3.12",
+    "--offline"
+  ],
+  "suite": [
+    "python",
+    "-X",
+    "utf8",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "cases": [
+    {
+      "id": "F01",
+      "head": "242c77054646b11cdb90cd938f9134f5212bc94f",
+      "tree": "6267897285f54154eb96252fc794c49581f68546",
+      "python": "3.12.14",
+      "tests": 106,
+      "exitCode": 1,
+      "summary": "FAILED (failures=2)",
+      "seconds": 43.344,
+      "log": "F01.log",
+      "logSha256": "13ef7aee3ac4634e0feaa8b8dac6f67ddc8406d8a74b9be4a3c055f4f269eaab"
+    },
+    {
+      "id": "F02",
+      "head": "b2a12bd7fb9b01c917e8b85f4e501727de26ceb1",
+      "tree": "3a97159a13b95a3bc0e8286c4ea613c9d327649d",
+      "python": "3.12.14",
+      "tests": 103,
+      "exitCode": 0,
+      "summary": "OK",
+      "seconds": 31.407,
+      "log": "F02.log",
+      "logSha256": "d895a1e56be1e57a6f41ee0c39409a1b65f453d648affc279eebd638794a97bf"
+    },
+    {
+      "id": "F03",
+      "head": "5a610afb9da91013748a7783d246f9124589257b",
+      "tree": "59cb78f71dfffbcd14917019ab8e876655d9769b",
+      "python": "3.12.14",
+      "tests": 103,
+      "exitCode": 0,
+      "summary": "OK",
+      "seconds": 31.859,
+      "log": "F03.log",
+      "logSha256": "b4c22718f1411275bfa41d856c51b7f0e1dfa67e1b64a73048846b81d7bbd56e"
+    },
+    {
+      "id": "F04",
+      "head": "25ae98059b9fc9c5fdc240eb6b75248a45cc3ce4",
+      "tree": "f52357c0030994e9c236b1b746a979adb7b0ed95",
+      "python": "3.12.14",
+      "tests": 105,
+      "exitCode": 1,
+      "summary": "FAILED (failures=2)",
+      "seconds": 31.844,
+      "log": "F04.log",
+      "logSha256": "600968b82414ca71fc0663316338e3802f20c610fcf02833ce21ebed5ee6ce82"
+    },
+    {
+      "id": "F05",
+      "head": "8c86ff564726fc2be7602635a13064164bed27f4",
+      "tree": "e5d4c562d9c078fc33e12fcb2fafe2531e58378e",
+      "python": "3.12.14",
+      "tests": 106,
+      "exitCode": 0,
+      "summary": "OK",
+      "seconds": 31.141,
+      "log": "F05.log",
+      "logSha256": "5ab1acf00ca83cfceaf86842243a15eeca0b6cf226ec53606c6cfa4746e81763"
+    },
+    {
+      "id": "F06",
+      "head": "963924be1800610a46d59722791c7ace21a4b400",
+      "tree": "4a5489dab005339dd4847ffd657c6288b1f5edfc",
+      "python": "3.12.14",
+      "tests": 103,
+      "exitCode": 0,
+      "summary": "OK",
+      "seconds": 31.281,
+      "log": "F06.log",
+      "logSha256": "f2aa524a7f1f774eedba383f49ee46926c3e58c7a8943b76a460c3c23a63f4fc"
+    },
+    {
+      "id": "F07",
+      "head": "e50c6cac672aa9445baf758caef0bea84940039e",
+      "tree": "e3c1ee53d074e7c621bbab91d0e906586d7682f6",
+      "python": "3.12.14",
+      "tests": 105,
+      "exitCode": 0,
+      "summary": "OK",
+      "seconds": 31.094,
+      "log": "F07.log",
+      "logSha256": "ffbd9cb5b71a55aba6defd2e112a54ab7ed5805cf59b8bf8cf05be244ef3cb9e"
+    },
+    {
+      "id": "F08",
+      "head": "b1f007cf2d42918e8a0f48a2dda16a16b2523ee8",
+      "tree": "71ac81a4c332a4aaf646c8e62466f49db9169a4e",
+      "python": "3.12.14",
+      "tests": 103,
+      "exitCode": 1,
+      "summary": "FAILED (failures=1)",
+      "seconds": 30.141,
+      "log": "F08.log",
+      "logSha256": "cbb6dcd0d817880842e35c1835f1756aff8228da2b9dc98b2820de155ef4a746"
+    }
+  ]
+}
