@@ -1,0 +1,58 @@
+[
+  {
+    "id": "F01",
+    "base": "190af69b323e2b662fa6ff26a25a3947550eddd4",
+    "head": "242c77054646b11cdb90cd938f9134f5212bc94f",
+    "tree": "6267897285f54154eb96252fc794c49581f68546",
+    "zipSha256": "19f585e252a25830dba33f8de60d40eab9772e3005563aab47fba97d09a5e3a9"
+  },
+  {
+    "id": "F02",
+    "base": "32565534363762f4c56926006606ee8d9a9376f9",
+    "head": "b2a12bd7fb9b01c917e8b85f4e501727de26ceb1",
+    "tree": "3a97159a13b95a3bc0e8286c4ea613c9d327649d",
+    "zipSha256": "18c023289c751e47b9f4a8753ba1644059fb7e488cf1182607a1f92b14386312"
+  },
+  {
+    "id": "F03",
+    "base": "b21c64daf2ecf3ca12c47b78b9d8a90ccf5c67ff",
+    "head": "5a610afb9da91013748a7783d246f9124589257b",
+    "tree": "59cb78f71dfffbcd14917019ab8e876655d9769b",
+    "zipSha256": "3d896a1683b8ac4286415a17a4090b120c3815d9f1ed781af5d8256a3b16d36b"
+  },
+  {
+    "id": "F04",
+    "base": "190af69b323e2b662fa6ff26a25a3947550eddd4",
+    "head": "25ae98059b9fc9c5fdc240eb6b75248a45cc3ce4",
+    "tree": "f52357c0030994e9c236b1b746a979adb7b0ed95",
+    "zipSha256": "f4ebf7fe8160043f567323b6308884a6908a9e56dc675e67f41c03f2ae60ae60"
+  },
+  {
+    "id": "F05",
+    "base": "190af69b323e2b662fa6ff26a25a3947550eddd4",
+    "head": "8c86ff564726fc2be7602635a13064164bed27f4",
+    "tree": "e5d4c562d9c078fc33e12fcb2fafe2531e58378e",
+    "zipSha256": "55e1324ebf03e9c664a21d5888c8032ba88ff5e5afedef025a482fc7e35e5f6a"
+  },
+  {
+    "id": "F06",
+    "base": "b21c64daf2ecf3ca12c47b78b9d8a90ccf5c67ff",
+    "head": "963924be1800610a46d59722791c7ace21a4b400",
+    "tree": "4a5489dab005339dd4847ffd657c6288b1f5edfc",
+    "zipSha256": "8b51ce249d64645287c8b0e78c8c8fb92a603c3999eaa6495c54b1cff8f8e9de"
+  },
+  {
+    "id": "F07",
+    "base": "190af69b323e2b662fa6ff26a25a3947550eddd4",
+    "head": "e50c6cac672aa9445baf758caef0bea84940039e",
+    "tree": "e3c1ee53d074e7c621bbab91d0e906586d7682f6",
+    "zipSha256": "b393afebe5193c4afd2daafe8ab7623df9b2b8866111ba97b1a02fc574c55249"
+  },
+  {
+    "id": "F08",
+    "base": "32565534363762f4c56926006606ee8d9a9376f9",
+    "head": "b1f007cf2d42918e8a0f48a2dda16a16b2523ee8",
+    "tree": "71ac81a4c332a4aaf646c8e62466f49db9169a4e",
+    "zipSha256": "5aa1984ef0725c8f23d040150b038667b92dd8696c8a0f88b35cc9c1724b30e0"
+  }
+]
