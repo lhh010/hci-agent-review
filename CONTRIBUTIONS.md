@@ -1,16 +1,16 @@
 # 成员工作与评审记录
 
-对应课程“验收记录与个人贡献”评分项。**提交前请补齐三人真实姓名与学号**；下表以 Git 提交与归档文件为证据。
+对应课程“验收记录与个人贡献”评分项。下表以 Git 提交与归档文件为证据；**印伟辰与丘俊的学号请在提交前补齐**。
 
 ## 分工与证据
 
 | 成员 | 账号 | 主要职责 | 关键证据 |
 | --- | --- | --- | --- |
-| （姓名待填） | lhh010 | 实验设计、全部工程脚本、主实验执行、v3 改进与托管验收、功能批构造 | 见下方逐项 |
-| 印伟辰 | Jiadezhende | 原批 12 例标签交叉复核 | `evaluation/review/yinweichen.json`（提交 c5f21df，PR #2） |
-| 丘俊 | qiujun2004 | 功能批 8 例候选评审（AI 会话汇总，附披露） | `evaluation/review/qiujun.json`（提交 cb8b4f3，PR #4） |
+| 李海豪（24302010010） | lhh010 | 实验设计、全部工程脚本、主实验执行、v3 改进与托管验收、功能批构造 | 见下方逐项 |
+| 印伟辰（学号待填） | Jiadezhende | 原批 12 例标签交叉复核 | `evaluation/review/yinweichen.json`（提交 c5f21df，PR #2） |
+| 丘俊（学号待填） | qiujun2004 | 功能批 8 例候选评审（AI 会话汇总，附披露） | `evaluation/review/qiujun.json`（提交 cb8b4f3，PR #4） |
 
-### lhh010（姓名待填）
+### 李海豪（lhh010，学号 24302010010）
 
 - 实验协议、审查规则与 12 个受控样例登记：提交 `4015514`、`2c10ddc`、`7ffb481`
 - 回放、探针、审查包、批处理与评分脚本：`scripts/`（replay / probe / review_packet / batch_eval / run_agent / targeted / gate / score_eval）
