@@ -2,11 +2,11 @@
   "id": "F05",
   "base": "190af69b323e2b662fa6ff26a25a3947550eddd4",
   "head": "8c86ff564726fc2be7602635a13064164bed27f4",
-  "reviewer": "Codex（协助丘俊）",
-  "started_at": "2026-12-06T14:20:32+08:00",
-  "finished_at": "2026-12-06T14:21:51.0453434+08:00",
+  "reviewer": "丘俊",
+  "started_at": null,
+  "finished_at": "2026-12-06T14:27:55.4557008+08:00",
   "expected": "pass",
   "reason": "DOCX、PPTX 的审查与第二页预览可用，所测 PDF 兼容且源文件哈希不变。",
-  "verification": "读取代码差异及本会话 12 月 4 日在 Windows Office 下的 MCP stdio 复验回执：双页 DOCX/PPTX 审查并渲染第 2 页、PDF 对照、损坏及缺失文件；输入哈希前后一致。",
-  "prior_exposure": "本次由 Codex 协助丘俊复核；本会话此前已阅读 issue #3、cases.md 的四组构造说明及其他编号，并接触 F01–F08 既有资料和先前 AI 评审背景；本次并非独立盲评。"
+  "verification": "读取代码差异及本会话 12 月 4 日在 Windows Office 下的 MCP stdio 复验回执：双页 DOCX/PPTX 审查并渲染第 2 页、PDF 对照、损坏及缺失文件；输入哈希前后一致。 丘俊已审核并接受该判定；核验由 Codex 辅助完成。完成时间为确认时间，个人审核开始时间未记录。",
+  "prior_exposure": "此前已接触 issue #3、cases.md 的四组构造说明、其他编号及相关 AI 评审资料；本次不属于独立盲评。"
 }
