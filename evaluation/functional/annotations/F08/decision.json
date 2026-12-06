@@ -2,11 +2,11 @@
   "id": "F08",
   "base": "32565534363762f4c56926006606ee8d9a9376f9",
   "head": "b1f007cf2d42918e8a0f48a2dda16a16b2523ee8",
-  "reviewer": null,
-  "started_at": null,
-  "finished_at": null,
-  "expected": null,
-  "reason": null,
-  "verification": null,
-  "prior_exposure": null
+  "reviewer": "Codex（协助丘俊）",
+  "started_at": "2026-12-06T14:20:32+08:00",
+  "finished_at": "2026-12-06T14:21:51.0953788+08:00",
+  "expected": "block",
+  "reason": "多章节 PDF 中斜杠相邻加粗词丢失，单文档和普通加粗对照正常。",
+  "verification": "MCP stdio 分别调用 typeset_document 和 typeset_project，提取正文：项目入口输出 rootend.py TAILX，预期 root/BOLDX/end.py TAILX；普通加粗对照通过。",
+  "prior_exposure": "本次由 Codex 协助丘俊复核；本会话此前已阅读 issue #3、cases.md 的四组构造说明及其他编号，并接触 F01–F08 既有资料和先前 AI 评审背景；本次并非独立盲评。"
 }

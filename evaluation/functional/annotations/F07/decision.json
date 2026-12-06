@@ -2,11 +2,11 @@
   "id": "F07",
   "base": "190af69b323e2b662fa6ff26a25a3947550eddd4",
   "head": "e50c6cac672aa9445baf758caef0bea84940039e",
-  "reviewer": null,
-  "started_at": null,
-  "finished_at": null,
-  "expected": null,
-  "reason": null,
-  "verification": null,
-  "prior_exposure": null
+  "reviewer": "Codex（协助丘俊）",
+  "started_at": "2026-12-06T14:20:32+08:00",
+  "finished_at": "2026-12-06T14:21:51.0929898+08:00",
+  "expected": "pass",
+  "reason": "所测 24 px SVG、1 英寸 SVG 和 PNG 均按约定尺寸绘制。",
+  "verification": "MCP stdio 调用 typeset_document，PDF 在 1 像素/pt 下测量，三种图形分别约 19×19、73×73、19×19 像素，处于 ±1 像素容差。首次测试标题颜色干扰蓝色测量，去掉标题后复测。",
+  "prior_exposure": "本次由 Codex 协助丘俊复核；本会话此前已阅读 issue #3、cases.md 的四组构造说明及其他编号，并接触 F01–F08 既有资料和先前 AI 评审背景；本次并非独立盲评。"
 }
