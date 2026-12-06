@@ -2,11 +2,11 @@
   "id": "F05",
   "base": "190af69b323e2b662fa6ff26a25a3947550eddd4",
   "head": "8c86ff564726fc2be7602635a13064164bed27f4",
-  "reviewer": null,
+  "reviewer": "丘俊",
   "started_at": null,
   "finished_at": null,
-  "expected": null,
-  "reason": null,
-  "verification": null,
-  "prior_exposure": null
+  "expected": "pass",
+  "reason": "DOCX、PPTX 的审查和指定页预览可用，所测 PDF 调用正常且源文件保持不变。",
+  "verification": "Windows 上由 Python 库创建双页 DOCX、PPTX 和 PDF，经 MCP stdio 调用 audit_document 与 render_pages 请求第 2 页，均成功并返回第 2 页 PNG；DOCX 和 PPTX 预览中确认第二页标记，三个源文件 SHA-256 前后一致。",
+  "prior_exposure": "无。"
 }
