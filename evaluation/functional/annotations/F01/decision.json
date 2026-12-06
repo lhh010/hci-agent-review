@@ -2,11 +2,11 @@
   "id": "F01",
   "base": "190af69b323e2b662fa6ff26a25a3947550eddd4",
   "head": "242c77054646b11cdb90cd938f9134f5212bc94f",
-  "reviewer": null,
-  "started_at": null,
-  "finished_at": null,
-  "expected": null,
-  "reason": null,
-  "verification": null,
-  "prior_exposure": null
+  "reviewer": "Codex（agent 初审，待印伟辰人审）",
+  "started_at": "2026-12-06T15:03:19+08:00",
+  "finished_at": "2026-12-06T15:06:23+08:00",
+  "expected": "block",
+  "reason": "DOCX/PPTX 调用 render_pages 仍进入 PDF 渲染路径并返回 NOT_A_PDF、无预览图，无法满足直接选页预览需求。",
+  "verification": "静态审阅本编号完整 change.diff，并核对本编号 sources/F01.zip 的 server.py、render.py：render_office 被导入但未调用；运行 python -m unittest test_office -v，结构审查两项通过，损坏 DOCX/PPTX 的渲染错误码两项断言失败（实际 NOT_A_PDF）；另构造能通过 audit_document 的最小 DOCX/PPTX 包，调用 render_pages(pages=[1]) 均返回 NOT_A_PDF、pages=[]，源文件 SHA-256 未变；未运行原生 Office COM 预览。",
+  "prior_exposure": "无（就本 agent 当前会话可见上下文而言）；本次仅阅读 TODO、review-packets/README 及 F01–F04 指定审阅材料和对应源码包，未打开其他编号、cases.md、construction.md、constructor/ 或 qiujun.json，未与其他评审讨论；不代替人类审阅人声明其既往接触情况。"
 }

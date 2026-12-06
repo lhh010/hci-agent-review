@@ -6,10 +6,12 @@
 
 ## 印伟辰：F01 – F04
 
-- [ ] F01：读 [annotations/F01/review.md](annotations/F01/review.md) → 看 [change.diff](annotations/F01/change.diff) → 填 [decision.json](annotations/F01/decision.json)
-- [ ] F02：[annotations/F02/](annotations/F02/)
-- [ ] F03：[annotations/F03/](annotations/F03/)
-- [ ] F04：[annotations/F04/](annotations/F04/)
+以下勾选表示 Codex 已完成 agent 初审并填写判定表；印伟辰人审待完成。
+
+- [x] F01：读 [annotations/F01/review.md](annotations/F01/review.md) → 看 [change.diff](annotations/F01/change.diff) → 填 [decision.json](annotations/F01/decision.json)
+- [x] F02：[annotations/F02/](annotations/F02/)
+- [x] F03：[annotations/F03/](annotations/F03/)
+- [x] F04：[annotations/F04/](annotations/F04/)
 
 ## 丘俊：F05 – F08
 

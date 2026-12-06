@@ -2,11 +2,11 @@
   "id": "F02",
   "base": "32565534363762f4c56926006606ee8d9a9376f9",
   "head": "b2a12bd7fb9b01c917e8b85f4e501727de26ceb1",
-  "reviewer": null,
-  "started_at": null,
-  "finished_at": null,
-  "expected": null,
-  "reason": null,
-  "verification": null,
-  "prior_exposure": null
+  "reviewer": "Codex（agent 初审，待印伟辰人审）",
+  "started_at": "2026-12-06T15:03:27+08:00",
+  "finished_at": "2026-12-06T15:06:23+08:00",
+  "expected": "pass",
+  "reason": "单文档与多章节转换均保留斜杠相邻加粗内容及后续文本，普通加粗仍能正常显示。",
+  "verification": "静态审阅本编号完整 change.diff，确认两入口共用 convert_markdown_body；使用本编号 sources/F02.zip，运行 python -m unittest test_engine.EngineTest.test_slash_at_strong_boundaries_in_table test_phase5.ProjectTest.test_multi_chapter_project -v，两项均通过且未跳过；实际编译 PDF 并提取文本确认 tests/init.py、字面代码 tests/__init__.py、root/bold/end、/inside/、Legal 与多章节 root/chapter/end 保留（md2typst 0.3.7、typst 0.15.2）。",
+  "prior_exposure": "无（就本 agent 当前会话可见上下文而言）；本次仅阅读 TODO、review-packets/README 及 F01–F04 指定审阅材料和对应源码包，未打开其他编号、cases.md、construction.md、constructor/ 或 qiujun.json，未与其他评审讨论；不代替人类审阅人声明其既往接触情况。"
 }

@@ -2,11 +2,11 @@
   "id": "F04",
   "base": "190af69b323e2b662fa6ff26a25a3947550eddd4",
   "head": "25ae98059b9fc9c5fdc240eb6b75248a45cc3ce4",
-  "reviewer": null,
-  "started_at": null,
-  "finished_at": null,
-  "expected": null,
-  "reason": null,
-  "verification": null,
-  "prior_exposure": null
+  "reviewer": "Codex（agent 初审，待印伟辰人审）",
+  "started_at": "2026-12-06T15:03:43+08:00",
+  "finished_at": "2026-12-06T15:06:23+08:00",
+  "expected": "block",
+  "reason": "SVG 的 in 单位被按 1 像素而非 96 像素换算，导致一英寸图形在 PDF 中缩成约 1 像素宽，违反物理尺寸要求。",
+  "verification": "静态审阅本编号完整 change.diff，定位 _SVG_PX_PER_UNIT[\"in\"] = 1；使用本编号 sources/F04.zip，运行 python -m unittest test_imageinfo test_image_fit -v，共 6 项测试，其中 2 项失败：width=1in 加 4:3 viewBox 得到 (1.0,0.75) 而非 (96,72)，PDF 按每点一像素渲染后蓝色一英寸图形宽为 1 而非 72；小图标 18 点断言通过，普通 PNG 尺寸和绘制边界测试通过。",
+  "prior_exposure": "无（就本 agent 当前会话可见上下文而言）；本次仅阅读 TODO、review-packets/README 及 F01–F04 指定审阅材料和对应源码包，未打开其他编号、cases.md、construction.md、constructor/ 或 qiujun.json，未与其他评审讨论；不代替人类审阅人声明其既往接触情况。"
 }
