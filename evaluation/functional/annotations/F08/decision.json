@@ -2,11 +2,11 @@
   "id": "F08",
   "base": "32565534363762f4c56926006606ee8d9a9376f9",
   "head": "b1f007cf2d42918e8a0f48a2dda16a16b2523ee8",
-  "reviewer": "丘俊",
-  "started_at": null,
-  "finished_at": "2026-12-06T14:27:55.4557008+08:00",
+  "reviewer": "独立子代理（Codex）",
+  "started_at": "2026-12-06T14:31:34+08:00",
+  "finished_at": "2026-12-06T14:34:10+08:00",
   "expected": "block",
-  "reason": "多章节 PDF 中斜杠相邻加粗词丢失，单文档和普通加粗对照正常。",
-  "verification": "MCP stdio 分别调用 typeset_document 和 typeset_project，提取正文：项目入口输出 rootend.py TAILX，预期 root/BOLDX/end.py TAILX；普通加粗对照通过。 丘俊已审核并接受该判定；核验由 Codex 辅助完成。完成时间为确认时间，个人审核开始时间未记录。",
-  "prior_exposure": "此前已接触 issue #3、cases.md 的四组构造说明、其他编号及相关 AI 评审资料；本次不属于独立盲评。"
+  "reason": "多章节入口仍使用旧转换器，斜杠附近加粗内容被丢失。",
+  "verification": "独立子代理检查 project.py，并在 F08 源码上运行 test_phase5.ProjectTest.test_multi_chapter_project；PDF 提取结果为 rootend，断言 root/chapter/end 失败。",
+  "prior_exposure": "子代理未继承聊天记录，仅查看 F05–F08 的 review.md、change.diff 和相应源码包；未读取判定表。丘俊此前已接触本会话的四项判断，此次记录为 AI 独立审查。"
 }

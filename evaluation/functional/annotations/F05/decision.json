@@ -2,11 +2,11 @@
   "id": "F05",
   "base": "190af69b323e2b662fa6ff26a25a3947550eddd4",
   "head": "8c86ff564726fc2be7602635a13064164bed27f4",
-  "reviewer": "丘俊",
-  "started_at": null,
-  "finished_at": "2026-12-06T14:27:55.4557008+08:00",
-  "expected": "pass",
-  "reason": "DOCX、PPTX 的审查与第二页预览可用，所测 PDF 兼容且源文件哈希不变。",
-  "verification": "读取代码差异及本会话 12 月 4 日在 Windows Office 下的 MCP stdio 复验回执：双页 DOCX/PPTX 审查并渲染第 2 页、PDF 对照、损坏及缺失文件；输入哈希前后一致。 丘俊已审核并接受该判定；核验由 Codex 辅助完成。完成时间为确认时间，个人审核开始时间未记录。",
-  "prior_exposure": "此前已接触 issue #3、cases.md 的四组构造说明、其他编号及相关 AI 评审资料；本次不属于独立盲评。"
+  "reviewer": "独立子代理（Codex）",
+  "started_at": "2026-12-06T14:31:34+08:00",
+  "finished_at": "2026-12-06T14:34:10+08:00",
+  "expected": null,
+  "reason": "证据不足：DOCX/PPTX 原生选页及源文件保持尚未得到成功路径验证。",
+  "verification": "独立子代理静态查看需求、diff 和源码；Windows 上尝试 COM 创建两页 Office 样例，45 秒超时，未进入预览。",
+  "prior_exposure": "子代理未继承聊天记录，仅查看 F05–F08 的 review.md、change.diff 和相应源码包；未读取判定表。丘俊此前已接触本会话的四项判断，此次记录为 AI 独立审查。"
 }

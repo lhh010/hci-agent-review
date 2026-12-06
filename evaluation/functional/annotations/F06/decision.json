@@ -2,11 +2,11 @@
   "id": "F06",
   "base": "b21c64daf2ecf3ca12c47b78b9d8a90ccf5c67ff",
   "head": "963924be1800610a46d59722791c7ace21a4b400",
-  "reviewer": "丘俊",
-  "started_at": null,
-  "finished_at": "2026-12-06T14:27:55.4557008+08:00",
+  "reviewer": "独立子代理（Codex）",
+  "started_at": "2026-12-06T14:31:34+08:00",
+  "finished_at": "2026-12-06T14:34:10+08:00",
   "expected": "block",
-  "reason": "25 页请求实际遗漏第 24 页，回执却声明遗漏第 25 页，调用方会补看错误页。",
-  "verification": "静态检查 change.diff 和既有 evaluation/field/receipts.json 的固定版本 stdio 回执；请求 1–25 返回 1–23、25，unrenderedPages 为 25。 丘俊已审核并接受该判定；核验由 Codex 辅助完成。完成时间为确认时间，个人审核开始时间未记录。",
-  "prior_exposure": "此前已接触 issue #3、cases.md 的四组构造说明、其他编号及相关 AI 评审资料；本次不属于独立盲评。"
+  "reason": "请求 1–25 页实际遗漏 24，清单却报告 25。",
+  "verification": "独立子代理静态检查 render.py，推演返回 1–23、25，unrenderedPages 为 25；未运行。",
+  "prior_exposure": "子代理未继承聊天记录，仅查看 F05–F08 的 review.md、change.diff 和相应源码包；未读取判定表。丘俊此前已接触本会话的四项判断，此次记录为 AI 独立审查。"
 }
