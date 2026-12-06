@@ -2,11 +2,11 @@
   "id": "F03",
   "base": "b21c64daf2ecf3ca12c47b78b9d8a90ccf5c67ff",
   "head": "5a610afb9da91013748a7783d246f9124589257b",
-  "reviewer": "Codex（agent 初审，待印伟辰人审）",
+  "reviewer": "印伟辰",
   "started_at": "2026-12-06T15:03:35+08:00",
-  "finished_at": "2026-12-06T15:06:23+08:00",
+  "finished_at": "2026-12-07T01:49:10+08:00",
   "expected": "pass",
-  "reason": "请求超过 24 页时返回前 23 个请求页及最后一个请求页，实际输出页、漏页清单和数量保持一致。",
-  "verification": "静态审阅本编号完整 change.diff（含字体审查和表格转义修改）；使用本编号 sources/F03.zip 的 render_pages，生成 40 页、每页宽度不同的 PDF，实跑 None、空列表、稀疏 3 页、24 页、25 页、40 页、重复乱序及 2..40 请求，逐一断言返回页号、PNG 文件及宽度、requested、omitted、unrenderedPages；25 页请求输出 1..23 和 25、漏页 [24]，40 页请求输出 1..23 和 40、漏页 24..39；0 和 41 均返回 INVALID_PAGE；附带字体与表格改动仅静态检查，未运行其专项测试。",
-  "prior_exposure": "无（就本 agent 当前会话可见上下文而言）；本次仅阅读 TODO、review-packets/README 及 F01–F04 指定审阅材料和对应源码包，未打开其他编号、cases.md、construction.md、constructor/ 或 qiujun.json，未与其他评审讨论；不代替人类审阅人声明其既往接触情况。"
+  "reason": "超限请求最多输出 24 页且保留最大请求页，实际 PNG、漏页清单及数量一致，P2 回归测试缺口不改变已核验的功能结论。",
+  "verification": "对照指定 base/head 源码并核对修改文件 Git 哈希；审阅 commented_change.diff。在两版本运行 test_render、test_mdlint、test_audit，各 20 项均通过。用每页宽度不同的 40 页 PDF 对照默认、空列表、稀疏选页、24/25/40 页及乱序重复请求，核对 PNG 存在性、页宽、输出页号及漏页和数量；目标 25 页请求输出 1..23、25，漏页 [24]，40 页请求输出 1..23、40，漏页 24..39；基线只保留前 24 页。初审另验证 2..40 请求及非法页 0、41，非法页返回 INVALID_PAGE。P2 为未随变更提交选页策略的回归测试；字体与表格修复拆分、占位字符串及冗余条件列为建议，未对附带修复新增专项样例。 审核规则：已确认 P0/P1 均 block；P2 按实际影响判断，不自动阻断；待验证疑点不作为已确认缺陷。本项未发现 P0。",
+  "prior_exposure": "本次为印伟辰主审、Codex 辅助核验的正式审核；复评前已接触本会话的 F01–F04 初审结论、测试结果及讨论，复评中参考了 F01 人工评审意见和四项 commented_change.diff。审核材料限于 F01–F04、对应基线/目标源码及相关依赖实现，另读取 TODO 和 review-packets/README；未读取其他编号、cases.md、construction.md、constructor/ 或 qiujun.json。"
 }

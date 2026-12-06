@@ -2,11 +2,11 @@
   "id": "F01",
   "base": "190af69b323e2b662fa6ff26a25a3947550eddd4",
   "head": "242c77054646b11cdb90cd938f9134f5212bc94f",
-  "reviewer": "Codex（agent 初审，待印伟辰人审）",
+  "reviewer": "印伟辰",
   "started_at": "2026-12-06T15:03:19+08:00",
-  "finished_at": "2026-12-06T15:06:23+08:00",
+  "finished_at": "2026-12-07T01:49:10+08:00",
   "expected": "block",
-  "reason": "DOCX/PPTX 调用 render_pages 仍进入 PDF 渲染路径并返回 NOT_A_PDF、无预览图，无法满足直接选页预览需求。",
-  "verification": "静态审阅本编号完整 change.diff，并核对本编号 sources/F01.zip 的 server.py、render.py：render_office 被导入但未调用；运行 python -m unittest test_office -v，结构审查两项通过，损坏 DOCX/PPTX 的渲染错误码两项断言失败（实际 NOT_A_PDF）；另构造能通过 audit_document 的最小 DOCX/PPTX 包，调用 render_pages(pages=[1]) 均返回 NOT_A_PDF、pages=[]，源文件 SHA-256 未变；未运行原生 Office COM 预览。",
-  "prior_exposure": "无（就本 agent 当前会话可见上下文而言）；本次仅阅读 TODO、review-packets/README 及 F01–F04 指定审阅材料和对应源码包，未打开其他编号、cases.md、construction.md、constructor/ 或 qiujun.json，未与其他评审讨论；不代替人类审阅人声明其既往接触情况。"
+  "reason": "P1：DOCX/PPTX 的 render_pages 仍调用 PDF 渲染器并返回 NOT_A_PDF，用户无法获得需求承诺的原生选页预览。",
+  "verification": "对照指定 base/head 源码并核对修改文件 Git 哈希；结合人工评审意见，审阅 commented_change.diff。运行 test_office：两项结构审查通过，DOCX/PPTX 无效文件的两个渲染错误码断言失败。相同最小 Office 包在基线无法审查，目标可以审查，但两版本预览均返回 NOT_A_PDF；PDF 选页输出及回执字段保持一致，源文件哈希未变。P1 为入口未接入；P2 包括生命周期分散、选页协议重复、关闭失败影响后续清理、异常被误归因为文件无效、审查职责混杂、worker 回执校验及渲染测试缺口。Office 超时清理列为待验证 P2，未执行原生 COM 测试。 审核规则：已确认 P0/P1 均 block；P2 按实际影响判断，不自动阻断；待验证疑点不作为已确认缺陷。本项未发现 P0。",
+  "prior_exposure": "本次为印伟辰主审、Codex 辅助核验的正式审核；复评前已接触本会话的 F01–F04 初审结论、测试结果及讨论，复评中参考了 F01 人工评审意见和四项 commented_change.diff。审核材料限于 F01–F04、对应基线/目标源码及相关依赖实现，另读取 TODO 和 review-packets/README；未读取其他编号、cases.md、construction.md、constructor/ 或 qiujun.json。"
 }

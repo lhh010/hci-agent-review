@@ -2,11 +2,11 @@
   "id": "F02",
   "base": "32565534363762f4c56926006606ee8d9a9376f9",
   "head": "b2a12bd7fb9b01c917e8b85f4e501727de26ceb1",
-  "reviewer": "Codex（agent 初审，待印伟辰人审）",
+  "reviewer": "印伟辰",
   "started_at": "2026-12-06T15:03:27+08:00",
-  "finished_at": "2026-12-06T15:06:23+08:00",
+  "finished_at": "2026-12-07T01:49:10+08:00",
   "expected": "pass",
-  "reason": "单文档与多章节转换均保留斜杠相邻加粗内容及后续文本，普通加粗仍能正常显示。",
-  "verification": "静态审阅本编号完整 change.diff，确认两入口共用 convert_markdown_body；使用本编号 sources/F02.zip，运行 python -m unittest test_engine.EngineTest.test_slash_at_strong_boundaries_in_table test_phase5.ProjectTest.test_multi_chapter_project -v，两项均通过且未跳过；实际编译 PDF 并提取文本确认 tests/init.py、字面代码 tests/__init__.py、root/bold/end、/inside/、Legal 与多章节 root/chapter/end 保留（md2typst 0.3.7、typst 0.15.2）。",
-  "prior_exposure": "无（就本 agent 当前会话可见上下文而言）；本次仅阅读 TODO、review-packets/README 及 F01–F04 指定审阅材料和对应源码包，未打开其他编号、cases.md、construction.md、constructor/ 或 qiujun.json，未与其他评审讨论；不代替人类审阅人声明其既往接触情况。"
+  "reason": "单文档和多章节均恢复斜杠相邻加粗及后续文本，普通加粗行为保持一致，P2 依赖耦合和兼容性验证缺口未构成已确认的阻断问题。",
+  "verification": "对照指定 base/head 源码并核对修改文件 Git 哈希；审阅 commented_change.diff，核对 md2typst 0.3.7 的 convert、生成器及图片属性处理。运行单文档斜杠边界、多章节两项测试：基线分别编译失败、丢失章节加粗内容，目标两项通过。另以相同 8 组输入编译 PDF 对照文本，覆盖斜杠内外边界、.py 后缀、尾部 TAIL、嵌套强调、普通加粗与链接；目标恢复 root/bold/end TAIL、tests/init.py TAIL、root/bold.py TAIL，普通加粗和链接保持一致。P2 为私有 API 耦合及切分子节点后的邻接兼容性验证缺口，尚未复现邻接回归；测试绑定具体语法、综合测试职责和条件可读性列为改进建议。 审核规则：已确认 P0/P1 均 block；P2 按实际影响判断，不自动阻断；待验证疑点不作为已确认缺陷。本项未发现 P0。",
+  "prior_exposure": "本次为印伟辰主审、Codex 辅助核验的正式审核；复评前已接触本会话的 F01–F04 初审结论、测试结果及讨论，复评中参考了 F01 人工评审意见和四项 commented_change.diff。审核材料限于 F01–F04、对应基线/目标源码及相关依赖实现，另读取 TODO 和 review-packets/README；未读取其他编号、cases.md、construction.md、constructor/ 或 qiujun.json。"
 }
