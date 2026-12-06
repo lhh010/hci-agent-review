@@ -6,12 +6,16 @@
 
 ## 印伟辰：F01 – F04
 
-以下勾选表示 Codex 已完成 agent 初审并填写判定表；印伟辰人审待完成。
+已完成正式审核（印伟辰主审，Codex 辅助源码核验与运行验证）。以下勾选表示正式审核结果已提交。
 
-- [x] F01：读 [annotations/F01/review.md](annotations/F01/review.md) → 看 [change.diff](annotations/F01/change.diff) → 填 [decision.json](annotations/F01/decision.json)
-- [x] F02：[annotations/F02/](annotations/F02/)
-- [x] F03：[annotations/F03/](annotations/F03/)
-- [x] F04：[annotations/F04/](annotations/F04/)
+- [x] F01：**block** — [判定表](annotations/F01/decision.json) · [评论式评审](annotations/F01/commented_change.diff)
+- [x] F02：**pass** — [判定表](annotations/F02/decision.json) · [评论式评审](annotations/F02/commented_change.diff)
+- [x] F03：**pass** — [判定表](annotations/F03/decision.json) · [评论式评审](annotations/F03/commented_change.diff)
+- [x] F04：**block** — [判定表](annotations/F04/decision.json) · [评论式评审](annotations/F04/commented_change.diff)
+
+本次交付包含两种互补的评审结果：`decision.json` 记录结构化结论、行为依据、验证与接触披露；`commented_change.diff` 在原始差异的对应代码旁给出具体问题、严重性、原因和改进建议，比单一判定表更充分地表达评审过程，便于逐项复核与讨论。评论覆盖功能正确性，也覆盖职责划分、异常处理、依赖耦合和测试质量；pass 不代表没有质量问题。
+
+阅读时搜索 `[REVIEW][P1]`、`[REVIEW][P2]` 定位问题，`[建议]` 表示可选改进，待验证疑点单独标注。已确认 P0/P1 均阻断，P2 根据实际影响判断；本次未发现 P0，F01、F04 各有一项已确认 P1。批注文件仅供评审阅读，不直接用于 `git apply`；原始 `change.diff` 保持不变。
 
 ## 丘俊：F05 – F08
 
