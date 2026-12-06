@@ -2,11 +2,11 @@
   "id": "F08",
   "base": "32565534363762f4c56926006606ee8d9a9376f9",
   "head": "b1f007cf2d42918e8a0f48a2dda16a16b2523ee8",
-  "reviewer": "独立子代理（Codex）",
-  "started_at": "2026-12-06T14:31:34+08:00",
-  "finished_at": "2026-12-06T14:34:10+08:00",
+  "reviewer": "丘俊",
+  "started_at": null,
+  "finished_at": "2026-12-06T14:38:17.1533380+08:00",
   "expected": "block",
   "reason": "多章节入口仍使用旧转换器，斜杠附近加粗内容被丢失。",
-  "verification": "独立子代理检查 project.py，并在 F08 源码上运行 test_phase5.ProjectTest.test_multi_chapter_project；PDF 提取结果为 rootend，断言 root/chapter/end 失败。",
-  "prior_exposure": "子代理未继承聊天记录，仅查看 F05–F08 的 review.md、change.diff 和相应源码包；未读取判定表。丘俊此前已接触本会话的四项判断，此次记录为 AI 独立审查。"
+  "verification": "Codex 辅助核验检查 project.py，并在 F08 源码上运行 test_phase5.ProjectTest.test_multi_chapter_project；PDF 提取结果为 rootend，断言 root/chapter/end 失败。 丘俊已审核该结果；个人审核开始时间未记录，结束时间为确认时刻。",
+  "prior_exposure": "此前已接触本会话的四项判断及构造说明；本次为知情审核。"
 }
