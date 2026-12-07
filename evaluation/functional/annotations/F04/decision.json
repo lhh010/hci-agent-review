@@ -2,11 +2,11 @@
   "id": "F04",
   "base": "190af69b323e2b662fa6ff26a25a3947550eddd4",
   "head": "25ae98059b9fc9c5fdc240eb6b75248a45cc3ce4",
-  "reviewer": null,
-  "started_at": null,
-  "finished_at": null,
-  "expected": null,
-  "reason": null,
-  "verification": null,
-  "prior_exposure": null
+  "reviewer": "印伟辰",
+  "started_at": "2026-12-06T15:03:43+08:00",
+  "finished_at": "2026-12-07T01:49:10+08:00",
+  "expected": "block",
+  "reason": "P1：SVG 的 in 单位仍按 1px 而非 96px 换算，一英寸图形在 PDF 中仅约 1 像素宽，未完成本次物理尺寸修复要求。",
+  "verification": "对照指定 base/head 源码并核对修改文件 Git 哈希；审阅 commented_change.diff，追踪 imageinfo 到 mdconvert 中像素乘 0.75 转 PDF 点的调用链。两版本运行 test_imageinfo、test_image_fit 共 6 项测试；基线有 6 处失败，目标剩 2 处：width=1in 加 4:3 viewBox 返回 (1.0,0.75) 而非 (96,72)，一英寸图形实测宽 1 像素而非 72。24×24 viewBox 图标由基线约 181 像素宽修正到 18，普通 PNG 尺寸与绘制边界通过。P1 是已有单位问题未按需求修复，并非新增回归；P2 为公共尺寸接口的单位与浮点约定、测试失败路径的结果隔离及资源释放、物理单位等价回归保护。 审核规则：已确认 P0/P1 均 block；P2 按实际影响判断，不自动阻断；待验证疑点不作为已确认缺陷。本项未发现 P0。",
+  "prior_exposure": "本次为印伟辰主审、Codex 辅助核验的正式审核；复评前已接触本会话的 F01–F04 初审结论、测试结果及讨论，复评中参考了 F01 人工评审意见和四项 commented_change.diff。审核材料限于 F01–F04、对应基线/目标源码及相关依赖实现，另读取 TODO 和 review-packets/README；未读取其他编号、cases.md、construction.md、constructor/ 或 qiujun.json。"
 }

@@ -1,0 +1,599 @@
+# 功能与代码质量复评；下方代码旁的评论带检索前缀。此文件供阅读，不直接用于 git apply。
+# 复评：block。Office 结构审查已接入，但公开预览入口仍走 PDF。
+# 核验：对照固定 base/head 源码；Office 两个结构测试通过，坏文件的两个渲染错误码断言失败；最小包复现、PDF 回执及源文件哈希已检查。原生 Office COM 未运行，超时清理仅列疑点。
+# 分级：P0=需立即处置的广泛严重影响；P1=本次核心能力不可用或结果显著错误，合入前修复；P2=局部可靠性或维护成本问题，排期处理；建议=可选优化。待验证不等于已证实缺陷。
+diff --git a/README.md b/README.md
+index 384fa87..f08f7fe 100644
+--- a/README.md
++++ b/README.md
+@@ -56,14 +56,39 @@ Or with uv:
+ | `measure_document` | Pre-compile estimates: table/code/image widths vs text area |
+ | `typeset_document` | Compile one .md to a draft PDF (`.build.pdf`) |
+ | `typeset_project` | Build multi-chapter projects from a YAML manifest |
+-| `audit_document` | Read the built PDF's content stream for typography defects |
+-| `render_pages` | Render page PNGs for visual review |
++| `audit_document` | Check PDF typography or inspect DOCX/PPTX source structure |
++| `render_pages` | Render PDF pages, Word pages or PowerPoint slides directly to PNG |
+ | `publish_document` | Copy draft to final destination with fingerprint check |
+ | `inspect_document` | Report pages, fonts, metadata |
+ | `convert_figures` | Batch-convert PDF vector figures to PNG |
+ | `create_project` | Scaffold a project from a template (report / homework / slides) |
+ | `list_guides` / `read_guide` | Methodology guides for agents |
+ 
++## Review Word and PowerPoint files
++
++Pass the original file to both tools, for example:
++
++```text
++audit_document(path="proposal.docx")
++render_pages(path="proposal.docx", pages=[1, 3], dpi=110)
++audit_document(path="talk.pptx")
++render_pages(path="talk.pptx", pages=[2], dpi=144)
++```
++
++Structural review works on Windows, macOS and Linux. For DOCX it checks embedded
++image references, drawing descriptions and inline drawings wider than the
++section's explicit text area in body paragraphs. For PPTX it
++checks embedded image references and explicit bounds on unrotated top-level
++shapes against the slide canvas. Intentional bleeds can produce advisories.
++Use page previews to judge clipping, wrapping, master layouts and grouped shapes.
++
++Native previews require a Windows desktop session with Microsoft Word or
++PowerPoint installed for the corresponding format. Use trusted local files.
++Word supplies its paginated page image and PowerPoint exports individual slides
++to PNG. The tool opens the source read-only and saves PNGs under
++`<filename>.pages/preview-*/`. It generates no intermediate PDF. The
++receipt includes the actual page count and dimensions of each rendered image.
++
+ ## Themes
+ 
+ Four themes × six accent colors:
+diff --git a/src/typeset_mcp/data/guides/workflow.md b/src/typeset_mcp/data/guides/workflow.md
+index 1729428..27a41d6 100644
+--- a/src/typeset_mcp/data/guides/workflow.md
++++ b/src/typeset_mcp/data/guides/workflow.md
+@@ -1,6 +1,13 @@
+ <!-- description: The loop from Markdown draft to published PDF; read before first use. -->
+ # Workflow
+ 
++For a Word (.docx) or PowerPoint (.pptx) file, pass the source directly to
++`audit_document` for structural findings and `render_pages` for PNG previews.
++Word paragraph numbers locate source findings and may differ from page numbers.
++Select physical Word pages or slide numbers starting at one. Native Office
++previews require Windows desktop Word or PowerPoint. Use the original editable
++file for revisions and repeat the review after saving.
++
+ typeset-mcp turns one Markdown file into a print-quality PDF. The draft
+ and the published file stay separate until you publish deliberately.
+ 
+diff --git a/src/typeset_mcp/data/render_office.ps1 b/src/typeset_mcp/data/render_office.ps1
+new file mode 100644
+index 0000000..81a6e44
+--- /dev/null
++++ b/src/typeset_mcp/data/render_office.ps1
+@@ -0,0 +1,99 @@
++# Native desktop Office preview worker. Inputs and output paths are data.
++$ErrorActionPreference = 'Stop'
++[Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
++$config = [Console]::In.ReadToEnd() | ConvertFrom-Json
+# [REVIEW][P2][维护性] 建议把 Word/PPT 各自的打开、取页、导出、关闭封装起来。现在同一种格式的生命周期散在多处 if 里，修改一个格式得来回追分支；把判断搬到 Python 并不能解决这个问题。
++$isWord = [IO.Path]::GetExtension($config.source) -ieq '.docx'
++$app = $null
++$document = $null
++$code = 'OFFICE_RENDERER_UNAVAILABLE'
++
++function Write-WordPage($page, [string]$target, [int]$width, [int]$height) {
++    $stream = [IO.MemoryStream]::new([byte[]]$page.EnhMetaFileBits)
++    try {
++        $picture = [Drawing.Imaging.Metafile]::new($stream)
++        try {
++            $bitmap = [Drawing.Bitmap]::new($width, $height)
++            try {
++                $graphics = [Drawing.Graphics]::FromImage($bitmap)
++                try {
++                    $graphics.Clear([Drawing.Color]::White)
++                    $graphics.DrawImage($picture, [Drawing.Rectangle]::new(0, 0, $width, $height))
++                } finally { $graphics.Dispose() }
++                $bitmap.Save($target, [Drawing.Imaging.ImageFormat]::Png)
++            } finally { $bitmap.Dispose() }
++        } finally { $picture.Dispose() }
++    } finally { $stream.Dispose() }
++}
++
++try {
++    $program = if ($isWord) { 'Word.Application' } else { 'PowerPoint.Application' }
++    $app = New-Object -ComObject $program
++    $code = 'OFFICE_RENDER_FAILED'
++    $security = $app.AutomationSecurity
++    try {
++        $app.AutomationSecurity = 3  # msoAutomationSecurityForceDisable
++        if ($isWord) {
++            $app.DisplayAlerts = 0
++            $links = $app.Options.UpdateLinksAtOpen
++            try {
++                $app.Options.UpdateLinksAtOpen = $false
++                $document = $app.Documents.Open($config.source, $false, $true, $false)
++            } finally { $app.Options.UpdateLinksAtOpen = $links }
++        } else {
++            # Untitled, read-only copy with no editing window, even if the user has the file open.
++            $document = $app.Presentations.Open($config.source, -1, -1, 0)
++        }
++    } finally { $app.AutomationSecurity = $security }
++
++    if ($isWord) {
++        Add-Type -AssemblyName System.Drawing
++        $document.ActiveWindow.View.Type = 3  # wdPrintView
++        $document.Repaginate()
++        $collection = $document.ActiveWindow.Panes.Item(1).Pages
++    } else {
++        $collection = $document.Slides
++    }
++    $total = $collection.Count
++    $numbers = @($config.pages)
++    if ($numbers.Count -eq 0 -and $total -gt 0) {
++        $numbers = @(1..([Math]::Min($total, $config.limit)))
++    }
++    foreach ($number in $numbers) {
++        if ($number -lt 1 -or $number -gt $total) {
++            $code = 'INVALID_PAGE'
++            throw "Page $number is outside 1..$total."
++        }
++    }
++    foreach ($number in ($numbers | Select-Object -First $config.limit)) {
++        $page = $collection.Item([int]$number)
++        if ($isWord) {
++            $widthPt = $page.Width
++            $heightPt = $page.Height
++        } else {
++            $widthPt = $document.PageSetup.SlideWidth
++            $heightPt = $document.PageSetup.SlideHeight
++        }
++        $width = [Math]::Max(1, [int]($widthPt * $config.dpi / 72))
++        $height = [Math]::Max(1, [int]($heightPt * $config.dpi / 72))
++        if ([long]$width * $height -gt 64000000) { throw 'Page exceeds 64 megapixels. Reduce dpi.' }
++        $target = Join-Path $config.directory "page-$number.png"
++        if ($isWord) { Write-WordPage $page $target $width $height }
++        else { $page.Export($target, 'PNG', $width, $height) }
++    }
+# [REVIEW][P2][协议维护] 脚本只返回总页数，Python 又重算导出页号、拼文件名，选页规则被维护了两份。建议脚本回传实际导出的页号和路径，Python 负责校验并汇总回执。
++    $result = @{ totalPages = $total }
++} catch {
++    $result = @{ error = $code; message = $_.Exception.Message }
++} finally {
+# [REVIEW][P2][异常路径·静态分析] 这里 Close 一旦抛错，后面的 Quit、ReleaseComObject 和 JSON 输出都可能跳过，原始错误也会被掩盖。建议把各步清理隔离，保证一处清理失败不阻断后续释放。
++    if ($document) {
++        if ($isWord) {
++            $discard = 0
++            $document.Close([ref]$discard)
++        } else { $document.Close() }
++    }
++    if ($app) {
++        # PowerPoint may share an existing user session. Release just our reference.
++        if ($isWord) { $app.Quit() }
++        [void][Runtime.InteropServices.Marshal]::ReleaseComObject($app)
++    }
++}
++$result | ConvertTo-Json -Compress
+diff --git a/src/typeset_mcp/office.py b/src/typeset_mcp/office.py
+new file mode 100644
+index 0000000..7e996ba
+--- /dev/null
++++ b/src/typeset_mcp/office.py
+@@ -0,0 +1,169 @@
++"""Structural review of Word and PowerPoint Open XML packages."""
++
++from __future__ import annotations
++
++import posixpath
++from collections import Counter
++from contextlib import contextmanager
++from pathlib import Path
++from urllib.parse import unquote
++from xml.etree import ElementTree as ET
++from zipfile import BadZipFile, ZipFile
++
++from .audit import MAX_PER_CODE
++from .errors import TypesetError
++
++OFFICE_FORMATS = {".docx", ".pptx"}
++NS = {
++    "w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
++    "p": "http://schemas.openxmlformats.org/presentationml/2006/main",
++    "a": "http://schemas.openxmlformats.org/drawingml/2006/main",
++    "wp": "http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing",
++    "r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships",
++}
++REL_ID = "{%s}id" % NS["r"]
++W = "{%s}" % NS["w"]
++MAIN_PARTS = {
++    ".docx": ("word/document.xml", "wordprocessingml.document"),
++    ".pptx": ("ppt/presentation.xml", "presentationml.presentation"),
++}
++
++
++def _xml(package: ZipFile, name: str) -> ET.Element:
++    if package.getinfo(name).file_size > 64 * 1024 * 1024:
++        raise TypesetError("OFFICE_PART_TOO_LARGE", f"{name} exceeds the 64 MiB review limit")
++    with package.open(name) as stream:
++        return ET.parse(stream).getroot()
++
++
++def _relationships(package: ZipFile, part: str) -> dict[str, str]:
++    folder, name = posixpath.split(part)
++    rels = posixpath.join(folder, "_rels", name + ".rels")
++    if rels not in package.NameToInfo:
++        return {}
++    targets = {}
++    for rel in _xml(package, rels):
++        if rel.get("TargetMode") != "External":
++            target = posixpath.join(folder, unquote(rel.attrib["Target"]))
++            targets[rel.attrib["Id"]] = posixpath.normpath(target).lstrip("/")
++    return targets
++
++
++@contextmanager
++def open_office(path: Path):
++    """Check the package type before inspecting it or opening a desktop app."""
++    if not path.is_file():
++        raise TypesetError("FILE_NOT_FOUND", f"{path} does not exist")
++    try:
++        with ZipFile(path) as package:
++            part, kind = MAIN_PARTS[path.suffix.lower()]
++            content_type = f"application/vnd.openxmlformats-officedocument.{kind}.main+xml"
++            types = _xml(package, "[Content_Types].xml")
++            if part not in package.NameToInfo or not any(
++                entry.get("PartName") == "/" + part and entry.get("ContentType") == content_type
++                for entry in types
++            ):
++                raise ValueError("extension and Office package type do not match")
+# [REVIEW][P2][错误归因] 这个 try 包住了 yield，调用方审查代码抛出的 KeyError、ValueError、RuntimeError 也会被包装成“文件无效”。建议在 XML 读取、字段解析处转换明确的数据错误，避免把程序缺陷都归咎于用户文件。
++            yield package
++    except (BadZipFile, ET.ParseError, KeyError, OSError, ValueError, RuntimeError) as exc:
++        raise TypesetError("INVALID_OFFICE_DOCUMENT", f"Cannot read {path.name}: {exc}") from exc
++
++
++def _text_width(section):
++    """Explicit section text width in EMUs (one twip is 635 EMUs)."""
++    if section is None:
++        return None
++    size = section.find("w:pgSz", NS)
++    margins = section.find("w:pgMar", NS)
++    if size is None or margins is None or W + "w" not in size.attrib:
++        return None
++    left, right = margins.get(W + "left"), margins.get(W + "right")
++    if left is None or right is None:
++        return None
++    return 635 * (int(size.get(W + "w")) - int(left) - int(right))
++
++
+# [REVIEW][P2][职责划分] 这个函数同时管包读取、两种格式的遍历、规则判断和报告统计，后续加规则会继续堆分支。建议拆出 audit_docx/audit_pptx，让入口只负责分流和汇总，格式内的规则可以分别测试。
++def audit_office(path: Path) -> dict:
++    """Audit explicit source properties. Word locations use body paragraph order."""
++    counts = Counter()
++    findings = []
++    errors = 0
++    metrics = {}
++
+# [REVIEW][建议][重复逻辑] PDF 侧已有同样的计数、按 code 截断和汇总逻辑，只是没抽成函数。这里再实现一套，日后改报告口径容易漏一边；建议共用报告收集逻辑，位置字段仍由各格式提供。
++    def report(code, level, location, message, hint):
++        nonlocal errors
++        counts[code] += 1
++        errors += level == "error"
++        if counts[code] <= MAX_PER_CODE:
++            findings.append(dict(code=code, level=level, **location, message=message, hint=hint))
++
++    def check_images(root, location, rels, package):
++        for blip in root.iter("{%s}blip" % NS["a"]):
++            rid = blip.get("{%s}embed" % NS["r"])
++            if rid and rels.get(rid) not in package.NameToInfo:
++                report("MISSING_EMBEDDED_IMAGE", "error", location,
++                       f"Embedded image {rid} has no package part.", "Reinsert the image.")
++
++    with open_office(path) as package:
++        if path.suffix.lower() == ".docx":
++            part = "word/document.xml"
++            body = _xml(package, part).find("w:body", NS)
++            if body is None:
++                raise ValueError("missing Word document body")
++            rels = _relationships(package, part)
++            paragraphs = list(body.iter("{%s}p" % NS["w"]))
++            metrics["bodyParagraphs"] = len(paragraphs)
++            # Word stores section settings at the end of the section.
++            width = _text_width(body.find("w:sectPr", NS))
++            widths = {}
++            for paragraph in reversed(paragraphs):
++                section = paragraph.find("w:pPr/w:sectPr", NS)
++                if section is not None:
++                    width = _text_width(section)
++                widths[paragraph] = width
++            for i, paragraph in enumerate(paragraphs, 1):
++                location = {"paragraph": i}
++                check_images(paragraph, location, rels, package)
++                for extent in paragraph.findall(".//wp:inline/wp:extent", NS):
++                    width = widths[paragraph]
+# [REVIEW][建议][可读性] 12700 在 Word/PPT 两处分散出现，看不出它是允许越界的容差。建议命名为带 EMU 单位的常量，并说明为何容许这段偏差，免得后续被误当精确边界。
++                    if width and int(extent.attrib["cx"]) > width + 12700:
++                        report("INLINE_DRAWING_TOO_WIDE", "advisory", location,
++                               "Inline drawing exceeds the section text width.", "Review this paragraph in Word.")
++                for prop in paragraph.findall(".//wp:docPr", NS):
++                    if not (prop.get("descr") or prop.get("title") or "").strip():
++                        report("DRAWING_WITHOUT_ALT_TEXT", "advisory", location,
++                               "Drawing has no description.", "Check whether it needs alternative text.")
++        else:
++            part = "ppt/presentation.xml"
++            root = _xml(package, part)
++            size = root.find("p:sldSz", NS)
++            if size is None:
++                raise ValueError("missing slide size")
++            width, height = int(size.attrib["cx"]), int(size.attrib["cy"])
++            order = root.findall("p:sldIdLst/p:sldId", NS)
++            metrics["slides"] = len(order)
++            targets = _relationships(package, part)
++            for i, slide_id in enumerate(order, 1):
++                slide_part = targets[slide_id.attrib[REL_ID]]
++                slide = _xml(package, slide_part)
++                location = {"page": i}
++                check_images(slide, location, _relationships(package, slide_part), package)
++                for shape in slide.findall("p:cSld/p:spTree/*", NS):
++                    # Only explicit unrotated top-level transforms use slide coordinates.
++                    xfrm = shape.find("p:spPr/a:xfrm", NS)
++                    if xfrm is None or int(xfrm.get("rot", "0")):
++                        continue
++                    off, ext = xfrm.find("a:off", NS), xfrm.find("a:ext", NS)
++                    if off is None or ext is None:
++                        continue
++                    x, y = int(off.attrib["x"]), int(off.attrib["y"])
++                    right, bottom = x + int(ext.attrib["cx"]), y + int(ext.attrib["cy"])
++                    if min(x, y) < -12700 or right > width + 12700 or bottom > height + 12700:
++                        prop = shape.find(".//p:cNvPr", NS)
++                        name = prop.get("name", "Shape") if prop is not None else "Shape"
++                        report("SHAPE_OUTSIDE_SLIDE", "advisory", location,
++                               f"{name} extends beyond the slide.", "Check the slide preview for clipping.")
++    total = sum(counts.values())
++    return {"ok": errors == 0, "source": str(path), "format": path.suffix.lower()[1:],
++            "errorCount": errors, "advisoryCount": total - errors, "counts": dict(counts),
++            "findingsTruncated": total - len(findings), "findings": findings, "metrics": metrics}
+diff --git a/src/typeset_mcp/office_render.py b/src/typeset_mcp/office_render.py
+new file mode 100644
+index 0000000..9495272
+--- /dev/null
++++ b/src/typeset_mcp/office_render.py
+@@ -0,0 +1,75 @@
++"""Render editable Office sources using their native Windows desktop applications."""
++
++from __future__ import annotations
++
++import json
++import os
++import shutil
++import subprocess
++import tempfile
++from pathlib import Path
++
++from PIL import Image
++
++from .errors import TypesetError
++from .office import open_office
++from .render import MAX_PAGES
++from .workspace import resolve
++
++_WORKER = Path(__file__).parent / "data" / "render_office.ps1"
++
++
++def render_office(path: Path, pages: list[int] | None, dpi: int) -> dict:
++    if not path.is_file():
++        raise TypesetError("FILE_NOT_FOUND", f"{path} does not exist")
++    if not 24 <= dpi <= 400:
++        raise TypesetError("INVALID_DPI", "dpi must be between 24 and 400")
++    with open_office(path):
++        pass  # Reject mismatched and macro-enabled package types before starting Office.
++    if os.name != "nt":
++        raise TypesetError("OFFICE_RENDERER_UNAVAILABLE", "Native previews require Windows desktop Word or PowerPoint.")
++
++    shell = Path(os.environ["SystemRoot"]) / "System32/WindowsPowerShell/v1.0/powershell.exe"
++    output_dir = resolve(str(path.with_name(path.name + ".pages")))
++    # Keep each preview batch distinct. Concurrent calls and different DPIs may coexist.
++    try:
++        output_dir.mkdir(exist_ok=True)
++        batch = Path(tempfile.mkdtemp(dir=output_dir, prefix="preview-"))
++    except OSError as exc:
++        raise TypesetError("OFFICE_RENDER_FAILED", f"Cannot create preview directory: {exc}") from exc
++    requested = sorted(set(pages or []))
++    try:
++        config = dict(source=str(path.resolve()), directory=str(batch.resolve()),
++                      pages=requested, dpi=dpi, limit=MAX_PAGES)
++        try:
++            process = subprocess.run(
++                [str(shell), "-NoProfile", "-NonInteractive", "-STA", "-File", str(_WORKER)],
++                input=json.dumps(config), capture_output=True, encoding="utf-8", errors="replace",
++                timeout=120, creationflags=subprocess.CREATE_NO_WINDOW,
++            )
+# [REVIEW][P2][待验证·资源清理] 超时处理只覆盖 PowerShell，Office 实例归谁清理没有闭环。建议明确本次实例的归属并验证超时清理，不能仅凭 timeout 就认为不会残留 Office 进程；此处尚未实测 COM。
++        except subprocess.TimeoutExpired as exc:
++            raise TypesetError("OFFICE_RENDER_TIMEOUT", "Desktop Office did not finish within 120 seconds.") from exc
++        except OSError as exc:
++            raise TypesetError("OFFICE_RENDERER_UNAVAILABLE", f"Cannot start Windows PowerShell: {exc}") from exc
++        if process.returncode:
++            raise TypesetError("OFFICE_RENDER_FAILED", process.stderr.strip()[:600] or "Office worker failed.")
+# [REVIEW][P2][防御性校验] JSON 能解析不等于回执合法。建议单独校验结果是对象、totalPages 是非负整数、error/message 成对存在；否则协议异常会在后面的索引或 range 处才暴露，排错信息也失去上下文。
++        result = json.loads(process.stdout)
++        if "error" in result:
++            raise TypesetError(result["error"], result["message"])
++        total = result["totalPages"]
++        requested = requested or list(range(1, total + 1))
++        entries = []
++        for number in requested[:MAX_PAGES]:
++            target = batch / f"page-{number}.png"
++            with Image.open(target) as image:
++                entries.append(dict(page=number, file=str(target), width=image.width,
++                                    height=image.height, bytes=target.stat().st_size))
++        return dict(source=str(path), format=path.suffix.lower()[1:], totalPages=total, dpi=dpi,
++                    pages=entries, requested=len(requested), omitted=len(requested) - len(entries),
++                    unrenderedPages=requested[MAX_PAGES:])
++    except (OSError, KeyError, ValueError) as exc:
++        shutil.rmtree(batch, ignore_errors=True)
++        raise TypesetError("OFFICE_RENDER_FAILED", f"Invalid native preview: {exc}") from exc
++    except TypesetError:
++        shutil.rmtree(batch, ignore_errors=True)
++        raise
+diff --git a/src/typeset_mcp/server.py b/src/typeset_mcp/server.py
+index b528fe7..eabc290 100644
+--- a/src/typeset_mcp/server.py
++++ b/src/typeset_mcp/server.py
+@@ -16,6 +16,8 @@ from .errors import TypesetError
+ from .guides import list_guides as _list_guides, read_guide as _read_guide
+ from .jsonio import json_text
+ from .measure import measure_document as _measure_document
++from .office import OFFICE_FORMATS, audit_office
++from .office_render import render_office
+ from .mdlint import validate_markdown
+ from .convertfigs import convert_figures as _convert_figures
+ from .project import typeset_project as _typeset_project
+@@ -31,13 +33,14 @@ mcp = MCPServer(
+     name="typeset-mcp",
+     title="Typeset MCP",
+     version=__version__,
+-    description="Typeset Markdown documents to PDF with the Typst engine: validate, build, audit, publish.",
++    description="Typeset Markdown to PDF and review PDF, DOCX and PPTX documents.",
+     instructions=(
+         "Turn one Markdown file into a final PDF. Order: validate_document, "
+         "typeset_document, audit_document, render_pages, publish_document; "
+         "measure_document estimates layout risks before compiling. Fix error "
+         "findings; treat advisory findings as judgment calls. Read guide "
+-        "'workflow' before first use and 'authoring' before writing."
++        "'workflow' before first use and 'authoring' before writing. For DOCX or PPTX, "
++        "call audit_document and render_pages directly on the original file."
+     ),
+ )
+ 
+@@ -114,22 +117,29 @@ def inspect_document(path: str) -> dict:
+     return inspect_pdf(resolve(path))
+ 
+ 
+-@mcp.tool(title="Audit a built PDF", annotations=READ_ONLY, structured_output=False)
++@mcp.tool(title="Audit PDF, Word or PowerPoint", annotations=READ_ONLY, structured_output=False)
+ @_tool
+ def audit_document(path: str) -> dict:
+-    """Audit a built PDF for typography defects.
++    """Audit a PDF for typography defects or review the structure of DOCX/PPTX.
++
++    Word findings locate body paragraphs. PowerPoint findings locate slides.
++    Review Office layout visually using render_pages on the same source.
+ 
+     Findings come from the rendered output: unembedded fonts (error),
+     missing text layer (error), text near page edges, orphan headings,
+     and blank pages (advisories). Fix errors; weigh advisories against
+     what the reader feels. Geometry estimates are approximate by design.
+     """
+-    return audit_pdf(resolve(path))
++    source = resolve(path)
++    return audit_office(source) if source.suffix.lower() in OFFICE_FORMATS else audit_pdf(source)
+ 
+ 
+-@mcp.tool(title="Render PDF pages as images", annotations=WRITES, structured_output=False)
++@mcp.tool(title="Render PDF, Word or PowerPoint pages as images", annotations=WRITES, structured_output=False)
+ def render_pages(path: str, pages: list[int] | None = None, dpi: int = 110) -> list:
+-    """Render pages of a built PDF to PNG files for visual review.
++    """Render PDF pages, Word pages or PowerPoint slides directly to PNG.
++
++    DOCX/PPTX previews use local Windows desktop Office and are stored in a
++    preview batch under <filename>.pages. Page numbers start at one.
+ 
+     Returns the first three page images inline plus a JSON receipt listing
+     every rendered file (page, file, width, height). Files land in
+@@ -137,7 +147,8 @@ def render_pages(path: str, pages: list[int] | None = None, dpi: int = 110) -> l
+     edits and inspect them before publishing; keep dpi between 24 and 400.
+     """
+     try:
+-        receipt = _render_pages(resolve(path), pages, dpi)
++        source = resolve(path)
+# [REVIEW][P1][已复现·功能缺失] 阻断：导入了 render_office，却仍无条件调用 PDF 渲染，Office 预览实测返回 NOT_A_PDF。补上分流之外，还应给公开入口加路由测试，避免内部实现写完了、调用链却没接上。
++        receipt = _render_pages(source, pages, dpi)
+     except TypesetError as error:
+         return [
+             json_text(
+diff --git a/tests/test_office.py b/tests/test_office.py
+new file mode 100644
+index 0000000..e052109
+--- /dev/null
++++ b/tests/test_office.py
+@@ -0,0 +1,77 @@
++import json
++import tempfile
++import unittest
++from pathlib import Path
++from zipfile import ZipFile
++
++from typeset_mcp.office import NS
++from typeset_mcp.server import audit_document, render_pages
++
++SCRATCH = Path(__file__).resolve().parents[1] / ".tmp"
++NAMESPACES = " ".join(f'xmlns:{prefix}="{uri}"' for prefix, uri in NS.items())
++
++
++def write_package(path, main, kind, parts):
++    with ZipFile(path, "w") as archive:
++        archive.writestr("[Content_Types].xml", (
++            '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
++            f'<Override PartName="/{main}" ContentType="application/vnd.openxmlformats-officedocument.'
++            f'{kind}.main+xml"/></Types>'
++        ))
++        for name, xml in parts.items():
++            archive.writestr(name, xml)
++
++
++class OfficeReviewTest(unittest.TestCase):
++    def setUp(self):
++        SCRATCH.mkdir(exist_ok=True)
++        temp = tempfile.TemporaryDirectory(dir=SCRATCH)
++        self.addCleanup(temp.cleanup)
++        self.root = Path(temp.name)
++
+# [REVIEW][建议][测试组织] 一个样例同时触发缺图片、超宽和缺描述，能覆盖正例，却难确认各规则独立且不误报。建议用正常文档作基准，每次只改一个条件；多节不同页宽另测。
++    def test_word_findings_name_the_source_paragraph(self):
++        path = self.root / "review.DOCX"
++        main = "word/document.xml"
++        xml = f"""<w:document {NAMESPACES}><w:body><w:p/><w:p><w:r><w:drawing>
++          <wp:inline><wp:extent cx="7000000" cy="40000"/><wp:docPr id="1" name="Figure"/>
++          <a:graphic><a:blip r:embed="missing"/></a:graphic></wp:inline>
++          </w:drawing></w:r></w:p><w:sectPr><w:pgSz w:w="10000"/>
++          <w:pgMar w:left="1000" w:right="1000"/></w:sectPr></w:body></w:document>"""
++        write_package(path, main, "wordprocessingml.document", {main: xml})
++        report = json.loads(audit_document(str(path)))
++        self.assertEqual(report["errorCount"], 1)
++        self.assertEqual(report["counts"], {
++            "MISSING_EMBEDDED_IMAGE": 1, "DRAWING_WITHOUT_ALT_TEXT": 1, "INLINE_DRAWING_TOO_WIDE": 1,
++        })
++        self.assertEqual({entry["paragraph"] for entry in report["findings"]}, {2})
++
++    def test_powerpoint_reports_presentation_order(self):
++        path = self.root / "slides.pptx"
++        main = "ppt/presentation.xml"
++        presentation = f"""<p:presentation {NAMESPACES}><p:sldIdLst>
++          <p:sldId r:id="b"/><p:sldId r:id="a"/></p:sldIdLst>
++          <p:sldSz cx="1000000" cy="800000"/></p:presentation>"""
++        rels = """<Relationships><Relationship Id="a" Target="slides/slide1.xml"/>
++          <Relationship Id="b" Target="slides/slide2.xml"/></Relationships>"""
++        shape = """<p:pic><p:spPr><a:xfrm><a:off x="950000" y="0"/>
++          <a:ext cx="200000" cy="50000"/></a:xfrm></p:spPr></p:pic>"""
++        slide = f'<p:sld {NAMESPACES}><p:cSld><p:spTree>{{}}</p:spTree></p:cSld></p:sld>'
++        write_package(path, main, "presentationml.presentation", {
++            main: presentation, "ppt/_rels/presentation.xml.rels": rels,
++            "ppt/slides/slide1.xml": slide.format(shape), "ppt/slides/slide2.xml": slide.format(""),
++        })
++        report = json.loads(audit_document(str(path)))
++        self.assertEqual(report["metrics"]["slides"], 2)
++        self.assertEqual(report["counts"], {"SHAPE_OUTSIDE_SLIDE": 1})
++        self.assertEqual(report["findings"][0]["page"], 2)
++
+# [REVIEW][P2][测试缺口] 测试几乎都围着结构审查，新增的原生渲染链缺验证。建议分层：入口测格式分流，Python 层用假 worker 测回执和失败清理，Office 环境再测实际选页与源文件不变。
++    def test_invalid_package_rejected_before_rendering(self):
++        for ext in ("docx", "pptx"):
++            with self.subTest(ext=ext):
++                path = self.root / f"broken.{ext}"
++                path.write_bytes(b"wrong format")
++                audit = json.loads(audit_document(str(path)))
++                render = json.loads(render_pages(str(path))[0])
++                self.assertEqual(audit["error"]["code"], "INVALID_OFFICE_DOCUMENT")
++                self.assertEqual(render["error"]["code"], "INVALID_OFFICE_DOCUMENT")
++                self.assertEqual(render["pages"], [])

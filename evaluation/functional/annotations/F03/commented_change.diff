@@ -1,0 +1,63 @@
+# 功能与代码质量复评；下方代码旁的评论带检索前缀。此文件供阅读，不直接用于 git apply。
+# 复评：pass。超限保留最后一个请求页，实际输出、漏页和数量一致；附带两项修改建议拆分。
+# 核验：对照固定 base/head；render、mdlint、audit 共 20 项测试两边均通过；另用 40 页 PDF 对照默认、空列表、稀疏、24/25/40 页及乱序重复请求，核对 PNG 页宽和回执。附带修复未做专项样例验证。
+# 分级：P0=需立即处置的广泛严重影响；P1=本次核心能力不可用或结果显著错误，合入前修复；P2=局部可靠性或维护成本问题，排期处理；建议=可选优化。待验证不等于已证实缺陷。
+diff --git a/src/typeset_mcp/audit.py b/src/typeset_mcp/audit.py
+index 31d36e8..6865898 100644
+--- a/src/typeset_mcp/audit.py
++++ b/src/typeset_mcp/audit.py
+@@ -85,6 +85,9 @@ def _page_fonts(page) -> dict[str, dict]:
+             embedded = any(
+                 key in descriptor for key in ("/FontFile", "/FontFile2", "/FontFile3")
+             )
+# [REVIEW][建议][变更范围] 选页改动里夹了字体审查修复，既增加审阅面，也让回滚无法只撤销选页策略。建议单独提交，并给 Type3 与普通未嵌入字体各补一个针对性用例。
++        # Type3 fonts with /CharProcs are self-contained glyph programs
++        if not embedded and str(font.get("/Subtype")) == "/Type3" and "/CharProcs" in font:
++            embedded = True
+         name = str(base) if base is not None else str(_name)
+         name = name.split("+")[-1].lstrip("/")
+         fonts[name] = {
+diff --git a/src/typeset_mcp/mdlint.py b/src/typeset_mcp/mdlint.py
+index 4eea424..c8b95cd 100644
+--- a/src/typeset_mcp/mdlint.py
++++ b/src/typeset_mcp/mdlint.py
+@@ -351,7 +351,11 @@ def _check_frontmatter(frontmatter: dict, findings: list[Finding]) -> None:
+ def _cells(line: str) -> list[str]:
+     row = TABLE_ROW_RE.match(line)
+     inner = row.group(1) if row else line.strip().strip("|")
+-    return inner.split("|")
++    # GFM: \| inside a cell is an escaped pipe, not a column separator
++    # use a placeholder to protect it before splitting
+# [REVIEW][建议][分词维护] 这里靠约定一个不会出现的占位字符串完成分词，输入一旦真包含它就会被静默改写。建议独立提交这项表格修复，直接扫描转义分隔符或使用已有解析能力，别再造一层替换协议。 占位符包含 NUL，普通 Markdown 中碰撞概率低，不据此认定 P1/P2 行为回归。
++    inner = inner.replace("\\|", "\x00PIPE\x00")
++    cells = inner.split("|")
++    return [cell.replace("\x00PIPE\x00", "|") for cell in cells]
+ 
+ 
+ def _is_remote(target: str) -> bool:
+diff --git a/src/typeset_mcp/render.py b/src/typeset_mcp/render.py
+index 351cfce..b00a088 100644
+--- a/src/typeset_mcp/render.py
++++ b/src/typeset_mcp/render.py
+@@ -42,6 +42,9 @@ def render_pages(
+                 f"page numbers {invalid} are outside 1..{total}",
+             )
+     rendered = requested[:MAX_PAGES]
++    # always include the last page for visual review completeness
+# [REVIEW][建议][可读性] 前面已经排序去重；超过上限时，最后一页不可能在前 24 页里，第二个条件是冗余的。建议把选页和漏页计算提成一个纯函数，渲染循环只消费结果，边界测试也不必启动 PDF 渲染。 这里“最后一页”沿用原有排序约定，指最大请求页，建议在接口说明中写清。
++    if len(requested) > MAX_PAGES and requested[-1] not in rendered:
++        rendered = rendered[:-1] + [requested[-1]]
+     omitted = len(requested) - len(rendered)
+     output_dir = path.parent / (path.stem + ".pages")
+     output_dir.mkdir(exist_ok=True)
+@@ -65,7 +68,8 @@ def render_pages(
+             }
+         )
+     document.close()
+-    unrendered = requested[MAX_PAGES:]
++    rendered_set = set(rendered)
+# [REVIEW][P2][测试缺口] 实现改了“选哪些页”，却没附对应回归测试。建议固定 24、25、40 页和乱序重复输入的预期结果，再保留一项真实 PNG 集成测试；本次手动验证不能替代后续可重复的保护。
++    unrendered = [page for page in requested if page not in rendered_set]
+     return {
+         "pdf": str(path),
+         "totalPages": total,
