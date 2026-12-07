@@ -1,0 +1,55 @@
+name: Functional last-page receipts
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['evaluation/functional/probe.py', 'evaluation/functional/preflight.py', 'evaluation/functional/sources/**', '.github/workflows/functional-pages.yml']
+  pull_request:
+    paths: ['evaluation/functional/probe.py', 'evaluation/functional/preflight.py', 'evaluation/functional/sources/**', '.github/workflows/functional-pages.yml']
+permissions:
+  contents: read
+jobs:
+  public-entry:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - {candidate: F03, expected: '[true,true,true]'}
+          - {candidate: F06, expected: '[true,false,false]'}
+    env:
+      CASE: ${{ matrix.candidate }}
+      EXPECTED: ${{ matrix.expected }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: '0.13.10'
+      - name: Check archive and install exact candidate
+        run: |
+          python - <<'PY'
+          import hashlib,json,os,pathlib,zipfile
+          root=pathlib.Path('evaluation/functional/sources')
+          row=next(r for r in json.loads((root/'index.json').read_text()) if r['id']==os.environ['CASE'])
+          archive=root/(row['id']+'.zip')
+          assert hashlib.sha256(archive.read_bytes()).hexdigest()==row['sha256']
+          print(row)
+          with zipfile.ZipFile(archive) as z: z.extractall('candidate')
+          PY
+          cd candidate
+          uv sync --locked --python 3.12
+      - name: Verify actual receipt for each request
+        run: |
+          candidate/.venv/bin/python evaluation/functional/probe.py pages > receipts.json
+          python - <<'PY'
+          import json,os
+          rows=json.load(open('receipts.json'))
+          print(rows)
+          assert [r['meets'] for r in rows]==json.loads(os.environ['EXPECTED'])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: receipts-${{ matrix.candidate }}
+          path: receipts.json
