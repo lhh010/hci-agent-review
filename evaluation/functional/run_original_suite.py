@@ -14,7 +14,7 @@ import time
 import zipfile
 
 
-def run_batch(out, typst_cache, offline):
+def run_batch(out, typst_cache, offline, after_suite=None):
     sources = Path(__file__).resolve().parent / "sources"
     out.mkdir(parents=True, exist_ok=False)
     env = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUTF8="1")
@@ -104,6 +104,8 @@ def run_batch(out, typst_cache, offline):
             )
             (out / "runs.json").write_text(json.dumps(report, indent=2) + "\n", "utf-8")
             print(case_id, match[1], summary, flush=True)
+            if after_suite is not None:
+                after_suite(case, root, python, report["cases"][-1])
 
 
 if __name__ == "__main__":
