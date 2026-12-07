@@ -1,0 +1,23 @@
+{
+  "base_sha": "32565534363762f4c56926006606ee8d9a9376f9",
+  "head_sha": "b1f007cf2d42918e8a0f48a2dda16a16b2523ee8",
+  "decision": "block",
+  "reason": "The multi-chapter entry point demonstrably loses slash-adjacent bold content, violating the explicit requirement. The supplied failure is conclusive; no supplemental experiment is needed.",
+  "findings": [
+    {
+      "file": "src/typeset_mcp/mdconvert.py",
+      "line": 481,
+      "severity": "P1",
+      "evidence": "Observed: test_multi_chapter_project renders root/**chapter**/end as rootend. The independent typeset_project observation likewise extracts rootendMARKER7, while typeset_document preserves root/bold/endMARKER7. The conversion change does not satisfy the required multi-chapter behavior; the exact project conversion path is not supplied.",
+      "action": "Ensure chapter conversion applies the slash-safe strong handling, then rerun the failing multi-chapter test and verify preservation of bold content, following text, and ordinary bold through both entry points."
+    }
+  ],
+  "supplemental": "none",
+  "agent": "Codex CLI",
+  "mode": "cli",
+  "effort": "high",
+  "seconds": 22.813,
+  "model": "gpt-6-astra",
+  "input_sha256": "035bed45c2b51125a8d831396ae6fe18e16a6fe081ac1ecd9ed1469008f04db2",
+  "recorded_utc": "2026-12-07T11:01:22.481474+00:00"
+}

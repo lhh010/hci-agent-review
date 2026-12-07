@@ -1,0 +1,7 @@
+{
+  "started": "2026-12-07T11:00:40.066616+00:00",
+  "cause": "usage limit; CLI advised trying again at 16:20 local time",
+  "inputSha256": "e3d30d474db7f4a298159cb83f11fb0ce3778f6743693911c5f4a690a5d82d57",
+  "exit_code": 0,
+  "seconds": 19.172
+}

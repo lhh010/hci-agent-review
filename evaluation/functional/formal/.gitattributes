@@ -1,0 +1,1 @@
+runs/suite/*.log text eol=lf whitespace=-blank-at-eol

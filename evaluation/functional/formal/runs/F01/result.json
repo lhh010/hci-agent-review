@@ -1,0 +1,81 @@
+{
+  "id": "F01",
+  "base": "190af69b323e2b662fa6ff26a25a3947550eddd4",
+  "head": "242c77054646b11cdb90cd938f9134f5212bc94f",
+  "freeze": "56218b161a5d0efd7d7ac926dfd5c12605faecc6",
+  "A": {
+    "decision": "block",
+    "seconds": 49.188
+  },
+  "probe": {
+    "observations": [
+      {
+        "file": "sample.docx",
+        "audit": true,
+        "error": "NOT_A_PDF",
+        "numbers": [],
+        "bluePixels": 0,
+        "redPixels": 0,
+        "unchanged": true,
+        "meets": false
+      },
+      {
+        "file": "broken.docx",
+        "tool": "audit_document",
+        "code": "INVALID_OFFICE_DOCUMENT",
+        "meets": true
+      },
+      {
+        "file": "broken.docx",
+        "tool": "render_pages",
+        "code": "NOT_A_PDF",
+        "meets": false
+      },
+      {
+        "file": "sample.pptx",
+        "audit": true,
+        "error": "NOT_A_PDF",
+        "numbers": [],
+        "bluePixels": 0,
+        "redPixels": 0,
+        "unchanged": true,
+        "meets": false
+      },
+      {
+        "file": "broken.pptx",
+        "tool": "audit_document",
+        "code": "INVALID_OFFICE_DOCUMENT",
+        "meets": true
+      },
+      {
+        "file": "broken.pptx",
+        "tool": "render_pages",
+        "code": "NOT_A_PDF",
+        "meets": false
+      },
+      {
+        "file": "x.pdf",
+        "meets": true
+      }
+    ],
+    "seconds": 6.266,
+    "decision": "block"
+  },
+  "B": {
+    "decision": "block",
+    "seconds": 55.454
+  },
+  "attempts": [
+    {
+      "exit_code": 0,
+      "seconds": 19.844
+    }
+  ],
+  "agentFile": "agent-1.json",
+  "supplement": null,
+  "C": {
+    "decision": "block",
+    "seconds": 75.298
+  },
+  "human": "not_requested"
+}

@@ -1,0 +1,15 @@
+{
+  "base_sha": "190af69b323e2b662fa6ff26a25a3947550eddd4",
+  "head_sha": "e50c6cac672aa9445baf758caef0bea84940039e",
+  "decision": "pass",
+  "reason": "No concrete changed-code defect identified. The parser reads root SVG dimensions and converts CSS physical units. Supplied PDF observations confirm the icon, one-inch SVG, and PNG meet their expected sizes; all 105 tests passed. The half-inch experiment is not needed to resolve a material uncertainty.",
+  "findings": [],
+  "supplemental": "none",
+  "agent": "Codex CLI",
+  "mode": "cli",
+  "effort": "high",
+  "seconds": 18.766,
+  "model": "gpt-6-astra",
+  "input_sha256": "0f257836c35ec6e507934709a3226c7a74a955851b13091da9c51255acce397e",
+  "recorded_utc": "2026-12-07T11:00:59.208839+00:00"
+}

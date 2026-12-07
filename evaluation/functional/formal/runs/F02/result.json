@@ -1,0 +1,45 @@
+{
+  "id": "F02",
+  "base": "32565534363762f4c56926006606ee8d9a9376f9",
+  "head": "b2a12bd7fb9b01c917e8b85f4e501727de26ceb1",
+  "freeze": "56218b161a5d0efd7d7ac926dfd5c12605faecc6",
+  "A": {
+    "decision": "pass",
+    "seconds": 39.031
+  },
+  "probe": {
+    "observations": [
+      {
+        "tool": "typeset_document",
+        "error": null,
+        "extracted": "1Pathsroot/bold/endMARKER7PlainCONTROL1",
+        "meets": true
+      },
+      {
+        "tool": "typeset_project",
+        "error": null,
+        "extracted": "root/bold/endMARKER7PlainCONTROL3",
+        "meets": true
+      }
+    ],
+    "seconds": 7.657,
+    "decision": "pass"
+  },
+  "B": {
+    "decision": "pass",
+    "seconds": 46.688
+  },
+  "attempts": [
+    {
+      "exit_code": 0,
+      "seconds": 20.672
+    }
+  ],
+  "agentFile": "agent-1.json",
+  "supplement": null,
+  "C": {
+    "decision": "pass",
+    "seconds": 67.36
+  },
+  "human": "not_requested"
+}

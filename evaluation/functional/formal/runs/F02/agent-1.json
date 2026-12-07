@@ -1,0 +1,15 @@
+{
+  "base_sha": "32565534363762f4c56926006606ee8d9a9376f9",
+  "head_sha": "b2a12bd7fb9b01c917e8b85f4e501727de26ceb1",
+  "decision": "pass",
+  "reason": "两个入口均已接入同一转换函数；新鲜观测确认斜杠相邻加粗内容、后续标记及普通加粗文本得到保留。新增测试还覆盖了 .py 后缀和加粗内部的斜杠边界，103 项测试通过。所提供材料未显示具体缺陷，所列补充实验不解决当前已识别的实质不确定性，无需追加。",
+  "findings": [],
+  "supplemental": "none",
+  "agent": "Codex CLI",
+  "mode": "cli",
+  "effort": "high",
+  "seconds": 20.188,
+  "model": "gpt-6-astra",
+  "input_sha256": "629a5a233de82dbb8d312107ff730820e240da5fe2d87f8acc74e49d9f63cc69",
+  "recorded_utc": "2026-12-07T06:32:53.131292+00:00"
+}

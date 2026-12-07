@@ -8,11 +8,11 @@
 
 12 个提交的机器评测均已完成。[配对实验报告](evaluation/report.md) 汇总原测试、客户端探针和完整流程的漏放、误阻、复核比例及耗时，并含 v3 误阻事后分析与基线/改进工作流的启发式评估；标签经组员交叉复核确认，与预登记初标一致。
 
-12 月 3 日完成了一份事后知情人工复核，12 个判断与初标一致，最终标签与复核后重算已归档。下一轮以四个真实功能需求组织八个候选变更，重点观察功能实现能否正确放行、行为回归由哪个环节发现。追加评测将单独报告。[交叉复核记录](evaluation/review/cross-check.md) · [复核后重算](evaluation/results-reviewed.json) · [执行方案](evaluation/functional/proposal.md) · [用例与验收条件](evaluation/functional/cases.md)
+12 月 3 日完成了一份事后知情人工复核，12 个判断与初标一致，最终标签与复核后重算已归档。[交叉复核记录](evaluation/review/cross-check.md) · [复核后重算](evaluation/results-reviewed.json)
 
 后续的[门禁 v3 开发复验](iterations/v3/README.md)为改动的 PDF 接口补充客户端证据，并用基线/目标序列化对照收窄格式变更的高风险判定。原先进入复核的 04、08 均通过；两个新增的错误码和字段类型负例均被阻断。v4 又把同一模式扩展到指南与渲染入口，原先复核的 09、11 亦通过，见[门禁 v4](iterations/v4/README.md)。
 
-八个功能变更的标注任务已就绪，组员直接在仓库内领取：每人四个编号，读需求与 diff、填判定表。[标注 TODO 与材料](evaluation/functional/TODO.md)
+八个功能变更已完成标注对照、配置冻结与 A/B/C 配对评测。产品原测试漏放的一个回执缺陷由末页集合探针检出。独立 Agent 审查提供了代码定位，八例最终判断与探针组一致。[功能批报告与复算入口](evaluation/functional/formal/report.md)
 
 ## 主实验
 

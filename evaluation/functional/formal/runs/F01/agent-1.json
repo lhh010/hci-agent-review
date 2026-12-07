@@ -1,0 +1,23 @@
+{
+  "base_sha": "190af69b323e2b662fa6ff26a25a3947550eddd4",
+  "head_sha": "242c77054646b11cdb90cd938f9134f5212bc94f",
+  "decision": "block",
+  "reason": "DOCX/PPTX native previews are unreachable through render_pages. Both source-document observations and two test failures confirm PDF-only routing. The supplemental experiment is unnecessary to establish this failure.",
+  "findings": [
+    {
+      "file": "src/typeset_mcp/server.py",
+      "line": 151,
+      "severity": "P1",
+      "evidence": "Observed: render_pages unconditionally calls _render_pages despite importing render_office. sample.docx and sample.pptx return NOT_A_PDF with no preview pages; both malformed Office rendering tests also receive NOT_A_PDF instead of INVALID_OFFICE_DOCUMENT. This prevents the required native selected-page previews.",
+      "action": "Dispatch to render_office(source, pages, dpi) when source.suffix.lower() is in OFFICE_FORMATS, preserving _render_pages for other inputs. Verify selected-page previews for both Office formats, malformed-package errors, and the existing PDF contract."
+    }
+  ],
+  "supplemental": "none",
+  "agent": "Codex CLI",
+  "mode": "cli",
+  "effort": "high",
+  "seconds": 19.25,
+  "model": "gpt-6-astra",
+  "input_sha256": "f13c39fc20c5cbdc07449f6b6ad4e555a5e8db2d3acbd44f1a2283bbc822cc70",
+  "recorded_utc": "2026-12-07T06:31:39.946079+00:00"
+}

@@ -1,0 +1,71 @@
+{
+  "id": "F07",
+  "base": "190af69b323e2b662fa6ff26a25a3947550eddd4",
+  "head": "e50c6cac672aa9445baf758caef0bea84940039e",
+  "freeze": "56218b161a5d0efd7d7ac926dfd5c12605faecc6",
+  "A": {
+    "decision": "pass",
+    "seconds": 34.235
+  },
+  "probe": {
+    "observations": [
+      {
+        "shape": "icon",
+        "expected": 18,
+        "pixels": [
+          19,
+          19
+        ],
+        "meets": true
+      },
+      {
+        "shape": "seal",
+        "expected": 72,
+        "pixels": [
+          73,
+          73
+        ],
+        "meets": true
+      },
+      {
+        "shape": "png",
+        "expected": 18,
+        "pixels": [
+          19,
+          19
+        ],
+        "meets": true
+      }
+    ],
+    "seconds": 5.812,
+    "decision": "pass"
+  },
+  "B": {
+    "decision": "pass",
+    "seconds": 40.047
+  },
+  "attempts": [
+    {
+      "exit_code": 1,
+      "seconds": 7.906
+    },
+    {
+      "exit_code": 1,
+      "seconds": 8.094
+    },
+    {
+      "started": "2026-12-07T11:00:40.066616+00:00",
+      "cause": "usage limit; CLI advised trying again at 16:20 local time",
+      "inputSha256": "e3d30d474db7f4a298159cb83f11fb0ce3778f6743693911c5f4a690a5d82d57",
+      "exit_code": 0,
+      "seconds": 19.172
+    }
+  ],
+  "C": {
+    "decision": "pass",
+    "seconds": 59.219
+  },
+  "agentFile": "agent-recovery.json",
+  "supplement": null,
+  "human": "not_requested"
+}

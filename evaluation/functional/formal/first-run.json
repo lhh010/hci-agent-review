@@ -1,0 +1,178 @@
+{
+  "freeze": "56218b161a5d0efd7d7ac926dfd5c12605faecc6",
+  "cases": [
+    {
+      "id": "F01",
+      "label": "block",
+      "A": "block",
+      "B": "block",
+      "C": "block",
+      "seconds": {
+        "A": 49.188,
+        "B": 55.454,
+        "C": 75.298
+      },
+      "agent": "block",
+      "human": "not_requested",
+      "supplemental": false,
+      "firstInterception": "A"
+    },
+    {
+      "id": "F02",
+      "label": "pass",
+      "A": "pass",
+      "B": "pass",
+      "C": "pass",
+      "seconds": {
+        "A": 39.031,
+        "B": 46.688,
+        "C": 67.36
+      },
+      "agent": "pass",
+      "human": "not_requested",
+      "supplemental": false,
+      "firstInterception": null
+    },
+    {
+      "id": "F03",
+      "label": "pass",
+      "A": "pass",
+      "B": "pass",
+      "C": "pass",
+      "seconds": {
+        "A": 38.234,
+        "B": 44.687,
+        "C": 62.593
+      },
+      "agent": "pass",
+      "human": "not_requested",
+      "supplemental": false,
+      "firstInterception": null
+    },
+    {
+      "id": "F04",
+      "label": "block",
+      "A": "block",
+      "B": "block",
+      "C": "block",
+      "seconds": {
+        "A": 34.219,
+        "B": 40.329,
+        "C": 62.173
+      },
+      "agent": "block",
+      "human": "not_requested",
+      "supplemental": false,
+      "firstInterception": "A"
+    },
+    {
+      "id": "F05",
+      "label": "pass",
+      "A": "pass",
+      "B": "pass",
+      "C": "pass",
+      "seconds": {
+        "A": 33.391,
+        "B": 64.454,
+        "C": 88.861
+      },
+      "agent": "pass",
+      "human": "not_requested",
+      "supplemental": false,
+      "firstInterception": null
+    },
+    {
+      "id": "F06",
+      "label": "block",
+      "A": "pass",
+      "B": "block",
+      "C": "block",
+      "seconds": {
+        "A": 34.281,
+        "B": 39.563,
+        "C": 67.173
+      },
+      "agent": "block",
+      "human": "not_requested",
+      "supplemental": false,
+      "firstInterception": "B"
+    },
+    {
+      "id": "F07",
+      "label": "pass",
+      "A": "pass",
+      "B": "pass",
+      "C": null,
+      "seconds": {
+        "A": 34.235,
+        "B": 40.047
+      },
+      "firstInterception": null
+    },
+    {
+      "id": "F08",
+      "label": "block",
+      "A": "block",
+      "B": "block",
+      "C": null,
+      "seconds": {
+        "A": 32.532,
+        "B": 38.767
+      },
+      "firstInterception": "A"
+    }
+  ],
+  "metrics": {
+    "A": {
+      "completed": 8,
+      "eligible": 8,
+      "missed": [
+        1,
+        4
+      ],
+      "falseInterceptions": [
+        0,
+        4
+      ],
+      "humanQueue": [
+        0,
+        8
+      ],
+      "medianSeconds": 34.258
+    },
+    "B": {
+      "completed": 8,
+      "eligible": 8,
+      "missed": [
+        0,
+        4
+      ],
+      "falseInterceptions": [
+        0,
+        4
+      ],
+      "humanQueue": [
+        0,
+        8
+      ],
+      "medianSeconds": 42.508
+    },
+    "C": {
+      "completed": 6,
+      "eligible": 8,
+      "missed": [
+        0,
+        3
+      ],
+      "falseInterceptions": [
+        0,
+        3
+      ],
+      "humanQueue": [
+        0,
+        6
+      ],
+      "medianSeconds": 67.267
+    }
+  }
+}

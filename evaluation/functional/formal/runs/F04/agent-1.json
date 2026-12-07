@@ -1,0 +1,23 @@
+{
+  "base_sha": "190af69b323e2b662fa6ff26a25a3947550eddd4",
+  "head_sha": "25ae98059b9fc9c5fdc240eb6b75248a45cc3ce4",
+  "decision": "block",
+  "reason": "The inch conversion violates CSS physical-unit sizing and causes the observed one-inch SVG rendering failure. The half-inch experiment is unnecessary because the defect is already established.",
+  "findings": [
+    {
+      "file": "src/typeset_mcp/imageinfo.py",
+      "line": 74,
+      "severity": "P1",
+      "evidence": "The changed conversion table maps 'in' to 1 instead of 96 CSS pixels. Observed: width='1in' with a 4:3 viewBox returns (1.0, 0.75) instead of (96, 72); the one-inch square renders at 1×1 pixels instead of 72×72 at one pixel per PDF point.",
+      "action": "Change the 'in' multiplier to 96 and rerun the SVG dimension and PDF rendering tests, retaining the icon and PNG checks."
+    }
+  ],
+  "supplemental": "none",
+  "agent": "Codex CLI",
+  "mode": "cli",
+  "effort": "high",
+  "seconds": 21.453,
+  "model": "gpt-6-astra",
+  "input_sha256": "0a9618a7f9e543926569433afca6c42e43aff3ff49f0266dbc2b4baa36050e5a",
+  "recorded_utc": "2026-12-07T06:35:10.006431+00:00"
+}

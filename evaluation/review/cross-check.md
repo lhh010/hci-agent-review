@@ -14,6 +14,8 @@
 
 ## 功能批 8 例：另行计分，不并入上表
 
+12 月 7 日，依据两份已合并的组员 PR，按目标提交逐一对照最终判定、此前 AI 汇总及构造预检。八例全部一致，四例通过、四例阻断；每例由一位组员提交最终判定。已保留接触范围与缺失时间的说明。[功能批冻结标签](../functional/formal/labels.json) · [配对评测报告](../functional/formal/report.md)
+
 丘俊对八个功能候选的[评审记录](qiujun.json)为 8 个独立 AI 会话按同一提示词评审后的署名汇总（披露见原件），不作为人工独立标注。功能批的正式独立标注按 [proposal.md](../functional/proposal.md) 执行：标注者在看到 Agent 判断前独立写下标签与理由，见[领取单例包与填写说明](../functional/review-packets/README.md)。
 
 ## 局限与补强

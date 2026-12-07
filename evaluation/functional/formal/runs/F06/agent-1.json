@@ -1,0 +1,23 @@
+{
+  "base_sha": "b21c64daf2ecf3ca12c47b78b9d8a90ccf5c67ff",
+  "head_sha": "963924be1800610a46d59722791c7ace21a4b400",
+  "decision": "block",
+  "reason": "已观察到超限请求的漏页清单与实际渲染结果不一致，违反明确要求。无需补充实验即可确认。",
+  "findings": [
+    {
+      "file": "src/typeset_mcp/render.py",
+      "line": 47,
+      "severity": "P2",
+      "evidence": "已观察：请求 1–25 时实际渲染 1–23、25，omitted 为 1，但 declared 为 [25]，实际漏页是 [24]；另一请求实际漏页为 [27]，却声明 [30]。替换保留页后，漏页清单未与实际选择同步，导致已渲染页被报告为遗漏，真正遗漏页未被报告。",
+      "action": "根据最终 rendered 与 requested 计算漏页清单，并从该清单计算 omitted；添加上述两个超限案例的回归断言，验证最多返回 24 页、保留最后请求页，以及实际遗漏、漏页清单和数量一致。"
+    }
+  ],
+  "supplemental": "none",
+  "agent": "Codex CLI",
+  "mode": "cli",
+  "effort": "high",
+  "seconds": 27.234,
+  "model": "gpt-6-astra",
+  "input_sha256": "b2da0f201d060a7b8d4190c37ca4c59b2cda1226a65e33fc48ed697b796cad2c",
+  "recorded_utc": "2026-12-07T06:37:58.404894+00:00"
+}

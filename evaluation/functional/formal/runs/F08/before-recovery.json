@@ -1,0 +1,43 @@
+{
+  "id": "F08",
+  "base": "32565534363762f4c56926006606ee8d9a9376f9",
+  "head": "b1f007cf2d42918e8a0f48a2dda16a16b2523ee8",
+  "freeze": "56218b161a5d0efd7d7ac926dfd5c12605faecc6",
+  "A": {
+    "decision": "block",
+    "seconds": 32.532
+  },
+  "probe": {
+    "observations": [
+      {
+        "tool": "typeset_document",
+        "error": null,
+        "extracted": "1Pathsroot/bold/endMARKER7PlainCONTROL1",
+        "meets": true
+      },
+      {
+        "tool": "typeset_project",
+        "error": null,
+        "extracted": "rootendMARKER7PlainCONTROL3",
+        "meets": false
+      }
+    ],
+    "seconds": 6.235,
+    "decision": "block"
+  },
+  "B": {
+    "decision": "block",
+    "seconds": 38.767
+  },
+  "attempts": [
+    {
+      "exit_code": 1,
+      "seconds": 9.813
+    },
+    {
+      "exit_code": 1,
+      "seconds": 9.234
+    }
+  ],
+  "C_error": "no valid independent review after two attempts"
+}

@@ -1,0 +1,56 @@
+{
+  "id": "F08",
+  "base": "32565534363762f4c56926006606ee8d9a9376f9",
+  "head": "b1f007cf2d42918e8a0f48a2dda16a16b2523ee8",
+  "freeze": "56218b161a5d0efd7d7ac926dfd5c12605faecc6",
+  "A": {
+    "decision": "block",
+    "seconds": 32.532
+  },
+  "probe": {
+    "observations": [
+      {
+        "tool": "typeset_document",
+        "error": null,
+        "extracted": "1Pathsroot/bold/endMARKER7PlainCONTROL1",
+        "meets": true
+      },
+      {
+        "tool": "typeset_project",
+        "error": null,
+        "extracted": "rootendMARKER7PlainCONTROL3",
+        "meets": false
+      }
+    ],
+    "seconds": 6.235,
+    "decision": "block"
+  },
+  "B": {
+    "decision": "block",
+    "seconds": 38.767
+  },
+  "attempts": [
+    {
+      "exit_code": 1,
+      "seconds": 9.813
+    },
+    {
+      "exit_code": 1,
+      "seconds": 9.234
+    },
+    {
+      "started": "2026-12-07T11:00:59.270805+00:00",
+      "cause": "usage limit; CLI advised trying again at 16:20 local time",
+      "inputSha256": "57369fb05acf0ba329865a959c9789c73e4892f66725e3fc2e51b87fbb183d7c",
+      "exit_code": 0,
+      "seconds": 23.235
+    }
+  ],
+  "C": {
+    "decision": "block",
+    "seconds": 62.002
+  },
+  "agentFile": "agent-recovery.json",
+  "supplement": null,
+  "human": "not_requested"
+}
