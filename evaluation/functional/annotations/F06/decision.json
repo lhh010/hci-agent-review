@@ -3,10 +3,10 @@
   "base": "b21c64daf2ecf3ca12c47b78b9d8a90ccf5c67ff",
   "head": "963924be1800610a46d59722791c7ace21a4b400",
   "reviewer": "丘俊",
-  "started_at": null,
+  "started_at": "2026-12-06T14:31:34+08:00",
   "finished_at": "2026-12-06T14:38:17.1338459+08:00",
   "expected": "block",
   "reason": "请求 1–25 页实际遗漏 24，清单却报告 25。",
-  "verification": "静态核对 render.py：请求 1–25 页时返回 1–23、25，unrenderedPages 为 25；此项为代码推演。",
-  "prior_exposure": "无。"
+  "verification": "核对 render.py 与 evaluation/field/receipts.json 的固定版本回执：请求第 1–25 页后实际返回 1–23、25，实际遗漏 24；回执 unrenderedPages 却为 [25]。回执一致性为 false。",
+  "prior_exposure": "本人此前已于 2026-12-04 在 evaluation/review/qiujun.json 汇总并署名 F01–F08 的 AI 评审；该记录已包含本编号的判断与理由。本次属于知情复核/复验。"
 }
