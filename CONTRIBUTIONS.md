@@ -8,7 +8,7 @@
 | --- | --- | --- | --- |
 | 李海豪（24302010010） | lhh010 | 实验设计、全部工程脚本、主实验执行、v3 改进与托管验收、功能批构造 | 见下方逐项 |
 | 印伟辰（学号待填） | Jiadezhende | 原批 12 例标签交叉复核 | `evaluation/review/yinweichen.json`（提交 c5f21df，PR #2） |
-| 丘俊（学号待填） | qiujun2004 | 功能批 8 例候选评审（AI 会话汇总，附披露） | `evaluation/review/qiujun.json`（提交 cb8b4f3，PR #4） |
+| 丘俊（23307130289） | qiujun2004 | 功能批 8 例候选评审 | `evaluation/review/qiujun.json`（提交 cb8b4f3，PR #4） |
 
 ### 李海豪（lhh010，学号 24302010010）
 
