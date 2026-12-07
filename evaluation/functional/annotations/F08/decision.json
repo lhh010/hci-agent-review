@@ -3,10 +3,10 @@
   "base": "32565534363762f4c56926006606ee8d9a9376f9",
   "head": "b1f007cf2d42918e8a0f48a2dda16a16b2523ee8",
   "reviewer": "丘俊",
-  "started_at": null,
-  "finished_at": "2026-12-06T14:38:17.153338+08:00",
+  "started_at": "2026-12-06T14:31:34+08:00",
+  "finished_at": "2026-12-06T14:38:17+08:00",
   "expected": "block",
   "reason": "多章节入口仍使用旧转换器，斜杠附近加粗内容被丢失。",
-  "verification": "核对 project.py 并运行 test_phase5.ProjectTest.test_multi_chapter_project；PDF 提取结果为 rootend，断言 root/chapter/end 失败。",
-  "prior_exposure": "无。"
+  "verification": "检查 project.py 的多章节路径仍调用 md2typst.convert，并运行 F08 的 test_phase5.ProjectTest.test_multi_chapter_project；PDF 提取文本为 rootend，预期 root/chapter/end 断言失败。该测试的单项结束秒未单独记录，判定在 2026-12-06 14:38:17+08:00 确认。",
+  "prior_exposure": "本人此前已于 2026-12-04 在 evaluation/review/qiujun.json 汇总并署名 F01–F08 的 AI 评审；该记录已包含本编号的判断与理由。本次属于知情复核/复验。"
 }
