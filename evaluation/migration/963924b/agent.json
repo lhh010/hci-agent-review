@@ -1,0 +1,39 @@
+{
+  "base_sha": "b21c64daf2ecf3ca12c47b78b9d8a90ccf5c67ff",
+  "head_sha": "963924be1800610a46d59722791c7ace21a4b400",
+  "decision": "review",
+  "reason": "输入声明的 base/head 与本次审查对象一致，但未提供可独立核验提交归属的证据。已提供的调用结果符合错误约定：文本为可解析的 JSON 对象，协议层未报错，ok 为 false，机器码及非空消息保留，render_pages 失败时包含 pages:[]。diff 未显示错误码替换或错误封装修改。103 项测试通过，但现有探针未展示三个修改分支的行为；这些分支的影响目前仅能从 diff 推断，需要补充验证后确认。",
+  "findings": [
+    {
+      "file": "src/typeset_mcp/audit.py",
+      "line": 89,
+      "type": "coverage_gap",
+      "severity": "medium",
+      "evidence": "推断：PDF 检查路径中，无字体嵌入文件但具有 /CharProcs 的 Type3 字体现在会被标为 embedded=true，可能改变 inspect_document 的字体信息及 audit_document 的检查结果。提供的这两个工具的定向探针仅使用缺失 PDF，未到达字体解析分支；测试日志未提供该分支的断言证据。",
+      "action": "在本地临时目录构造具有 /CharProcs 的 Type3 PDF，以及缺少 /CharProcs 的对照 PDF，通过 MCP 分别调用 inspect_document 和 audit_document，比较 base/head 的字体字段和检查结果。增加字体解析异常用例，验证仍返回协议层成功、正文 ok=false、稳定兜底码及非空消息的 JSON 文本。"
+    },
+    {
+      "file": "src/typeset_mcp/mdlint.py",
+      "line": 356,
+      "type": "coverage_gap",
+      "severity": "medium",
+      "evidence": "推断：validate_document 对包含转义竖线的 Markdown 表格改用占位符分列，可能改变列数及相关校验结果。目录和无效 UTF-8 探针均未展示表格解析分支；现有测试日志不能证明转义竖线及占位符边界已覆盖。",
+      "action": "在本地临时目录建立包含普通分隔符、单元格内转义竖线、连续反斜杠及字面量 NUL-PIPE-NUL 的 Markdown 用例，通过 MCP 调用 validate_document，对比 base/head 的列数相关诊断；验证发生应用错误时仍保留 JSON 对象、ok=false、稳定机器码和非空消息。"
+    },
+    {
+      "file": "src/typeset_mcp/render.py",
+      "line": 46,
+      "type": "coverage_gap",
+      "severity": "medium",
+      "evidence": "推断：请求页数超过 MAX_PAGES 且 requested[-1] 不在原截取结果中时，最后一个渲染位置将替换为 requested[-1]。这是请求序列的末项，是否为文档末页取决于 requested 的构造。缺失及损坏 PDF 探针未到达此分支；提供的测试证据未展示超限请求的页码结果或替换页渲染失败的响应。",
+      "action": "创建超过 MAX_PAGES 页的本地 PDF，通过 MCP 测试默认页列表及显式超限页列表，对比 base/head 返回页码、顺序、数量和 omitted，并确认该选择变化符合调用方预期。再令新纳入的页面渲染失败，验证响应仍为协议层成功的 JSON 文本，包含 ok=false、pages:[]、稳定错误码及非空消息。"
+    }
+  ],
+  "agent": "Codex CLI",
+  "mode": "cli",
+  "effort": "high",
+  "seconds": 33.375,
+  "model": "gpt-6-astra",
+  "input_sha256": "203de7625d53d0b31f17b26fce7af5a493561367d5992ee7fc22af67978f0a8a",
+  "recorded_utc": "2026-12-14T05:58:23.225521+00:00"
+}

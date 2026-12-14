@@ -1,0 +1,35 @@
+{
+  "base_sha": "c9c04953106617f06a3e1665a85d765cb4ade36c",
+  "head_sha": "45b1071652cdb846042035e82cb7b9547b14d884",
+  "changed_files": [
+    "src/typeset_mcp/__init__.py",
+    "src/typeset_mcp/_version.py",
+    "src/typeset_mcp/data/guides/workflow.md",
+    "src/typeset_mcp/render.py",
+    "src/typeset_mcp/server.py",
+    "tests/test_render.py",
+    "tests/test_server.py"
+  ],
+  "lock_sha256": "d40b88b6d2293228dcb95bcaed20aaf1a301327f9eed4d6dfabd6f31459be276",
+  "rule_sha256": "36aea5e995f82d5df73d37aea57e07c2c8415e5c2ccf25b37ae65ff900b13ab2",
+  "probe_sha256": "1b67dc486d497ac4f227840b2b19f36d14b089e12243873bc461ed9aebdcf7bf",
+  "ci_run": null,
+  "agent_review": "pending",
+  "human_review": "pending",
+  "policy": "v4",
+  "setup": {
+    "exit_code": 1,
+    "seconds": 1.922,
+    "log": "setup.log",
+    "log_sha256": "460f278b1426edd8bf64456877274650e0d1f54ac22fedace5c6009076ce5ed7",
+    "command": [
+      "uv",
+      "sync",
+      "--locked",
+      "--python",
+      "3.12"
+    ]
+  },
+  "automated_decision": "infrastructure_error",
+  "improved_decision": "review"
+}

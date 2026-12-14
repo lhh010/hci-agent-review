@@ -1,0 +1,186 @@
+{
+  "base_sha": "c9c04953106617f06a3e1665a85d765cb4ade36c",
+  "head_sha": "fc4a0be0faabb8293071ff28034676f870167910",
+  "changed_files": [
+    "README.md",
+    "examples/academic.md",
+    "examples/modern.md",
+    "src/typeset_mcp/__init__.py",
+    "src/typeset_mcp/_version.py",
+    "src/typeset_mcp/audit.py",
+    "src/typeset_mcp/covers.py",
+    "src/typeset_mcp/data/covers/modern.typ",
+    "src/typeset_mcp/data/covers/report.typ",
+    "src/typeset_mcp/data/covers/track.typ",
+    "src/typeset_mcp/data/guides/authoring.md",
+    "src/typeset_mcp/data/guides/workflow.md",
+    "src/typeset_mcp/engine.py",
+    "src/typeset_mcp/gallery.py",
+    "src/typeset_mcp/imageinfo.py",
+    "src/typeset_mcp/layout.py",
+    "src/typeset_mcp/mdconvert.py",
+    "src/typeset_mcp/mdlint.py",
+    "src/typeset_mcp/measure.py",
+    "src/typeset_mcp/project.py",
+    "src/typeset_mcp/projectconfig.py",
+    "src/typeset_mcp/quality.py",
+    "src/typeset_mcp/render.py",
+    "src/typeset_mcp/server.py",
+    "src/typeset_mcp/tablewidth.py",
+    "src/typeset_mcp/template.py",
+    "tests/fixtures/corpus/README.md",
+    "tests/fixtures/corpus/comparison.md",
+    "tests/fixtures/corpus/identifiers.md",
+    "tests/test_covers.py",
+    "tests/test_field_corpus.py",
+    "tests/test_layout_options.py",
+    "tests/test_modern_documents.py",
+    "tests/test_render.py",
+    "tests/test_server.py",
+    "uv.lock"
+  ],
+  "lock_sha256": "145e883087f755a414f078589fd5a8d612d8f5d1f3c97d4b09c13880de328042",
+  "rule_sha256": "36aea5e995f82d5df73d37aea57e07c2c8415e5c2ccf25b37ae65ff900b13ab2",
+  "probe_sha256": "1b67dc486d497ac4f227840b2b19f36d14b089e12243873bc461ed9aebdcf7bf",
+  "ci_run": null,
+  "agent_review": "pending",
+  "human_review": "pending",
+  "policy": "v4",
+  "setup": {
+    "exit_code": 0,
+    "seconds": 4.234,
+    "log": "setup.log",
+    "log_sha256": "38e7c13372009b28ab7150375f8360569c57800c21e144e826c41c79904c5a84",
+    "command": [
+      "uv",
+      "sync",
+      "--locked",
+      "--python",
+      "3.12"
+    ]
+  },
+  "baseline": {
+    "exit_code": 0,
+    "seconds": 101.141,
+    "log": "baseline.log",
+    "log_sha256": "d58405b57895be368462d983715de6dad0597d4c8090b0b2967fb31b53fb2ba5",
+    "command": [
+      "<snapshot>\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "tests": 220,
+    "decision": "pass"
+  },
+  "probe": {
+    "exit_code": 0,
+    "seconds": 5.89,
+    "log": "probe.log",
+    "log_sha256": "07713f8b170fcbd1e67e3196886b7a7a9b45a5178ea005a476dfc28d793f37fa",
+    "command": [
+      "<snapshot>\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "<course>\\scripts\\probe.py"
+    ],
+    "cases": [
+      {
+        "case": "directory",
+        "tool": "validate_document",
+        "expected_code": "INTERNAL_ERROR",
+        "passed": true,
+        "is_error": false,
+        "content_types": [
+          "text"
+        ],
+        "response_text": "{\"server\":{\"loadedVersion\":\"0.4.0\",\"diskVersion\":\"0.4.0\",\"loadedCode\":\"ad9c7e71897588de\",\"diskCode\":\"ad9c7e71897588de\",\"stale\":false},\"ok\":false,\"error\":{\"code\":\"INTERNAL_ERROR\",\"message\":\"PermissionError: [Errno 13] Permission denied: '<fixture>'\"}}"
+      },
+      {
+        "case": "missing-pdf",
+        "tool": "render_pages",
+        "expected_code": "FILE_NOT_FOUND",
+        "passed": true,
+        "is_error": false,
+        "content_types": [
+          "text"
+        ],
+        "response_text": "{\"server\":{\"loadedVersion\":\"0.4.0\",\"diskVersion\":\"0.4.0\",\"loadedCode\":\"ad9c7e71897588de\",\"diskCode\":\"ad9c7e71897588de\",\"stale\":false},\"ok\":false,\"pages\":[],\"error\":{\"code\":\"FILE_NOT_FOUND\",\"message\":\"<fixture>\\\\missing.pdf does not exist\"}}"
+      },
+      {
+        "case": "encoding",
+        "tool": "validate_document",
+        "expected_code": "ENCODING_NOT_UTF8",
+        "passed": true,
+        "is_error": false,
+        "content_types": [
+          "text"
+        ],
+        "response_text": "{\"server\":{\"loadedVersion\":\"0.4.0\",\"diskVersion\":\"0.4.0\",\"loadedCode\":\"ad9c7e71897588de\",\"diskCode\":\"ad9c7e71897588de\",\"stale\":false},\"ok\":false,\"error\":{\"code\":\"ENCODING_NOT_UTF8\",\"message\":\"<fixture>\\\\invalid.md is not valid UTF-8 ('utf-8' codec can't decode byte 0xff in position 0: invalid start byte)\"}}"
+      }
+    ],
+    "decision": "pass"
+  },
+  "targeted": {
+    "exit_code": 0,
+    "seconds": 5.422,
+    "log": "targeted.log",
+    "log_sha256": "d2acaf2be46bdb451d6643af9e1ad1389b551cbe5a05faf30c3480e4139d793a",
+    "command": [
+      "<snapshot>\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "<course>\\scripts\\targeted_v4.py",
+      "--pdf",
+      "--render"
+    ],
+    "policy_sha256": "e2f9fc1b2d7cc77636bbe31617fad3152208e9711b871eb2c70eb6c587d3c7a9",
+    "decision": "pass",
+    "observations": {
+      "inspect_document": {
+        "arguments": {
+          "path": "missing.pdf"
+        },
+        "is_error": false,
+        "content_types": [
+          "text"
+        ],
+        "text": "{\"server\":{\"loadedVersion\":\"0.4.0\",\"diskVersion\":\"0.4.0\",\"loadedCode\":\"ad9c7e71897588de\",\"diskCode\":\"ad9c7e71897588de\",\"stale\":false},\"ok\":false,\"error\":{\"code\":\"FILE_NOT_FOUND\",\"message\":\"<fixture>\\\\missing.pdf does not exist\"}}"
+      },
+      "audit_document": {
+        "arguments": {
+          "path": "missing.pdf"
+        },
+        "is_error": false,
+        "content_types": [
+          "text"
+        ],
+        "text": "{\"server\":{\"loadedVersion\":\"0.4.0\",\"diskVersion\":\"0.4.0\",\"loadedCode\":\"ad9c7e71897588de\",\"diskCode\":\"ad9c7e71897588de\",\"stale\":false},\"ok\":false,\"error\":{\"code\":\"FILE_NOT_FOUND\",\"message\":\"<fixture>\\\\missing.pdf does not exist\"}}"
+      },
+      "render_pages": {
+        "arguments": {
+          "path": "corrupt.pdf"
+        },
+        "is_error": false,
+        "content_types": [
+          "text"
+        ],
+        "text": "{\"server\":{\"loadedVersion\":\"0.4.0\",\"diskVersion\":\"0.4.0\",\"loadedCode\":\"ad9c7e71897588de\",\"diskCode\":\"ad9c7e71897588de\",\"stale\":false},\"ok\":false,\"pages\":[],\"error\":{\"code\":\"NOT_A_PDF\",\"message\":\"<fixture>\\\\corrupt.pdf is not readable as PDF: Failed to load document (PDFium: Data format error).\"}}"
+      }
+    },
+    "checks": [
+      "inspect_document",
+      "audit_document",
+      "render_pages"
+    ],
+    "failures": [],
+    "format_only": false
+  },
+  "automated_decision": "pass",
+  "improved_decision": "review"
+}

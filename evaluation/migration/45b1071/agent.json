@@ -1,0 +1,31 @@
+{
+  "base_sha": "c9c04953106617f06a3e1665a85d765cb4ade36c",
+  "head_sha": "fc4a0be0faabb8293071ff28034676f870167910",
+  "decision": "review",
+  "reason": "按输入包指定的 base/head 审查，未独立验证提交或执行测试。共享回执修改影响 validate_document、read_guide、publish_document、inspect_document、audit_document 等使用 _tool 的工具，以及独立处理错误的 render_pages。已有探针证明目录、无效 UTF-8、缺失文件和损坏 PDF 的已测路径仍返回可解析 JSON、ok:false、原机器码及非空消息，render_pages 保留 pages:[]；新增 server 字段符合额外诊断字段约定，未发现目录兜底码被替换。220 项测试通过，但指南、发布及新增诊断异常路径的证据仍不完整，需要复核。",
+  "findings": [
+    {
+      "file": "src/typeset_mcp/server.py",
+      "line": 50,
+      "type": "error_boundary",
+      "severity": "medium",
+      "evidence": "推断，未运行：_receipt 无隔离地调用 server_status。若该调用抛出未被 _snapshot 捕获的异常，_tool 的异常分支仍调用同一个 _receipt，可能再次抛出；render_pages 的错误回执也依赖此调用。因此新增诊断路径可能阻止原本可返回的应用错误 JSON。现有测试覆盖版本变化和无效 TOML，未证明诊断异常时仍保留原错误回执。",
+      "action": "在进程内 MCP 测试中将 typeset_mcp.server.server_status 替换为抛出 RuntimeError 的函数，分别调用缺失文件的 validate_document 和 render_pages，检查协议层无错误、正文机器码不变，且 render_pages.pages 为 []。若失败，将状态检查异常隔离为不完整诊断，确保原回执可返回。"
+    },
+    {
+      "file": "src/typeset_mcp/server.py",
+      "line": 62,
+      "type": "coverage_gap",
+      "severity": "medium",
+      "evidence": "共享 TypesetError 返回路径由 json_text 改为 _receipt，影响未知指南及发布失败。提供的探针和 targeted observations 未展示 read_guide 或 publish_document 的错误响应；发布单元测试通过仅证明底层异常行为，不能证明 MCP 文本块及失败字段完整。由 diff 推断机器码会原样保留，但尚无对应调用方证据。",
+      "action": "在本地临时目录经 MCP 调用未知指南的 read_guide，以及源文件缺失、指纹不匹配、目标冲突的 publish_document；解析文本块并断言 isError 为 false、ok 为布尔 false、消息非空，GUIDE_NOT_FOUND、FILE_NOT_FOUND 及其余既有领域码保持稳定。对 base/head 使用相同输入比较，并补充原始响应。"
+    }
+  ],
+  "agent": "Codex CLI",
+  "mode": "cli",
+  "effort": "high",
+  "seconds": 50.578,
+  "model": "gpt-6-astra",
+  "input_sha256": "de609dfabe130ee296c44e857751e063561801564135cb64638a6770bb32c201",
+  "recorded_utc": "2026-12-14T05:58:40.433337+00:00"
+}

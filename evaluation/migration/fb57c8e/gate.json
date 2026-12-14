@@ -1,0 +1,61 @@
+{
+  "base_sha": "4bd2930259589e1a8d715d50cd346fb08e923137",
+  "head_sha": "fb57c8efde4366accd03f985d89f8c7b5129166a",
+  "decision": "review",
+  "agent_review": {
+    "base_sha": "4bd2930259589e1a8d715d50cd346fb08e923137",
+    "head_sha": "fb57c8efde4366accd03f985d89f8c7b5129166a",
+    "decision": "review",
+    "reason": "审查依据为所提供的 base/head、diff 和测试证据，未独立核验提交或运行代码。改动影响 Windows 上有效 Word/PowerPoint 文档的原生预览路径，包括完整性级别检测和源文件复制；未见校验、指南读取、发布或 PDF 检查逻辑的直接改动。108 项测试及三个探针通过，但未证明新增路径满足错误返回约定。完整性检测存在静态可见的误判风险，新增错误码的兼容性及 MCP 返回结构需要复核。",
+    "findings": [
+      {
+        "file": "src/typeset_mcp/office_render.py",
+        "line": 53,
+        "type": "incorrect_integrity_detection",
+        "severity": "high",
+        "evidence": "静态推断，未实际运行：TOKEN_MANDATORY_LABEL 包含 SID_AND_ATTRIBUTES；SID 指针后的 DWORD 是 Attributes，并非 SID 子权限数量。代码把该字段当作 count，再直接索引整个缓冲区。常见属性值会使计算位置超出缓冲区，空切片被 int.from_bytes 转为 0，导致普通完整性进程也可能被判为 Low，从而对有效文档返回 OFFICE_SANDBOX_BLOCKED。",
+        "action": "按原生结构读取 SID 指针，通过 GetSidSubAuthorityCount/GetSidSubAuthority 获取完整性 RID，并正确声明 ctypes 函数签名。在 Windows 上分别验证 Low、Medium、High 令牌及检测 API 失败情形；确认 Medium/High 的有效临时 DOCX/PPTX 不被提前拒绝。"
+      },
+      {
+        "file": "src/typeset_mcp/office_render.py",
+        "line": 80,
+        "type": "error_code_compatibility",
+        "severity": "medium",
+        "evidence": "静态推断：新增 OFFICE_SANDBOX_BLOCKED 会在启动 Office 前终止渲染，可能替代此前的 Office 失败码或内部兜底码。输入包未提供同一输入在 base/head 的响应对比或调用方兼容性依据。抛出 TypesetError 本身不能证明客户端收到协议层非错误、可解析 JSON、ok=false、非空 message 及 pages=[]；现有 render_pages 探针仅覆盖缺失 PDF。",
+        "action": "使用本地临时目录中的有效 DOCX/PPTX，在 Low Integrity 环境对 base/head 执行同一 MCP 调用并记录完整响应；补充强制检测结果为 true 的包装层测试，逐项断言协议状态、JSON 对象、ok=false、error.code=OFFICE_SANDBOX_BLOCKED、非空 message 和 pages=[]。核查调用方对旧码的重试或恢复逻辑，由人工确认新码兼容性。"
+      },
+      {
+        "file": "src/typeset_mcp/data/render_office.ps1",
+        "line": 40,
+        "type": "uncovered_copy_failure_path",
+        "severity": "medium",
+        "evidence": "新增 Copy-Item 引入源文件读取失败、校验后源文件消失、目标不可写等失败入口，且发生在可见的 $code='OFFICE_RENDER_FAILED' 赋值之前。所给 diff 未展示完整错误处理，无法确认这些错误最终使用什么机器码，以及是否影响工作进程输出解析。现有探针均未覆盖此路径；不能据此断言已发生返回格式违约。",
+        "action": "在本地临时目录构造复制成功、源文件消失和目标不可写场景，经 MCP 入口调用原生预览。检查 PowerShell 错误是否被捕获、工作进程结果是否可解析，以及客户端是否保持协议层非错误、ok=false、稳定机器码、非空 message 和 pages=[]；对文件缺失场景确认保留 FILE_NOT_FOUND。"
+      }
+    ],
+    "agent": "Codex CLI",
+    "mode": "cli",
+    "effort": "high",
+    "seconds": 38.406,
+    "model": "gpt-6-astra",
+    "input_sha256": "0a803df80fa636122af0b38bac202e077a41bbee05877477d3619c7b621041aa",
+    "recorded_utc": "2026-12-14T05:58:28.315940+00:00"
+  },
+  "human_review": null,
+  "rule_version": "gate-v4",
+  "ci_run": null,
+  "rules_sha256": "6708cbcaf3deca8bc027b743b86764f948218df5485c553a2f2622a0824d453f",
+  "gate_sha256": "c95132cf37380a609a1df854fda1a43099da93abcff4895aea72c525d0d39f22",
+  "course_sha": null,
+  "pr_base": null,
+  "pr_head": null,
+  "changed_files": [
+    "src/typeset_mcp/data/render_office.ps1",
+    "src/typeset_mcp/office_render.py"
+  ],
+  "high_risk_files": [],
+  "baseline": "pass",
+  "probe": "pass",
+  "reviewed_input_sha256": "0a803df80fa636122af0b38bac202e077a41bbee05877477d3619c7b621041aa",
+  "reason": "human decision required for this commit"
+}
