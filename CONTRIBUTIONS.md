@@ -22,6 +22,7 @@
 - 交叉复核支撑：`scripts/score_eval.py` 的 `--labels` 选项（提交 `7b6980a`）、`fixtures/reviewed-labels.json`、`evaluation/results-reviewed.json`
 - v4 指南与渲染入口定向检查、两例 Agent 复审与门禁终局：提交 `68d6e2a`、`6bfa192`，`iterations/v4/`、`scripts/targeted_v4.py`
 - 二次采样稳定性抽查与打包脚本：提交 `b980859`、`baa4324`，`evaluation/stability/`、`scripts/package.py`
+- 流程用于产品 0.5.0 真实提交的迁移记录：提交 `ab077bd`，`evaluation/migration/`
 - 功能批标注材料平铺与 TODO（提交 `fe45514`）；功能批冻结、托管正负末页对照与八例 A/B/C 配对运行：提交 `56218b1`、`71dc83c`、`c71875e`，`evaluation/functional/formal/`
 
 ### 印伟辰
@@ -43,9 +44,11 @@
 | 功能批 F01–F04 标签 | 印伟辰 | `evaluation/functional/annotations/F01–F04/decision.json` |
 | 功能批 F05–F08 标签 | 丘俊 | `evaluation/functional/annotations/F05–F08/decision.json` |
 | 功能批分歧对照与冻结 | 李海豪 | `evaluation/review/cross-check.md`、`evaluation/functional/formal/labels.json` |
-| 门禁行为回归 | 自动化测试 | `tests/`（8 项）；课程 CI 的 framework job 每次运行先执行 |
+| 门禁行为回归 | 自动化测试 | `tests/`（13 项）；课程 CI 的 framework job 每次运行先执行 |
 | 托管复验（通过/阻断/待复核/人工批准四路径） | GitHub Actions | `evidence/gate-v2/`、`iterations/v3/hosted-04.json`、`iterations/v3/hosted-08.json` 及各自 CI 运行链接 |
-| 最终报告与本文件 | 待安排 | 建议提交前由印伟辰或丘俊通读并在 `evaluation/report.md` 复核段落登记时间 |
+| 功能批冻结标签 | 李海豪对照，印伟辰、丘俊分别提交 | `evaluation/review/cross-check.md`、`evaluation/functional/formal/labels.json` |
+| 迁移记录（三个真实上游提交） | 李海豪执行，Agent 独立审查 | `evaluation/migration/README.md` |
+| 最终报告与本文件 | **待安排** | 提交前由印伟辰或丘俊通读 `evaluation/report.md` 与 `evaluation/functional/formal/report.md`，在此行登记复核人与时间 |
 
 ## 脱敏审查（2026-12-08）
 

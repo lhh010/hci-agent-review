@@ -1,14 +1,12 @@
-# 功能批标注 TODO（印伟辰 ×4 · 丘俊 ×4）
+# 功能批标注任务（已完成）
 
-12 月 7 日收齐八份判定，完成分歧对照、配置冻结与配对运行。以下保留原分工。[结果与复算入口](formal/report.md)
+八份判定于 2026 年 12 月 6–7 日收齐（印伟辰 F01–F04，丘俊 F05–F08），随后完成分歧对照、配置冻结与配对运行。八例的组员判定、此前 AI 汇总与构造验收三方一致：四通过、四阻断。[结果与复算入口](formal/report.md) · [冻结标签](formal/labels.json) · [分歧对照](../review/cross-check.md)
 
-这是第二轮实验（八个功能变更）的**唯一前置任务**，也是整个项目当前唯一的关键路径。材料已平铺在仓库里，不需要再解压任何压缩包。
-
-**两人都提交首轮判定之前，各自只处理分配给自己的编号。**
+本文保留当时的分工、填写说明与盲评纪律，作为流程记录。标注材料在 [annotations/](annotations/)，每例含 `review.md`（需求）、`change.diff`、`decision.json`。
 
 ## 印伟辰：F01 – F04
 
-已完成正式审核（印伟辰主审，Codex 辅助源码核验与运行验证）。以下勾选表示正式审核结果已提交。
+正式审核（印伟辰主审，Codex 辅助源码核验与运行验证）。接触范围已在各 `decision.json` 的 `prior_exposure` 中披露。
 
 - [x] F01：**block** — [判定表](annotations/F01/decision.json) · [评论式评审](annotations/F01/commented_change.diff)
 - [x] F02：**pass** — [判定表](annotations/F02/decision.json) · [评论式评审](annotations/F02/commented_change.diff)
@@ -21,12 +19,14 @@
 
 ## 丘俊：F05 – F08
 
-- [ ] F05：[annotations/F05/](annotations/F05/)
-- [ ] F06：[annotations/F06/](annotations/F06/)
-- [ ] F07：[annotations/F07/](annotations/F07/)
-- [ ] F08：[annotations/F08/](annotations/F08/)
+- [x] F05：**pass** — [判定表](annotations/F05/decision.json)（Windows stdio 实测，自建 DOCX/PPTX/PDF 夹具）
+- [x] F06：**block** — [判定表](annotations/F06/decision.json)
+- [x] F07：**pass** — [判定表](annotations/F07/decision.json)
+- [x] F08：**block** — [判定表](annotations/F08/decision.json)
 
-## 每例怎么做（约 15–20 分钟）
+F05–F08 的审阅者在 12 月 4 日汇总过整批 AI 评审，部分逐例时间缺失，接触范围见[冻结协议](formal/README.md)的说明。
+
+## 当时的填写说明（每例约 15–20 分钟）
 
 1. 读 `review.md`：这项变更要满足的功能需求，以及 base/head 两个提交号。
 2. 读 `change.diff`：相对 base 的完整代码差异。
@@ -47,6 +47,4 @@
 
 ## 完成之后
 
-4+4 份判定收齐 → 协调人对照分歧并裁定 → 冻结配置 → A/B/C 配对运行 → 单独报告（与冻结的 12 例分开计分）。原压缩包与校验索引保留在 [review-packets/](review-packets/) 作为分发与完整性记录。
-
-**建议 12 月 8 日前完成。**
+4+4 份判定收齐 → 协调人对照分歧并裁定 → 冻结配置 → A/B/C 配对运行 → 单独报告（与冻结的 12 例分开计分）。以上步骤均已完成；原压缩包与校验索引保留在 [review-packets/](review-packets/) 作为分发与完整性记录。

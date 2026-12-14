@@ -1,5 +1,7 @@
 # 课程验收与复跑
 
+本文记录技术框架 v2 的设计、复跑命令与托管 CI 验收，这些记录保留当时的状态。其后的迭代不改变这里的结论：[v3](iterations/v3/README.md) 为改动的 PDF 审查与 JSON 序列化补定向证据，[v4](iterations/v4/README.md) 把同一模式扩展到指南与渲染入口，定向检查的当前路由见第 2 节末尾。主实验与功能批的完整结果见 [evaluation/report.md](evaluation/report.md)。
+
 ## 1. 基线行为
 
 以下按上游固定提交及其 README 重建可复跑的路径。历史提交保留了代码和测试，缺少当时的 Agent 对话与人工 review 结论。
@@ -38,7 +40,18 @@ python scripts/replay.py --repo .work/subject.git --base baseline --head hci-sam
 python scripts/gate.py --repo .work/subject.git --base 31f07cf961277fa33d7123c2c43691a6d5408c77 --head da2997ce58b748b8c65ceee87cab77457cd22037 --submission submissions/dev01 --run .work/fresh01 --out .work/final01.json
 ```
 
-为新提交收集审查时，先运行 `replay.py`，再用 `review_packet.py` 生成输入。已登录的 Codex CLI 可以在空临时工作目录用同一模型运行，命令为 `python scripts/run_agent.py --input INPUT.json --out agent.json --model MODEL_ID`。交互审查可以把实际模型返回的 JSON 交给同一命令的 `--response RESPONSE.json` 归档。两种模式都保存模型、输入指纹、提交号、结论和发现。CLI 另记耗时。此次三个开发样例由当前 Codex Desktop 会话实际审阅；该会话已知开发案例，用于验证工程流程。交互审查未计时，正式盲评应使用独立上下文并固定模型。
+为新提交收集审查时，先运行 `replay.py`，再用 `review_packet.py` 生成输入。已登录的 Codex CLI 可以在空临时工作目录用同一模型运行，命令为 `python scripts/run_agent.py --input INPUT.json --out agent.json --model MODEL_ID`。交互审查可以把实际模型返回的 JSON 交给同一命令的 `--response RESPONSE.json` 归档。两种模式都保存模型、输入指纹、提交号、结论和发现。CLI 另记耗时。本节三个开发样例的审查由一个已知开发案例的 Codex Desktop 会话完成，用于验证工程流程，未计时；主实验与功能批的正式审查全部使用独立 CLI 会话。
+
+**定向检查（v3 起，`--policy v3` / `v4`）。** 回放时按改动文件自动附加检查，结果随输入包送审，并由门禁重新核算：
+
+| 改动文件 | 附加检查 | 通过条件 |
+| --- | --- | --- |
+| `src/typeset_mcp/audit.py` | 对缺失 PDF 经 stdio 调用 `inspect_document`、`audit_document` | 协议层无错误、JSON、`ok=false`、`FILE_NOT_FOUND`、非空消息 |
+| `src/typeset_mcp/jsonio.py` | 基线与目标对同一组回执序列化并比对 | 解码后内容相同；仅分隔符空白变化时解除该文件的强制复核 |
+| `src/typeset_mcp/guides.py`（v4） | `read_guide("no-such-guide")` | `GUIDE_NOT_FOUND`、非空消息 |
+| `src/typeset_mcp/render.py`（v4） | 对文本文件调用 `render_pages` | `NOT_A_PDF`、`pages=[]` |
+
+路由按文件枚举，新模块需要显式登记；这一边界在[迁移记录](evaluation/migration/README.md)中有真实案例。`scripts/targeted.py` 自 v3 冻结后未改动，以保证已归档证据可验证；v4 逻辑位于 `scripts/targeted_v4.py`。`replay.py` 的 `--policy` 默认为 `v3`，课程 CI（`replay.yml`）未显式指定，因此开发样例的 PR 门禁按 v3 运行；v4 的两例在 `iterations/v4/` 中以显式 `--policy v4` 复验。
 
 ## 3. 证据与最终状态
 
@@ -58,7 +71,7 @@ python scripts/gate.py --repo .work/subject.git --base 31f07cf961277fa33d7123c2c
 
 [旧版样例 01](evidence/ci/dev01/result.json) 同时记录了 `automated_decision=pass`、`improved_decision=review` 和两项 `pending`。当时工作流使用自动检查的退出码，[GitHub 因此显示成功](https://github.com/lhh010/hci-agent-review/actions/runs/46707766062)。对“强制审查证据缺失”的输入，这构成一次漏放。
 
-v2 将 CI 的最终退出码交给 `gate.py`。在**同一个样例 01 的 SHA** 上保留相同测试、日志与输入包，仅移除 Agent 回答，复跑得到 [review，退出码 2](evidence/iteration/missing-review.json)。恢复该提交的实际回答后得到 [pass，退出码 0](submissions/dev01/gate.json)。另外覆盖旧输入指纹、改动的日志、过期人工决定，以及人工批准无法覆盖确定性失败等情形。回归命令为 `python -m unittest discover -s tests -v`。
+v2 将 CI 的最终退出码交给 `gate.py`。在**同一个样例 01 的 SHA** 上保留相同测试、日志与输入包，仅移除 Agent 回答，复跑得到 [review，退出码 2](evidence/iteration/missing-review.json)。恢复该提交的实际回答后得到 [pass，退出码 0](submissions/dev01/gate.json)。另外覆盖旧输入指纹、改动的日志、过期人工决定，以及人工批准无法覆盖确定性失败等情形。回归命令为 `python -X utf8 -m unittest discover -s tests -v`，现为 13 项，课程 CI 的 framework job 每次运行先执行。
 
 ## 托管 CI 验收记录
 
