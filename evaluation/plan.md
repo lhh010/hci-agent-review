@@ -14,5 +14,5 @@
 python -X utf8 scripts/prepare.py .work/replica.git --include-holdout
 python -X utf8 scripts/batch_eval.py --repo .work/replica.git --stage tests --out-dir .work/replica-runs
 python -X utf8 scripts/batch_eval.py --repo .work/replica.git --stage reviews --out-dir .work/replica-runs
-python -X utf8 scripts/score_eval.py --runs .work/replica-runs --out .work/replica-score.json
+python -X utf8 scripts/score_eval.py --replication --runs .work/replica-runs --out .work/replica-score.json
 ```

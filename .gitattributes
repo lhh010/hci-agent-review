@@ -1,0 +1,2 @@
+scripts/targeted.py text eol=lf
+scripts/targeted_v4.py text eol=lf

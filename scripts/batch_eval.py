@@ -40,7 +40,10 @@ def main():
     p.add_argument("--repo", required=True, type=Path)
     p.add_argument("--stage", choices=("tests", "reviews"), required=True)
     p.add_argument("--out-dir", type=Path, default=OUT, help="checkpoint directory, empty for a fresh replication")
+    p.add_argument("--policy", choices=("v2", "v4"), default="v2")
     args = p.parse_args()
+    if args.policy != "v2" and args.out_dir.resolve() == OUT.resolve():
+        p.error("use a separate --out-dir for post-hoc checks")
     manifest = load(ROOT / "fixtures/cases.json")
     for c in manifest["cases"]:
         d = args.out_dir.resolve() / c["id"]
@@ -48,11 +51,13 @@ def main():
         refs = ["--repo", args.repo.resolve(), "--base", manifest["base"], "--head", c["head"]]
         run = d / "run"
         result = run / "result.json"
+        if result.exists() and load(result).get("policy", "v2") != args.policy:
+            p.error("checkpoint policy mismatch")
         if args.stage == "tests":
             if not result.exists() or load(result)["automated_decision"] == "infrastructure_error":
                 if run.exists():
                     run.rename(d / ("incomplete-run-" + str(time.time_ns())))
-                step("replay", [*refs, "--policy", "v2", "--out", run], d, (0, 1))
+                step("replay", [*refs, "--policy", args.policy, "--out", run], d, (0, 1))
             if not (d / "input.json").exists():
                 step("review_packet", [*refs, "--result", result, "--out", d / "input.json"], d, (0,))
             continue
