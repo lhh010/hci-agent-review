@@ -2,6 +2,8 @@
 import argparse
 import hashlib
 import json
+import math
+import re
 from pathlib import Path
 from statistics import median
 from zipfile import ZipFile
@@ -18,11 +20,38 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def verify_observations(name, rows):
+    counts = dict(F01=7, F02=2, F03=3, F04=3, F05=7, F06=3, F07=3, F08=2)
+    require(len(rows) == counts[name] and all(type(row["meets"]) is bool for row in rows),
+            f"{name}: incomplete probe")
+    if name in ("F03", "F06"):
+        requests = [list(range(1, 25)), list(range(1, 26)), [*range(1, 24), 27, 30]]
+        for row, request in zip(rows, requests):
+            got = row["rendered"]
+            omitted = sorted(set(request) - set(got))
+            meets = (len(got) == len(set(got)) == 24 and set(got) <= set(request)
+                     and request[-1] in got and omitted == row["declared"] and row["omitted"] == len(omitted))
+            require(row["request"] == request and meets == row["meets"], f"{name}: selected pages disagree")
+    if name in ("F04", "F07"):
+        for row, shape, size in zip(rows, ["icon", "seal", "png"], [18, 72, 18]):
+            meets = bool(row["pixels"]) and all(abs(n - size) <= 1 for n in row["pixels"])
+            require(row["shape"] == shape and row["expected"] == size and meets == row["meets"],
+                    f"{name}: image measurements disagree")
+    if name in ("F02", "F08"):
+        for row, tool in zip(rows, ["typeset_document", "typeset_project"]):
+            meets = "root/bold/endMARKER7" in row["extracted"] and "PlainCONTROL" in row["extracted"]
+            require(row["tool"] == tool and meets == row["meets"], f"{name}: Markdown text disagrees")
+    # Office records omit some raw COM results. The archive checksum covers those recorded verdicts.
+
+
 def score(root, first_run=False):
     labels = read(HERE / "formal/labels.json")
     freeze = read(root / "environment.json")["freeze"]
     suites = {r["id"]: r for r in read(root / "suite/runs.json")["cases"]}
     sources = {r["id"]: r for r in read(HERE / "sources/index.json")}
+    require(len(labels) == len(suites) == 8 and {x["id"] for x in labels} == set(suites) == set(sources)
+            and all(x["label"] in ("pass", "block") and x["label"] == x["construction"] for x in labels),
+            "unexpected cases or labels")
     cases = []
     for label in labels:
         name = label["id"]
@@ -36,6 +65,16 @@ def score(root, first_run=False):
                 and r["base"] == sources[name]["base"] and suite["tree"] == sources[name]["tree"],
                 f"{name}: stale evidence")
         observations = r["probe"]["observations"]
+        verify_observations(name, observations)
+        require(suite["exitCode"] in (0, 1) and re.search(rf"^Ran {suite['tests']} tests in ", log, re.M)
+                and log.rstrip().endswith(suite["summary"])
+                and suite["summary"].startswith("FAILED" if suite["exitCode"] else "OK"),
+                f"{name}: suite outcome differs from log")
+        require(r["id"] == name and all(type(n) in (float, int) and math.isfinite(n) and n >= 0
+                for n in [suite["seconds"], r["probe"]["seconds"], *[a["seconds"] for a in r["attempts"]]]),
+                f"{name}: invalid attempt or timing")
+        require(r["probe"]["decision"] == ("pass" if all(row["meets"] for row in observations) else "block"),
+                f"{name}: probe verdict differs")
         a = "block" if suite["exitCode"] else "pass"
         b = "pass" if a == "pass" and all(row["meets"] for row in observations) else "block"
         require((a, b) == (r["A"]["decision"], r["B"]["decision"]), f"{name}: A/B disagree")
@@ -52,6 +91,8 @@ def score(root, first_run=False):
                     and agent["base_sha"] == packet["base_sha"] == r["base"]
                     and packet["tests"]["log"] == log and packet["observations"] == observations,
                     f"{name}: agent evidence mismatch")
+            require(agent["decision"] in ("pass", "review", "block") and r["attempts"][-1]["exit_code"] == 0,
+                    f"{name}: invalid agent decision or attempt")
             extra = r["supplement"]
             require(bool(extra) == (agent["supplemental"]=="run"), f"{name}: missing supplemental evidence")
             failed = extra and not all(row["meets"] for row in extra["observations"])
