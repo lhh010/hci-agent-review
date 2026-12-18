@@ -1,10 +1,12 @@
 # 用 Coding Agent 审查错误处理回归
 
+[统一报告 PDF](FinalReport.pdf) · [Markdown 原文](FinalReport.md) · [开发者视图与行内评论](evaluation/experience.md) · [一键验收](#复跑)
+
 复旦大学人机交互课程项目，选题四。本仓库管理课程用的审查规则、验证脚本、实验数据与复现说明。被审查的产品是组员维护的 [typeset-mcp](https://github.com/lhh010/typeset-mcp)。
 
 ## 一句话结论
 
-在“产品自带测试全绿、但调用方可观察的错误契约已被破坏”这类变更上，原流程漏放 4/6；加入客户端探针后漏放降至 1/6，加入独立 Agent 审查与三态门禁后漏放 0/6。代价是误阻与人工复核，冻结 C 组误阻 5/6，四个局部复验曾推算可降到 1/6。在八个功能候选上，完整流程漏放 0/4、误阻 0/4、人工队列 0/8。
+在“产品自带测试全绿、但调用方可观察的错误契约已被破坏”这类变更上，原流程漏放 4/6；加入客户端探针后漏放降至 1/6，加入独立 Agent 审查与三态门禁后漏放 0/6。代价是误阻与人工复核，冻结 C 组误阻 5/6，[事后全量复验](iterations/v4/full/README.md)实测 v4 误阻 1/6、人工队列 2/12。在八个功能候选上，完整流程漏放 0/4、误阻 0/4、人工队列 0/8。
 
 ## 从哪里开始读
 
@@ -65,7 +67,7 @@ ZIP 内可直接复算功能批。重新采集功能批须使用课程 Git 仓�
 
 | 路径 | 内容 |
 | --- | --- |
-| `scripts/` · `tests/` | 回放、探针、定向检查、审查包、Agent 运行、门禁、评分、打包；13 项回归测试 |
+| `scripts/` · `tests/` | 回放、探针、定向检查、审查包、Agent 运行、门禁、评分、打包；回归测试 |
 | `.github/workflows/` | `replay.yml`（PR 门禁）、`functional-pages.yml`（末页回执对照）、`review-comments.yml`（评论式评审校验） |
 | `evaluation/` | 主实验、交叉复核、稳定性抽查、迁移记录 |
 | `evaluation/functional/` | 功能批：提案、用例、标注材料、冻结协议、正式运行 |
@@ -75,3 +77,5 @@ ZIP 内可直接复算功能批。重新采集功能批须使用课程 Git 仓�
 | `evaluation/office/` · `evaluation/field/` · `transfer/` | 实战案例与跨仓库迁移 |
 
 [实验协议](protocol.md) · [样例 SHA 与分组](fixtures/cases.json) · [Agent 审查规则](review.md) · [GitHub Actions 开发样例检查](.github/workflows/replay.yml)
+
+报告 PDF 已随包提供。只有重新排版才需在含微软雅黑的 Windows 上安装 reportlab 4.4.9，执行 `python -X utf8 scripts/build_report.py`。
