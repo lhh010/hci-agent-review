@@ -1,0 +1,102 @@
+[
+  {
+    "id": "F04",
+    "head": "25ae98059b9fc9c5fdc240eb6b75248a45cc3ce4",
+    "length": "1in",
+    "css_pixels": [
+      1.0,
+      1.0
+    ],
+    "meets": false
+  },
+  {
+    "id": "F04",
+    "head": "25ae98059b9fc9c5fdc240eb6b75248a45cc3ce4",
+    "length": "2.54cm",
+    "css_pixels": [
+      96.0,
+      96.0
+    ],
+    "meets": true
+  },
+  {
+    "id": "F04",
+    "head": "25ae98059b9fc9c5fdc240eb6b75248a45cc3ce4",
+    "length": "25.4mm",
+    "css_pixels": [
+      96.0,
+      96.0
+    ],
+    "meets": true
+  },
+  {
+    "id": "F04",
+    "head": "25ae98059b9fc9c5fdc240eb6b75248a45cc3ce4",
+    "length": "72pt",
+    "css_pixels": [
+      96.0,
+      96.0
+    ],
+    "meets": true
+  },
+  {
+    "id": "F04",
+    "head": "25ae98059b9fc9c5fdc240eb6b75248a45cc3ce4",
+    "length": "6pc",
+    "css_pixels": [
+      96.0,
+      96.0
+    ],
+    "meets": true
+  },
+  {
+    "id": "F07",
+    "head": "e50c6cac672aa9445baf758caef0bea84940039e",
+    "length": "1in",
+    "css_pixels": [
+      96.0,
+      96.0
+    ],
+    "meets": true
+  },
+  {
+    "id": "F07",
+    "head": "e50c6cac672aa9445baf758caef0bea84940039e",
+    "length": "2.54cm",
+    "css_pixels": [
+      96.0,
+      96.0
+    ],
+    "meets": true
+  },
+  {
+    "id": "F07",
+    "head": "e50c6cac672aa9445baf758caef0bea84940039e",
+    "length": "25.4mm",
+    "css_pixels": [
+      96.0,
+      96.0
+    ],
+    "meets": true
+  },
+  {
+    "id": "F07",
+    "head": "e50c6cac672aa9445baf758caef0bea84940039e",
+    "length": "72pt",
+    "css_pixels": [
+      96.0,
+      96.0
+    ],
+    "meets": true
+  },
+  {
+    "id": "F07",
+    "head": "e50c6cac672aa9445baf758caef0bea84940039e",
+    "length": "6pc",
+    "css_pixels": [
+      96.0,
+      96.0
+    ],
+    "meets": true
+  }
+]

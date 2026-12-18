@@ -1,0 +1,16 @@
+[
+  {
+    "id": "F04-93ad9291a31fab91",
+    "status": "addressed",
+    "reviewer": "Codex（课程自动复验）",
+    "reason": "F04 仍阻断。采用同一基线的历史实现 F07 作正确对照，1in 的宽高均为 96 CSS px。处理范围限于本课程候选选择，未改动 F04 或向产品合并代码。",
+    "evidence": "evaluation/functional/svg-units.json · F07 e50c6cac672aa9445baf758caef0bea84940039e · 1in"
+  },
+  {
+    "id": "F04-ebc8aed3240d3230",
+    "status": "addressed",
+    "reviewer": "Codex（课程自动复验）",
+    "reason": "在课程回归套件中逐项验证 1in、2.54cm、25.4mm、72pt、6pc 的双轴尺寸。保留 F04 负对照以检测测试失效。",
+    "evidence": "tests/test_followup.py · scripts/check_svg_units.py · evaluation/functional/svg-units.json"
+  }
+]
