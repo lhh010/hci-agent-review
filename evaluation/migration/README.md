@@ -8,29 +8,29 @@
 | --- | --- | --- | --- |
 | 45b1071 | `c9c0495..fc4a0be`，预警陈旧 MCP 进程并修复 PDF 预览续页 | `render.py`、`server.py`、`_version.py` 等 | 高风险文件（共享包装器）+ 定向路由命中 |
 | 963924b | `b21c64d..963924b`，Round 8：末页保留、Type3 字体、表格转义 | `audit.py`、`render.py`、`mdlint.py` | v3/v4 路由命中；与功能批 F03/F06 同源的真实修复 |
-| fb57c8e | `4bd2930..fb57c8e`，Office 渲染 Low Integrity 检测 | `office_render.py`、`render_office.ps1` | **纯新文件，现有定向路由不覆盖** |
+| fb57c8e | `4bd2930..fb57c8e`，Office 渲染 Low Integrity 检测 | `office_render.py`、`render_office.ps1` | **修改两个既有文件，现有定向路由不覆盖** |
 
 ## 运行结果
 
-三例均使用 `--policy v4`：锁定环境复放（`uv sync --locked`）、产品自带测试、通用探针、按文件路由的定向检查，再以独立 Codex CLI 会话（`gpt-6-astra`、high）审查无标签输入包，最终门禁核对证据链。产品测试共执行 660 项。
+三例均使用 `--policy v4`：锁定环境复放（`uv sync --locked`）、产品自带测试、通用探针、按文件路由的定向检查，再以独立 Codex CLI 会话（`gpt-6-astra`、high）审查无标签输入包，最终门禁核对证据链。产品测试共执行 431 项（220 + 103 + 108，按各自提交日志计数）。目录 45b1071 沿用首次尝试的名称，该提交锁文件检查失败，成功运行的 head 是 fc4a0be。
 
 | 编号 | 自带测试 | 通用探针 | 定向检查 | Agent 判定 | 门禁终局 |
 | --- | --- | --- | --- | --- | --- |
 | 45b1071 | 220 项通过 | 通过 | 命中 3 项（`inspect_document`、`audit_document`、`render_pages`），通过 | review（2 条发现） | **review**（高风险文件 `server.py` + Agent 请求复核） |
-| 963924b | 220 项通过 | 通过 | 命中 3 项，通过 | review（3 条发现） | **review** |
-| fb57c8e | 220 项通过 | 通过 | 未路由（改动文件不在路由表内） | review（3 条发现） | **review** |
+| 963924b | 103 项通过 | 通过 | 命中 3 项，通过 | review（3 条发现） | **review** |
+| fb57c8e | 108 项通过 | 通过 | 未路由（改动文件不在路由表内） | review（3 条发现） | **review** |
 
 三例门禁均无证据异常（`evidence_error` 为空），终局为 review 而非 pass 的原因是 Agent 提出了有依据的补证请求，而非确定性失败。原始记录：[45b1071](45b1071/gate.json) · [963924b](963924b/gate.json) · [fb57c8e](fb57c8e/gate.json)。
 
 ## 哪些东西直接复用了
 
-- **锁定环境复放与证据链校验**：对真实历史提交原样可用，220 项测试、日志哈希、Agent 输入签名、门禁核对全部通过，无需改动任何脚本。
+- **锁定环境复放与证据链校验**：对真实历史提交原样可用，三个版本合计 431 项测试、日志哈希、Agent 输入签名、门禁核对全部通过，无需改动任何脚本。
 - **定向路由按文件自动命中**：改 `render.py` / `audit.py` 的真实提交自动获得对应探针；冻结实验中构造的“受影响文件 → 定向探针”映射在真实演进上成立。
 - **Agent 的补证请求与功能批结论互证**：963924b 的 Agent 发现指出 `render.py` 末页保留分支“没有探针覆盖、无法确认超限请求的页码结果”——这正是功能批 F03/F06 已用专门探针评测过的修复（F06 中 B 组探针抓出回执矛盾）。两批独立证据指向同一处，说明该缺口的识别是稳定的。
 
 ## 暴露的能力缺口
 
-**1. 新入口不在路由表内。** fb57c8e 只改 `office_render.py` 与 `render_office.ps1`，现有路由（`audit.py`、`jsonio.py`、`guides.py`、`render.py`）不会附加定向检查，只有通用探针。Agent 准确指出：新错误码 `OFFICE_SANDBOX_BLOCKED` 替代了旧的失败码，而“现有 render_pages 探针仅覆盖缺失 PDF”，并给出可执行的补证动作（Low Integrity 环境下对 base/head 做同一调用并比对响应）。这是**规则迁移的边界**：路由表按文件枚举，新模块需要显式登记。课程仓库的 `evaluation/office/` 已有 Office 真实 PR 的客户端错误复验材料，可作为补充证据的来源。
+**1. Office 入口不在路由表内。** fb57c8e 只改 `office_render.py` 与 `render_office.ps1`，现有路由（`audit.py`、`jsonio.py`、`guides.py`、`render.py`）不会附加定向检查，只有通用探针。Agent 准确指出：新错误码 `OFFICE_SANDBOX_BLOCKED` 替代了旧的失败码，而“现有 render_pages 探针仅覆盖缺失 PDF”，并给出可执行的补证动作（Low Integrity 环境下对 base/head 做同一调用并比对响应）。这是**规则迁移的边界**：路由表按文件枚举，新模块需要显式登记。课程仓库的 `evaluation/office/` 已有 Office 真实 PR 的客户端错误复验材料，可作为补充证据的来源。
 
 **2. Agent 看到了探针看不到的深层风险。** 45b1071 把所有工具响应改为经 `_receipt` 包装，在每个回执中注入 `server_status()`。Agent 的发现指出：若 `server_status()` 自身抛出未被捕获的异常，`_tool` 的异常分支会再次调用同一个 `_receipt`，**可能吞掉原本应返回的应用错误 JSON**，并给出复现动作（进程内把 `server_status` 替换为抛异常的函数，检查错误回执是否仍可返回）。这是“共享包装器列为高风险”规则的又一次命中，也是 Agent 在没有专门探针的情况下从 diff 推断出的真实风险。该发现作为建议验证动作归档，未在上游验证或修复。
 
