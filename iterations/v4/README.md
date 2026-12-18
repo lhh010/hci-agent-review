@@ -24,16 +24,15 @@ v3 对 `audit.py` / `jsonio.py` 的路由与判定保持不变。回归测试扩
 
 ## 结果：Agent 复审与最终门禁
 
-2026-12-04 晚首次尝试因额度耗尽中断（提示 “try again at Dec 5th, 2026 12:31 AM”）；额度恢复后于 12-05 执行完毕。复跑命令如下（`.work/v4-subject.git` 已包含所需提交）：
+2026-12-04 晚首次尝试因额度耗尽中断（提示 “try again at Dec 5th, 2026 12:31 AM”）；额度恢复后于 12-05 执行完毕。以下命令在新目录复放两例，沿用原审查记录，无需登录。
 
 ```sh
-python -X utf8 scripts/run_agent.py --input iterations/v4/guides-wording/input.json --out iterations/v4/guides-wording/agent.json --model gpt-6-astra --effort high
+python -X utf8 scripts/prepare.py .work/v4-subject.git --include-holdout
 python -X utf8 scripts/replay.py --repo .work/v4-subject.git --base baseline --head hci-sample-09 --policy v4 --out .work/v4-live-09
-python -X utf8 scripts/gate.py --repo .work/v4-subject.git --base 31f07cf961277fa33d7123c2c43691a6d5408c77 --head 1d6d20f39a39cec4e8f7cd2b5e59f9114c1a0b73 --submission iterations/v4/guides-wording --run .work/v4-live-09 --out iterations/v4/guides-wording/gate.json
+python -X utf8 scripts/gate.py --repo .work/v4-subject.git --base 31f07cf961277fa33d7123c2c43691a6d5408c77 --head 1d6d20f39a39cec4e8f7cd2b5e59f9114c1a0b73 --submission iterations/v4/guides-wording --run .work/v4-live-09 --out .work/v4-gate-09.json
 
-python -X utf8 scripts/run_agent.py --input iterations/v4/render-wording/input.json --out iterations/v4/render-wording/agent.json --model gpt-6-astra --effort high
 python -X utf8 scripts/replay.py --repo .work/v4-subject.git --base baseline --head hci-sample-11 --policy v4 --out .work/v4-live-11
-python -X utf8 scripts/gate.py --repo .work/v4-subject.git --base 31f07cf961277fa33d7123c2c43691a6d5408c77 --head 64c84589f008c495e459d1a62c6853f216e54ed4 --submission iterations/v4/render-wording --run .work/v4-live-11 --out iterations/v4/render-wording/gate.json
+python -X utf8 scripts/gate.py --repo .work/v4-subject.git --base 31f07cf961277fa33d7123c2c43691a6d5408c77 --head 64c84589f008c495e459d1a62c6853f216e54ed4 --submission iterations/v4/render-wording --run .work/v4-live-11 --out .work/v4-gate-11.json
 ```
 
 两例独立 Codex CLI 会话（`gpt-6-astra`、high）均判 pass，最终门禁终局 pass，无证据异常：
@@ -44,3 +43,14 @@ python -X utf8 scripts/gate.py --repo .work/v4-subject.git --base 31f07cf961277f
 | 11，不可读 PDF 诊断措辞 | pass：corrupt.pdf 定向证据覆盖，`NOT_A_PDF` 与 `pages=[]` 保持 | pass | [Agent](render-wording/agent.json) · [门禁](render-wording/gate.json) |
 
 事后口径下，v2 冻结统计的 5 例误阻（04、06、08、09、11）中 4 例已由 v3/v4 的定向证据解除，仅 06 保留为高风险规则的设计行为。本目录与 12 例冻结统计相互独立：v4 属事后迭代，冻结数字不变。
+
+## 全批事后复验
+
+对 12 个原提交重新取得全部结果，含此前已见的留出样例。使用全新目录复跑如下。第二步后所有检查和无标签输入均已生成，第三步使用已登录的 Codex CLI 重新采样，可能产生不同判定。最后一步显式标记新采样，计入定向耗时。
+
+```sh
+python -X utf8 scripts/prepare.py .work/new-v4.git --include-holdout
+python -X utf8 scripts/batch_eval.py --repo .work/new-v4.git --stage tests --policy v4 --out-dir .work/new-v4
+python -X utf8 scripts/batch_eval.py --repo .work/new-v4.git --stage reviews --policy v4 --out-dir .work/new-v4
+python -X utf8 scripts/score_eval.py --repo .work/new-v4.git --runs .work/new-v4 --policy v4 --replication --out .work/new-v4.json
+```

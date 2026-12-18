@@ -46,9 +46,7 @@
 
 ```sh
 python -X utf8 scripts/replay.py --repo <产品裸仓库> --base b21c64daf2ecf3ca12c47b78b9d8a90ccf5c67ff --head 963924be1800610a46d59722791c7ace21a4b400 --policy v4 --out .work/mig-963924b
-python -X utf8 scripts/review_packet.py --repo <产品裸仓库> --base b21c64daf2ecf3ca12c47b78b9d8a90ccf5c67ff --head 963924be1800610a46d59722791c7ace21a4b400 --result .work/mig-963924b/result.json --out .work/mig-963924b-input.json
-python -X utf8 scripts/run_agent.py --input .work/mig-963924b-input.json --out .work/mig-963924b-agent.json --model gpt-6-astra --effort high
 python -X utf8 scripts/gate.py --repo <产品裸仓库> --base b21c64daf2ecf3ca12c47b78b9d8a90ccf5c67ff --head 963924be1800610a46d59722791c7ace21a4b400 --submission evaluation/migration/963924b --run .work/mig-963924b --out .work/mig-963924b-gate.json
 ```
 
-门禁预期退出码 2（review）。其余两例替换提交对：45b1071 使用 `c9c0495..fc4a0be`，fb57c8e 使用 `4bd2930..fb57c8e`。Agent 审查需要已登录的 Codex CLI 和模型额度。
+门禁预期退出码 2（review）。其余两例替换提交对：45b1071 使用 `c9c0495..fc4a0be`，fb57c8e 使用 `4bd2930..fb57c8e`。该命令核对归档回答与新测试。若另行采样，将 replay 输出置于新目录的 run/ 下，在同一父目录生成 input.json 和 agent.json，gate 的 --submission 指向该父目录。新审查需要已登录的 Codex CLI 和模型额度。

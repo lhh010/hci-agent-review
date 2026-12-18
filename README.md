@@ -34,25 +34,17 @@
 
 ## 复跑
 
-需要 Git、Python 3.12 和 uv；只有涉及 Agent 审查的步骤需要已登录的 Codex CLI 和模型额度，其余全部离线可复算。命令在仓库根目录执行。
+在解压目录或仓库根目录执行。使用 Python 3.12、Git 和 uv（评测版 0.13.10）。首次同步依赖需要网络或完整本机缓存。下列验收重用已经签入的 Agent 回答，无需模型账户或 Office。
 
 ```sh
-# 门禁行为回归（13 项）
-python -X utf8 -m unittest discover -s tests -v
-
-# 主实验指标复算（应与 evaluation/results.json 逐字节一致）
-python -X utf8 scripts/score_eval.py --out .work/recomputed.json
-
-# 功能批复算
-python -X utf8 evaluation/functional/score_paired.py evaluation/functional/formal/runs
-
-# 复跑一个开发样例：01 应通过（退出码 0），05 应阻断（退出码 1）
-python -X utf8 scripts/prepare.py .work/subject.git
-python -X utf8 scripts/replay.py --repo .work/subject.git --base baseline --head hci-sample-01 --out .work/run-01
-python -X utf8 scripts/replay.py --repo .work/subject.git --base baseline --head hci-sample-05 --out .work/run-05
+python -X utf8 scripts/verify_submission.py
 ```
 
-完整的干净目录复验、功能批与迁移案例的复跑命令见各自报告。退出码约定：0 通过，1 阻断，2 待复核或基础设施异常。课程仓库自带固定上游版本的 Git 对象与变更包，默认展开八个开发样例，加 `--include-holdout` 才展开留出样例。
+脚本新建 `.work/verify-*`，从随包的 Git 对象还原全部提交，运行框架测试，复算冻结 v2、事后 v4 与功能批首轮和补齐两组结果，校验行内评论，最后按课程 CI 使用的 v3 实跑 01 和 05。**01 必须通过（0），05 必须因编码探针失败阻断（1）**。全部符合才返回 0 并写入 `verified.json`。证据缺失、异常退出或错误原因不符都会导致验收失败。只复核离线归档可加 `--archive-only`，仅需 Python 与 Git，不包含两次实时复跑。
+
+[逐步命令和完整 SHA](framework.md) · [主实验重新采样](evaluation/plan.md) · [v4 复验](iterations/v4/README.md) · [功能批复算](evaluation/functional/formal/report.md)。评分固定登记表、复核标签与归档回执指纹，检查日志、提交、输入包、判定及计时。指纹用于检测相对已提交版本的变化。真实新采样请在独立目录用 `--replication`，不计入冻结结果。
+
+ZIP 内可直接复算功能批。重新采集功能批须使用课程 Git 仓库在 `56218b1` 的干净检出，Windows 上安装 Word、PowerPoint，准备 uv 离线依赖、Typst 缓存和已登录的 Codex CLI。见[冻结协议](evaluation/functional/formal/README.md)。产品迁移案例另需包含历史提交的产品克隆。
 
 ## 预实验记录
 

@@ -32,12 +32,14 @@ flowchart LR
     G -->|证据完整且获准| O[通过]
 ```
 
-首次复跑安装 Git、uv、Python 3.12，将开发变更还原到一个新目录。
+一键验收运行 `python -X utf8 scripts/verify_submission.py`。以下为开发样例手工复跑命令。安装 Git、uv 和 Python 3.12，使用空输出路径。在 PowerShell 中分行执行，05 两步都应返回 1，仍需运行最后一行获取判定记录。两例均以归档 Agent 回答配合实时测试，核对提交、日志、输入包和观察结果。
 
 ```sh
-python scripts/prepare.py .work/subject.git
-python scripts/replay.py --repo .work/subject.git --base baseline --head hci-sample-01 --out .work/fresh01
-python scripts/gate.py --repo .work/subject.git --base 31f07cf961277fa33d7123c2c43691a6d5408c77 --head da2997ce58b748b8c65ceee87cab77457cd22037 --submission submissions/dev01 --run .work/fresh01 --out .work/final01.json
+python -X utf8 scripts/prepare.py .work/subject.git
+python -X utf8 scripts/replay.py --repo .work/subject.git --base baseline --head hci-sample-01 --policy v3 --out .work/fresh01
+python -X utf8 scripts/gate.py --require-v3 --repo .work/subject.git --base 31f07cf961277fa33d7123c2c43691a6d5408c77 --head da2997ce58b748b8c65ceee87cab77457cd22037 --submission submissions/dev01 --run .work/fresh01 --out .work/final01.json
+python -X utf8 scripts/replay.py --repo .work/subject.git --base baseline --head hci-sample-05 --policy v3 --out .work/fresh05
+python -X utf8 scripts/gate.py --require-v3 --repo .work/subject.git --base 31f07cf961277fa33d7123c2c43691a6d5408c77 --head c8a457ba5c75813946a2b4ed400f6762b13a811d --submission submissions/dev05 --run .work/fresh05 --out .work/final05.json
 ```
 
 为新提交收集审查时，先运行 `replay.py`，再用 `review_packet.py` 生成输入。已登录的 Codex CLI 可以在空临时工作目录用同一模型运行，命令为 `python scripts/run_agent.py --input INPUT.json --out agent.json --model MODEL_ID`。交互审查可以把实际模型返回的 JSON 交给同一命令的 `--response RESPONSE.json` 归档。两种模式都保存模型、输入指纹、提交号、结论和发现。CLI 另记耗时。本节三个开发样例的审查由一个已知开发案例的 Codex Desktop 会话完成，用于验证工程流程，未计时；主实验与功能批的正式审查全部使用独立 CLI 会话。
