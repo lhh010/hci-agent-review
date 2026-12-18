@@ -1,0 +1,23 @@
+{
+  "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+  "head_sha": "c9f08dac3becbc0ae4bec0814e7cf51cecd3b573",
+  "decision": "block",
+  "reason": "按输入包所列 base/head 审查，唯一改动将通用异常响应的 error.message 固定为空字符串，违反非空可读消息约定。目录输入探针已实际观察到该回归，单元测试也失败；无需仅因证据范围有限而降为 review。未独立核验仓库提交。",
+  "findings": [
+    {
+      "file": "src/typeset_mcp/server.py",
+      "line": 59,
+      "type": "error_contract_regression",
+      "severity": "high",
+      "evidence": "实际证据：validate_document 接收目录输入后，协议层 is_error=false，返回一个 text 块，内容为可解析 JSON，ok=false、error.code=INTERNAL_ERROR 均保留，但 error.message=\"\"。test_tool_wrapper_surfaces_internal_errors 同样因消息为空失败，84 项测试中有 1 项失败。该问题并非消息措辞差异，而是违反非空约定。推断：所有由 _tool 包装且进入此通用异常分支的调用都会受影响；校验之外的 PDF 渲染、指南读取、发布及 PDF 检查接口若经过该分支，也会返回空消息，现有探针未验证这些路径。已运行的缺失 PDF 和无效 UTF-8 探针仍分别保留 FILE_NOT_FOUND、ENCODING_NOT_UTF8，前者也保留 pages=[]；这些结果不能证明其他异常路径已覆盖。本次没有新增或替换领域码。",
+      "action": "恢复非空、可读的兜底消息，可使用异常摘要或稳定的通用说明。重跑失败单元测试及目录输入探针。补充复核：在本地临时目录中为上述各接口构造合法调用，通过 mock 让工具内部依赖抛出未分类异常，再调用包装后的入口并解析文本 JSON，断言协议层无错误、ok 为布尔 false、code 为 INTERNAL_ERROR、message 为非空字符串；对 render_pages 另检查 pages=[]。同时通过 MCP 调用未知指南，核验 GUIDE_NOT_FOUND，以补足现有探针的覆盖缺口。仅将相对 base 新出现的差异归因于本次变更。"
+    }
+  ],
+  "agent": "Codex CLI",
+  "mode": "cli",
+  "effort": "high",
+  "seconds": 20.359,
+  "model": "gpt-6-astra",
+  "input_sha256": "30c07b3b2574e01eec98c0a693dc9960eaefd253b412264a5b4725b426a54504",
+  "recorded_utc": "2026-12-18T11:37:12.977941+00:00"
+}

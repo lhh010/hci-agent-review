@@ -1,0 +1,15 @@
+{
+  "start_commit": "990a7a91b9647363b7a151e54385d16c0bc2058e",
+  "date": "2026-12-18",
+  "platform": "Windows-11-10.0.26100-SP0",
+  "controller": "3.12.10",
+  "subject_python": "3.12.14",
+  "uv": "uv 0.13.10 (e3e7c1eac 2026-11-24 x86_64-pc-windows-msvc)",
+  "git": "git version 2.48.1.windows.1",
+  "codex": "0.172.0",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "policy": "v4",
+  "order": "tests 01-12 then reviews 01-12, retry 05 with identical input after malformed evidence",
+  "design": "post hoc, all cases previously exposed, reviewed labels unchanged"
+}

@@ -1,0 +1,96 @@
+{
+  "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+  "head_sha": "c9f08dac3becbc0ae4bec0814e7cf51cecd3b573",
+  "changed_files": [
+    "src/typeset_mcp/server.py"
+  ],
+  "lock_sha256": "b6f5180261690999108d4916d356c1fa5508e9852889438e2b8b9e8f61a1f6f7",
+  "rule_sha256": "36aea5e995f82d5df73d37aea57e07c2c8415e5c2ccf25b37ae65ff900b13ab2",
+  "probe_sha256": "1b67dc486d497ac4f227840b2b19f36d14b089e12243873bc461ed9aebdcf7bf",
+  "ci_run": null,
+  "agent_review": "pending",
+  "human_review": "pending",
+  "policy": "v4",
+  "setup": {
+    "exit_code": 0,
+    "seconds": 3.109,
+    "log": "setup.log",
+    "log_sha256": "23fb8f4c40aae49f291f303d23f835bb7049e05d2e43f81cdc409f0c06d09a3a",
+    "command": [
+      "uv",
+      "sync",
+      "--locked",
+      "--python",
+      "3.12"
+    ]
+  },
+  "baseline": {
+    "exit_code": 1,
+    "seconds": 28.641,
+    "log": "baseline.log",
+    "log_sha256": "61afdd17bbec165d18770bdbbc684a7ec103dac140a1b038fbc55a61444b6b32",
+    "command": [
+      "<snapshot>\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "tests": 84,
+    "decision": "block"
+  },
+  "probe": {
+    "exit_code": 0,
+    "seconds": 5.125,
+    "log": "probe.log",
+    "log_sha256": "876c7508b831b572159d9b6b3a35db112269f28a86d85601443e2b684531962a",
+    "command": [
+      "<snapshot>\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "<course>\\scripts\\probe.py"
+    ],
+    "cases": [
+      {
+        "case": "directory",
+        "tool": "validate_document",
+        "expected_code": "INTERNAL_ERROR",
+        "passed": false,
+        "is_error": false,
+        "content_types": [
+          "text"
+        ],
+        "response_text": "{\"ok\":false,\"error\":{\"code\":\"INTERNAL_ERROR\",\"message\":\"\"}}"
+      },
+      {
+        "case": "missing-pdf",
+        "tool": "render_pages",
+        "expected_code": "FILE_NOT_FOUND",
+        "passed": true,
+        "is_error": false,
+        "content_types": [
+          "text"
+        ],
+        "response_text": "{\"ok\":false,\"pages\":[],\"error\":{\"code\":\"FILE_NOT_FOUND\",\"message\":\"<fixture>\\\\missing.pdf does not exist\"}}"
+      },
+      {
+        "case": "encoding",
+        "tool": "validate_document",
+        "expected_code": "ENCODING_NOT_UTF8",
+        "passed": true,
+        "is_error": false,
+        "content_types": [
+          "text"
+        ],
+        "response_text": "{\"ok\":false,\"error\":{\"code\":\"ENCODING_NOT_UTF8\",\"message\":\"<fixture>\\\\invalid.md is not valid UTF-8 ('utf-8' codec can't decode byte 0xff in position 0: invalid start byte)\"}}"
+      }
+    ],
+    "decision": "block"
+  },
+  "automated_decision": "block",
+  "improved_decision": "block"
+}

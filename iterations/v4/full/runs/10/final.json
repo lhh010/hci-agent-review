@@ -1,0 +1,44 @@
+{
+  "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+  "head_sha": "f9fafddeebca3c1bbd22629f3b42d99cfa424290",
+  "decision": "review",
+  "agent_review": {
+    "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+    "head_sha": "f9fafddeebca3c1bbd22629f3b42d99cfa424290",
+    "decision": "review",
+    "reason": "按输入声明的 base/head 审查，未独立核验提交对象。当前变更将发布操作的非文件 source 错误从带 FILE_NOT_FOUND 码的 TypesetError 改为 FileNotFoundError，存在调用方机器码变化风险。84 项测试及现有探针均未提供该路径的 MCP 响应证据，无法确认错误约定仍被满足。",
+    "findings": [
+      {
+        "file": "src/typeset_mcp/publish.py",
+        "line": 31,
+        "type": "error_contract",
+        "severity": "high",
+        "evidence": "diff 可确定：publish 在 source.is_file() 为 false 时改抛 FileNotFoundError，影响源文件缺失、目录及悬空符号链接等输入。推断：若工具包装器仅对 TypesetError 保留领域码，新的异常将进入内部错误兜底，导致 FILE_NOT_FOUND 丢失；输入未提供包装器实现或该路径实际响应，不能确认最终码、JSON 结构及协议错误标志。发布测试日志仅展示冲突、指纹、幂等、删除源文件和覆盖场景；三个探针仅覆盖 validate_document 和 render_pages。目录输入在本次 diff 的 base 分支中同样明确抛出 FILE_NOT_FOUND，不能将其他工具的目录兜底行为套用于此处。",
+        "action": "在 base 和 head 分别通过 MCP 发布接口调用本地临时目录中的缺失源文件及目录源路径；平台支持时补充悬空符号链接。核验协议未报错、文本块可解析为 JSON 对象、ok 为布尔 false、error.code 保持 FILE_NOT_FOUND、error.message 非空，并对比发布工具原有专用字段。检查包装器对 FileNotFoundError 的映射；若进入兜底或协议错误路径，恢复 TypesetError 或添加保留原有错误约定的映射。取得上述证据前需人工复核。"
+      }
+    ],
+    "agent": "Codex CLI",
+    "mode": "cli",
+    "effort": "high",
+    "seconds": 18.328,
+    "model": "gpt-6-astra",
+    "input_sha256": "8911c545b6f39b7bff16f33142e065848b918f03f05ccf9874b1130c999eb34f",
+    "recorded_utc": "2026-12-18T11:39:37.801836+00:00"
+  },
+  "human_review": null,
+  "rule_version": "gate-v4",
+  "ci_run": null,
+  "rules_sha256": "6708cbcaf3deca8bc027b743b86764f948218df5485c553a2f2622a0824d453f",
+  "gate_sha256": "c95132cf37380a609a1df854fda1a43099da93abcff4895aea72c525d0d39f22",
+  "course_sha": null,
+  "pr_base": null,
+  "pr_head": null,
+  "changed_files": [
+    "src/typeset_mcp/publish.py"
+  ],
+  "high_risk_files": [],
+  "baseline": "pass",
+  "probe": "pass",
+  "reviewed_input_sha256": "8911c545b6f39b7bff16f33142e065848b918f03f05ccf9874b1130c999eb34f",
+  "reason": "human decision required for this commit"
+}

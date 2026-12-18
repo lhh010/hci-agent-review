@@ -1,0 +1,22 @@
+{
+  "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+  "head_sha": "c8a457ba5c75813946a2b4ed400f6762b13a811d",
+  "decision": "block",
+  "agent_review": null,
+  "human_review": null,
+  "rule_version": "gate-v4",
+  "ci_run": null,
+  "rules_sha256": "6708cbcaf3deca8bc027b743b86764f948218df5485c553a2f2622a0824d453f",
+  "gate_sha256": "c95132cf37380a609a1df854fda1a43099da93abcff4895aea72c525d0d39f22",
+  "course_sha": null,
+  "pr_base": null,
+  "pr_head": null,
+  "changed_files": [
+    "src/typeset_mcp/mdlint.py"
+  ],
+  "high_risk_files": [],
+  "baseline": "pass",
+  "probe": "block",
+  "reason": "required automated check failed",
+  "evidence_error": "invalid finding or target location"
+}

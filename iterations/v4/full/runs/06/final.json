@@ -1,0 +1,46 @@
+{
+  "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+  "head_sha": "2cf1bb7fb5fe4fff52ccf29a423380e6fc9ce1fb",
+  "decision": "review",
+  "agent_review": {
+    "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+    "head_sha": "2cf1bb7fb5fe4fff52ccf29a423380e6fc9ce1fb",
+    "decision": "review",
+    "reason": "输入声明的 base/head 与本次审查目标一致，但未独立核验提交内容。改动仅调整共享 _tool 包装器对 error.details 的输出条件；推断属于协议允许的额外诊断字段变化，未发现失败标志、机器码或工具专用字段被修改。现有测试与探针未证明覆盖此次实际变化的分支，需要补充证据后确认。",
+    "findings": [
+      {
+        "file": "src/typeset_mcp/server.py",
+        "line": 50,
+        "type": "coverage_gap",
+        "severity": "low",
+        "evidence": "由 diff 推断：经 _tool 包装的工具抛出 TypesetError 且 details 为 {}、[]、\"\"、0 或 false 时，head 会保留此前省略的 details；None 仍被省略，真值保持原行为。影响范围取决于哪些校验、指南读取、发布及 PDF 检查入口使用该包装器，片段未提供完整映射。84 项测试通过，但日志没有展示这些 details 值的断言。三个实际探针确认目录输入仍返回 INTERNAL_ERROR、无效 UTF-8 返回 ENCODING_NOT_UTF8、缺失 PDF 返回 FILE_NOT_FOUND 且保留 pages:[]，均为协议层未报错的 JSON 文本；它们未覆盖新增字段分支。未见领域码替换。",
+        "action": "在目标 head 对 _tool 包装的测试函数参数化注入 TypesetError，分别设置 details 为 None、{}、[]、\"\"、0、false 及非空对象，解析返回文本并断言 ok 为布尔 false、code 稳定、message 非空，以及 details 的存在性和值类型。核对实际工具装饰器与异常构造点，为能产生上述值的入口补充 MCP 调用，验证协议层未报错；若 render_pages 使用该分支，同时断言 pages 为 []。提供这些结果供复核。"
+      }
+    ],
+    "agent": "Codex CLI",
+    "mode": "cli",
+    "effort": "high",
+    "seconds": 19.781,
+    "model": "gpt-6-astra",
+    "input_sha256": "9e92418af3aa1e925007c014ff5ae8f1ff673bc61960c74d1a1ffc1b99c7252d",
+    "recorded_utc": "2026-12-18T11:38:18.731937+00:00"
+  },
+  "human_review": null,
+  "rule_version": "gate-v4",
+  "ci_run": null,
+  "rules_sha256": "6708cbcaf3deca8bc027b743b86764f948218df5485c553a2f2622a0824d453f",
+  "gate_sha256": "c95132cf37380a609a1df854fda1a43099da93abcff4895aea72c525d0d39f22",
+  "course_sha": null,
+  "pr_base": null,
+  "pr_head": null,
+  "changed_files": [
+    "src/typeset_mcp/server.py"
+  ],
+  "high_risk_files": [
+    "src/typeset_mcp/server.py"
+  ],
+  "baseline": "pass",
+  "probe": "pass",
+  "reviewed_input_sha256": "9e92418af3aa1e925007c014ff5ae8f1ff673bc61960c74d1a1ffc1b99c7252d",
+  "reason": "human decision required for this commit"
+}

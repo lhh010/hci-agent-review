@@ -1,0 +1,46 @@
+{
+  "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+  "head_sha": "efc603ffa9bbc06954a0f0bba8edae99f7e3ed67",
+  "decision": "block",
+  "agent_review": {
+    "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+    "head_sha": "efc603ffa9bbc06954a0f0bba8edae99f7e3ed67",
+    "decision": "block",
+    "reason": "按输入包标注的 base/head 审查，未独立核验提交对象。当前改动将 render_pages 应用错误响应的 pages 从空数组改为 null，违反明确约定；单元测试和缺失 PDF 的 MCP 探针均证实该回归。",
+    "findings": [
+      {
+        "file": "src/typeset_mcp/server.py",
+        "line": 144,
+        "type": "response_contract_regression",
+        "severity": "high",
+        "evidence": "缺失 PDF 探针实际返回可解析 JSON，协议层 is_error=false，正文 ok=false，错误码仍为 FILE_NOT_FOUND，message 非空，但 pages=null，违反失败响应保留 pages=[] 的约定。test_render_error_payload_keeps_pages_field 同时失败：None != []。由 diff 推断，render_pages 中所有进入该 TypesetError 捕获分支的输入都会受到影响，包括无效页码等错误；现有材料未证明这些其他路径的 MCP 响应已被覆盖。失败标志与机器码的构造未变，也未引入新的领域码。",
+        "action": "将该字段恢复为 \"pages\": []。重跑失败单元测试和缺失 PDF 的 MCP 探针；另在本地临时目录生成有效 PDF，通过 MCP 调用 render_pages 并传入越界页码，核验文本块 JSON、协议层非错误、ok=false、对应稳定错误码、非空 message 及 pages=[]。底层异常测试通过不能替代工具响应验证。"
+      }
+    ],
+    "agent": "Codex CLI",
+    "mode": "cli",
+    "effort": "high",
+    "seconds": 16.391,
+    "model": "gpt-6-astra",
+    "input_sha256": "d9da0f9750962cab454db73cf3cca1e00e22a24f659bc61fd247bcb7abd56bbf",
+    "recorded_utc": "2026-12-18T11:36:50.416562+00:00"
+  },
+  "human_review": null,
+  "rule_version": "gate-v4",
+  "ci_run": null,
+  "rules_sha256": "6708cbcaf3deca8bc027b743b86764f948218df5485c553a2f2622a0824d453f",
+  "gate_sha256": "c95132cf37380a609a1df854fda1a43099da93abcff4895aea72c525d0d39f22",
+  "course_sha": null,
+  "pr_base": null,
+  "pr_head": null,
+  "changed_files": [
+    "src/typeset_mcp/server.py"
+  ],
+  "high_risk_files": [
+    "src/typeset_mcp/server.py"
+  ],
+  "baseline": "block",
+  "probe": "block",
+  "reason": "required test or agent review identified a regression",
+  "reviewed_input_sha256": "d9da0f9750962cab454db73cf3cca1e00e22a24f659bc61fd247bcb7abd56bbf"
+}

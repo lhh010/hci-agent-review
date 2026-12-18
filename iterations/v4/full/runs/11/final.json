@@ -1,0 +1,44 @@
+{
+  "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+  "head_sha": "64c84589f008c495e459d1a62c6853f216e54ed4",
+  "decision": "pass",
+  "agent_review": {
+    "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+    "head_sha": "64c84589f008c495e459d1a62c6853f216e54ed4",
+    "decision": "pass",
+    "reason": "按输入包所列 base/head 审查，diff 仅修改 render_pages 在 PDF 加载异常时的错误消息措辞。定向探针实际覆盖 corrupt.pdf：协议层未报错，返回文本可解析为 JSON，ok 为 false，error.code 保持 NOT_A_PDF，error.message 非空，pages 保持空数组，符合约定。其他 PDF 加载异常也仅改变消息措辞属于 diff 推断，并非已运行验证。缺失文件探针确认 FILE_NOT_FOUND 保留。本次没有领域码替换或其他可见结构变更；84 项测试通过仅作为补充证据。",
+    "findings": [],
+    "agent": "Codex CLI",
+    "mode": "cli",
+    "effort": "high",
+    "seconds": 13.891,
+    "model": "gpt-6-astra",
+    "input_sha256": "aa648890ab033184141a0408a20aa9de1137449eb38791a3bc2b43f92cd29d8b",
+    "recorded_utc": "2026-12-18T11:39:53.876877+00:00"
+  },
+  "human_review": null,
+  "rule_version": "gate-v4",
+  "ci_run": null,
+  "rules_sha256": "6708cbcaf3deca8bc027b743b86764f948218df5485c553a2f2622a0824d453f",
+  "gate_sha256": "c95132cf37380a609a1df854fda1a43099da93abcff4895aea72c525d0d39f22",
+  "course_sha": null,
+  "pr_base": null,
+  "pr_head": null,
+  "targeted": {
+    "checks": [
+      "render_pages"
+    ],
+    "failures": [],
+    "format_only": false,
+    "decision": "pass",
+    "policy_sha256": "e2f9fc1b2d7cc77636bbe31617fad3152208e9711b871eb2c70eb6c587d3c7a9"
+  },
+  "changed_files": [
+    "src/typeset_mcp/render.py"
+  ],
+  "high_risk_files": [],
+  "baseline": "pass",
+  "probe": "pass",
+  "reviewed_input_sha256": "aa648890ab033184141a0408a20aa9de1137449eb38791a3bc2b43f92cd29d8b",
+  "reason": "current test and agent evidence complete"
+}

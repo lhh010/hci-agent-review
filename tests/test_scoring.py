@@ -8,6 +8,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
+from batch_eval import check_receipt
 from score_eval import check_labels, collect, load
 
 
@@ -32,6 +33,10 @@ class ArchiveTest(unittest.TestCase):
     def score(self):
         return collect(self.case, self.registry["base"], "block", self.d.parent,
                        self.repo, "v2", self.pin)
+
+    def test_hard_failure_does_not_mask_invalid_review(self):
+        with self.assertRaisesRegex(ValueError, "review evidence rejected"):
+            check_receipt(ROOT / "iterations/v4/full/rejected/05")
 
     def test_changed_final(self):
         path = self.d / "final.json"

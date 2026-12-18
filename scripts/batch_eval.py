@@ -35,6 +35,14 @@ def step(name, args, directory, accepted):
         raise SystemExit(f"Stopped at {directory.name}/{name}; see {log}")
 
 
+def check_receipt(directory):
+    """A hard failure can exit 1 even if the model response was rejected."""
+    final = load(directory / "final.json")
+    if (final.get("evidence_error") or not final.get("agent_review")
+            or final["agent_review"] != load(directory / "agent.json")):
+        raise ValueError(f"{directory.name}: review evidence rejected: {final.get('evidence_error')}")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--repo", required=True, type=Path)
@@ -66,6 +74,7 @@ def main():
                                "--model", "gpt-6-astra", "--effort", "high"], d, (0,))
         if not (d / "final.json").exists():
             step("gate", [*refs, "--run", run, "--submission", d, "--out", d / "final.json"], d, (0, 1, 2))
+        check_receipt(d)
 
 
 if __name__ == "__main__":

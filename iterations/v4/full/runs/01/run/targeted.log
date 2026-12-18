@@ -1,0 +1,1 @@
+{"render_pages": {"arguments": {"path": "corrupt.pdf"}, "is_error": false, "content_types": ["text"], "text": "{\"ok\":false,\"pages\":[],\"error\":{\"code\":\"NOT_A_PDF\",\"message\":\"<fixture>\\\\corrupt.pdf is not readable as PDF: Failed to load document (PDFium: Data format error).\"}}"}}

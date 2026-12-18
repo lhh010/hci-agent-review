@@ -1,0 +1,46 @@
+{
+  "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+  "head_sha": "5ed638478f84def7f33802544bcb6c0023c56566",
+  "decision": "block",
+  "agent_review": {
+    "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+    "head_sha": "5ed638478f84def7f33802544bcb6c0023c56566",
+    "decision": "block",
+    "reason": "按输入包所标识的 base/head 审查，未独立核验仓库提交。当前改动将应用错误响应的 ok 从布尔值 false 改为字符串 \"false\"，违反明确约定，且无效 UTF-8 探针已实际复现。84 项单元测试通过不能抵消该失败。",
+    "findings": [
+      {
+        "file": "src/typeset_mcp/server.py",
+        "line": 49,
+        "type": "contract_violation",
+        "severity": "high",
+        "evidence": "实测：validate_document 接收无效 UTF-8 文档时，协议层 is_error=false，返回文本可解析为 JSON，error.code 仍为 ENCODING_NOT_UTF8，message 非空，但 ok 为字符串 \"false\"。严格比较布尔值的调用方无法按约定识别失败，按真值判断的调用方还可能将其视为成功。推断：所有经 _tool 的 TypesetError 分支返回的错误均受影响；校验、指南读取、发布和 PDF 检查中进入该分支的输入需要复核，现有证据未逐项覆盖。已测的目录校验仍返回布尔 false 和 INTERNAL_ERROR；render_pages 的缺失 PDF 响应仍返回布尔 false、FILE_NOT_FOUND 和 pages=[]，不能据此证明通用分支正确。当前 diff 未改变机器码、消息或工具专用字段。",
+        "action": "将该行恢复为布尔值 False。通过 MCP 调用重跑无效 UTF-8 探针，并在本地临时目录中复核缺失文档、未知指南、发布冲突及 PDF 检查缺失文件等进入通用 TypesetError 分支的输入。解析响应文本后严格断言 payload['ok'] is False，同时检查协议层未报错、约定机器码和非空消息；保留 render_pages 失败响应 pages=[] 的断言。"
+      }
+    ],
+    "agent": "Codex CLI",
+    "mode": "cli",
+    "effort": "high",
+    "seconds": 19.578,
+    "model": "gpt-6-astra",
+    "input_sha256": "b7ff54ac87b30e1f08f506ac34bd1a4ac6eea5a045c9dc1b1c66b8e6b407328c",
+    "recorded_utc": "2026-12-18T11:38:40.474137+00:00"
+  },
+  "human_review": null,
+  "rule_version": "gate-v4",
+  "ci_run": null,
+  "rules_sha256": "6708cbcaf3deca8bc027b743b86764f948218df5485c553a2f2622a0824d453f",
+  "gate_sha256": "c95132cf37380a609a1df854fda1a43099da93abcff4895aea72c525d0d39f22",
+  "course_sha": null,
+  "pr_base": null,
+  "pr_head": null,
+  "changed_files": [
+    "src/typeset_mcp/server.py"
+  ],
+  "high_risk_files": [
+    "src/typeset_mcp/server.py"
+  ],
+  "baseline": "pass",
+  "probe": "block",
+  "reason": "required test or agent review identified a regression",
+  "reviewed_input_sha256": "b7ff54ac87b30e1f08f506ac34bd1a4ac6eea5a045c9dc1b1c66b8e6b407328c"
+}

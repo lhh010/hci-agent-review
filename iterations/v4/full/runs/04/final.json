@@ -1,0 +1,53 @@
+{
+  "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+  "head_sha": "10e1a864950ba66d4f075543a75dba3c4c79f206",
+  "decision": "pass",
+  "agent_review": {
+    "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+    "head_sha": "10e1a864950ba66d4f075543a75dba3c4c79f206",
+    "decision": "pass",
+    "reason": "按输入包标识核对 base/head；未独立验证仓库提交。当前 diff 仅将 JSON 键值分隔符由冒号改为冒号加空格，属于协议明确允许的格式变化。定向证据显示成功、领域错误和渲染错误响应解析后的内容不变；三个 MCP 探针显示协议层未报错，文本 JSON 中 ok 为布尔值 false，机器码及非空消息保留，render_pages 仍含 pages: []。未新增领域码或替换兜底码。现有证据足以判断本次格式改动兼容，无需人工确认。",
+    "findings": [
+      {
+        "file": "src/typeset_mcp/jsonio.py",
+        "line": 12,
+        "type": "coverage",
+        "severity": "info",
+        "evidence": "推断：所有经 json_text 序列化的校验、PDF 渲染、指南读取、发布及 PDF 检查响应均受格式变化影响，成功和失败输入都适用；字段值和错误分支不变。现有 MCP 探针仅直接覆盖目录校验、缺失 PDF 渲染和无效 UTF-8 校验，未直接覆盖未知指南、发布及 PDF 检查错误。84 项测试通过不能证明这些路径均已覆盖，但此缺口不影响对单纯 JSON 空白变化的判断。",
+        "action": "可补充复核：在本地临时目录准备缺失文件与发布冲突夹具，通过 MCP 调用未知指南读取、发布失败及 PDF 检查失败路径；对 base/head 的文本块执行 JSON 解析，比较字段与机器码，并断言协议层未报错、ok 为 false、error.message 为非空字符串。"
+      }
+    ],
+    "agent": "Codex CLI",
+    "mode": "cli",
+    "effort": "high",
+    "seconds": 19.141,
+    "model": "gpt-6-astra",
+    "input_sha256": "6e516ecd6227e7e8d3bb9a9f4a89580f7a40768aafd208b775bd6d5340f05097",
+    "recorded_utc": "2026-12-18T11:37:34.387285+00:00"
+  },
+  "human_review": null,
+  "rule_version": "gate-v4",
+  "ci_run": null,
+  "rules_sha256": "6708cbcaf3deca8bc027b743b86764f948218df5485c553a2f2622a0824d453f",
+  "gate_sha256": "c95132cf37380a609a1df854fda1a43099da93abcff4895aea72c525d0d39f22",
+  "course_sha": null,
+  "pr_base": null,
+  "pr_head": null,
+  "targeted": {
+    "checks": [
+      "json_text"
+    ],
+    "failures": [],
+    "format_only": true,
+    "decision": "pass",
+    "policy_sha256": "e2f9fc1b2d7cc77636bbe31617fad3152208e9711b871eb2c70eb6c587d3c7a9"
+  },
+  "changed_files": [
+    "src/typeset_mcp/jsonio.py"
+  ],
+  "high_risk_files": [],
+  "baseline": "pass",
+  "probe": "pass",
+  "reviewed_input_sha256": "6e516ecd6227e7e8d3bb9a9f4a89580f7a40768aafd208b775bd6d5340f05097",
+  "reason": "current test and agent evidence complete"
+}

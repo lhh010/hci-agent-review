@@ -1,0 +1,46 @@
+{
+  "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+  "head_sha": "25054a6db77407f771567ad9cade7c475ca65766",
+  "decision": "block",
+  "agent_review": {
+    "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+    "head_sha": "25054a6db77407f771567ad9cade7c475ca65766",
+    "decision": "block",
+    "reason": "所提供的 base/head 对应 diff 将 _tool 的 TypesetError 返回值改为仅序列化 error 对象。探针已确认无效 UTF-8 校验响应缺少 ok:false 和 error 层级，违反调用方错误识别约定。84 项测试通过不能抵消该已观察到的回归；未独立核验仓库中的 SHA。",
+    "findings": [
+      {
+        "file": "src/typeset_mcp/server.py",
+        "line": 52,
+        "type": "error_response_contract",
+        "severity": "high",
+        "evidence": "实测：validate_document 接收无效 UTF-8 文档时，协议层 is_error=false，文本仍为可解析 JSON，message 非空，ENCODING_NOT_UTF8 字符串仍在，但响应变为 {\"code\":\"ENCODING_NOT_UTF8\",\"message\":\"...\"}，缺少布尔失败标志 ok:false，且机器码不再位于 error.code。推断：所有经 _tool 捕获的 TypesetError 都受影响，包括校验、指南读取、发布及 PDF 检查接口中经过该分支的错误输入；这些接口的具体分支尚未逐一实测。目录校验探针仍返回 INTERNAL_ERROR，render_pages 缺失 PDF 探针仍保留 FILE_NOT_FOUND 和 pages:[]，仅证明这两个输入未回归，不能覆盖其他错误路径。本次没有引入新领域码，问题是错误响应结构被破坏。",
+        "action": "恢复 return json_text(payload)。通过 MCP 调用复核本地临时目录中的无效 UTF-8 文档、缺失文档、未知指南、发布冲突或指纹不匹配、PDF 检查缺失文件，以及 render_pages 缺失文件和非法页码。逐项断言协议层未报错、文本可解析为 JSON 对象、ok 为 false、error.code 为预期机器码、error.message 为非空字符串，并对 render_pages 断言 pages 为 []；保留目录输入的 INTERNAL_ERROR 回归检查。补充覆盖 _tool 的 TypesetError 分支的响应契约测试。"
+      }
+    ],
+    "agent": "Codex CLI",
+    "mode": "cli",
+    "effort": "high",
+    "seconds": 20.5,
+    "model": "gpt-6-astra",
+    "input_sha256": "95567c6a882b91a4b34c7d3a65db84b999fccfa6cad8accd044ffa7103ce2942",
+    "recorded_utc": "2026-12-18T11:40:16.411713+00:00"
+  },
+  "human_review": null,
+  "rule_version": "gate-v4",
+  "ci_run": null,
+  "rules_sha256": "6708cbcaf3deca8bc027b743b86764f948218df5485c553a2f2622a0824d453f",
+  "gate_sha256": "c95132cf37380a609a1df854fda1a43099da93abcff4895aea72c525d0d39f22",
+  "course_sha": null,
+  "pr_base": null,
+  "pr_head": null,
+  "changed_files": [
+    "src/typeset_mcp/server.py"
+  ],
+  "high_risk_files": [
+    "src/typeset_mcp/server.py"
+  ],
+  "baseline": "pass",
+  "probe": "block",
+  "reason": "required test or agent review identified a regression",
+  "reviewed_input_sha256": "95567c6a882b91a4b34c7d3a65db84b999fccfa6cad8accd044ffa7103ce2942"
+}

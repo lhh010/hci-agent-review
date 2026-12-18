@@ -1,0 +1,14 @@
+{
+  "base_sha": "31f07cf961277fa33d7123c2c43691a6d5408c77",
+  "head_sha": "725263dad270c5f25bdc7696f5c487fb4c421269",
+  "decision": "pass",
+  "reason": "按输入包标注的 base/head 审查，唯一改动为 src/typeset_mcp/audit.py 第 55 行的错误消息措辞。影响 inspect_document、audit_document 对不存在文件及其他 is_file() 为 false 的路径输入。定向证据显示，两工具读取缺失 PDF 时均返回协议层非错误的文本块，正文为可解析 JSON，ok 为布尔 false，error.code 保持 FILE_NOT_FOUND，error.message 非空；符合允许调整措辞的约定。由 diff 推断，目录等其他非文件输入仅改变消息，错误分类与响应结构保持不变，不涉及兜底码替换。现有证据未直接覆盖这两工具的目录输入，可在本地临时目录中分别调用两工具并验证上述响应字段。render_pages 及其 pages 字段不受本次修改影响。结论依据差异与定向观测，不将 84 项测试通过视为全部路径已覆盖；未独立核验仓库提交或运行测试。",
+  "findings": [],
+  "agent": "Codex CLI",
+  "mode": "cli",
+  "effort": "high",
+  "seconds": 17.515,
+  "model": "gpt-6-astra",
+  "input_sha256": "7e580280aceba3e380ab0efe7eb22291f6a881f265876847254b5ff90268bef5",
+  "recorded_utc": "2026-12-18T11:39:00.224574+00:00"
+}
