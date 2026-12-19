@@ -37,7 +37,7 @@
 | 功能批 8 候选 | 丘俊 | `evaluation/review/qiujun.json` |
 | 门禁行为回归 | 自动化测试 | `tests/`（8 项）；课程 CI 的 framework job 每次运行先执行 |
 | 托管复验（通过/阻断/待复核/人工批准四路径） | GitHub Actions | `evidence/gate-v2/`、`iterations/v3/hosted-04.json`、`iterations/v3/hosted-08.json` 及各自 CI 运行链接 |
-| 最终报告与本文件 | 待安排 | 建议提交前由印伟辰或丘俊通读并在 `evaluation/report.md` 复核段落登记时间 |
+| 最终报告与本文件 | 丘俊 | 已复核，复核时间 2026/12/20 00:38 |
 
 ## 提交分工备忘
 
