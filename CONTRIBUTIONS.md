@@ -48,7 +48,7 @@
 | 托管复验（通过/阻断/待复核/人工批准四路径） | GitHub Actions | `evidence/gate-v2/`、`iterations/v3/hosted-04.json`、`iterations/v3/hosted-08.json` 及各自 CI 运行链接 |
 | 功能批冻结标签 | 李海豪对照，印伟辰、丘俊分别提交 | `evaluation/review/cross-check.md`、`evaluation/functional/formal/labels.json` |
 | 迁移记录（三个真实上游提交） | 李海豪执行，Agent 独立审查 | `evaluation/migration/README.md` |
-| 最终报告与本文件 | 丘俊 | 2026-12-19 13:47（北京时间）已通读并复核 [主实验报告](evaluation/report.md)、[功能批报告](evaluation/functional/formal/report.md) 与本文件 |
+| 最终报告与本文件 | 丘俊 | 2026-12-19 13:47（北京时间）通读并复核 [主实验报告](evaluation/report.md)、[功能批报告](evaluation/functional/formal/report.md) 与本文件，复核对象为提交 `c185e39`；其后的 `6795131..e67fe18`（迁移记录计数修正、v4 全量重放、统一报告 FinalReport）尚未经组员通读 |
 
 ## 脱敏审查（2026-12-08）
 
