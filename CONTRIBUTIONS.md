@@ -1,13 +1,13 @@
 # 成员工作与评审记录
 
-对应课程“验收记录与个人贡献”评分项。下表以 Git 提交与归档文件为证据；**印伟辰的学号请在提交前补齐**。
+对应课程“验收记录与个人贡献”评分项。下表以 Git 提交与归档文件为证据。
 
 ## 分工与证据
 
 | 成员 | 账号 | 主要职责 | 关键证据 |
 | --- | --- | --- | --- |
 | 李海豪（24302010010） | lhh010 | 实验设计、全部工程脚本、主实验执行、v3/v4 迭代、功能批冻结与 A/B/C 配对运行 | 见下方逐项 |
-| 印伟辰（学号待填） | Jiadezhende | 原批 12 例交叉复核；功能批 F01–F04 正式标注与评论式评审 | `evaluation/review/yinweichen.json`（PR #2）；`evaluation/functional/annotations/F01–F04/`（PR #7） |
+| 印伟辰（23302010024） | Jiadezhende | 原批 12 例交叉复核、功能批 F01–F04 正式标注与评论式评审、两份实验报告评审 | [交叉复核](evaluation/review/yinweichen.json)（PR #2）、[功能批标注](evaluation/functional/annotations/)（PR #7）、[报告评审意见](evaluation/review/final-report-review-yin.md) |
 | 丘俊（23307130289） | qiujun2004 | 功能批 8 例候选评审；功能批 F05–F08 正式标注 | `evaluation/review/qiujun.json`（PR #4）；`evaluation/functional/annotations/F05–F08/`（PR #6、#8） |
 
 ### 李海豪（lhh010，学号 24302010010）
@@ -29,6 +29,7 @@
 
 - 原批 12 例人工复核：15 分钟，12/12 与预登记初标一致；知情复核已披露，见 `evaluation/review/yinweichen.json`
 - 功能批 F01–F04 正式标注与逐行评论式评审：`annotations/F01–F04/decision.json` 与 `commented_change.diff`（提交 `8a9b1c8`、`11b1a3b`，PR #7）
+- 评审功能批与主实验报告。结合 F06 区分测试检出与 Agent 辅助定位，建议增加 D 组对照。结合样例 09 分析审查时可见的代码范围，并区分人工复核的触发原因和处理耗时。详见[评审意见](evaluation/review/final-report-review-yin.md)。
 
 ### 丘俊
 
@@ -48,6 +49,7 @@
 | 托管复验（通过/阻断/待复核/人工批准四路径） | GitHub Actions | `evidence/gate-v2/`、`iterations/v3/hosted-04.json`、`iterations/v3/hosted-08.json` 及各自 CI 运行链接 |
 | 功能批冻结标签 | 李海豪对照，印伟辰、丘俊分别提交 | `evaluation/review/cross-check.md`、`evaluation/functional/formal/labels.json` |
 | 迁移记录（三个真实上游提交） | 李海豪执行，Agent 独立审查 | `evaluation/migration/README.md` |
+| 主实验报告与功能批报告 | 印伟辰 | 2026 年 12 月 19–20 日（北京时间）通读 `c185e39` 版，提出 [4 条评审意见和 3 条措辞与引用建议](evaluation/review/final-report-review-yin.md)。Codex 协助核对代码、复算指标并比对 `9f38656` 版 |
 | 最终报告与本文件 | 丘俊 | 2026-12-20 00:39（北京时间）通读并复核 [主实验报告](evaluation/report.md)、[功能批报告](evaluation/functional/formal/report.md) 与本文件 |
 
 ## 脱敏审查（2026-12-08）
