@@ -1,4 +1,9 @@
-"""Render the companion Markdown on Windows with ReportLab 4.4.9 and Microsoft YaHei."""
+"""Render the companion Markdown on Windows with ReportLab 4.4.9 and Microsoft YaHei.
+
+ReportLab is not a project dependency. Build from the repository root with:
+    uv run --no-project --python 3.12 --with "reportlab==4.4.9" python -X utf8 scripts/build_report.py
+Requires C:/Windows/Fonts/msyh.ttc and msyhbd.ttc (Microsoft YaHei).
+"""
 from pathlib import Path
 import re
 from reportlab.pdfgen import canvas
@@ -66,7 +71,7 @@ def table(y, body):
         "顺序":[.17,.27,.56], "输入":[.23,.32,.45], "判定":[.19,.405,.405],
         "时间点":[.21,.30,.49], "样例":[.105,.331,.12,.09,.09,.158,.106],
         "事后补验":[.21,.42,.37], "功能家族":[.245,.14,.14,.475], "有效 head":[.185,.13,.685],
-        "标识":[.105,.71,.185], "成员":[.16,.485,.355],
+        "标识":[.105,.71,.185], "成员":[.16,.485,.355], "日期":[.10,.14,.15,.61],
     }.get(rows[0][0], [1/n]*n)
     if n == 6 and rows[0][0] == "流程":
         weights = [.12,.224,.14,.145,.181,.19]
@@ -76,6 +81,8 @@ def table(y, body):
         face = "BD" if not r else "CN"
         texts = [wrap(v, w-15, fs, face) for v, w in zip(row, ws)]
         h = max(map(len, texts))*15.7 + (7 if len(rows)>10 else 12)
+        if len(rows) > 20:
+            h = max(map(len, texts))*14.2 + 4
         rect(L,y,B,h,navy if not r else "#EFF4F7" if r%2 else "#F8FAFB")
         if r and row[0] == "09":
             rect(L,y,B,1.15,teal)

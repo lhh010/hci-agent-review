@@ -73,7 +73,11 @@ python -X utf8 scripts/gate.py --require-v3 --repo .work/subject.git --base 31f0
 
 [旧版样例 01](evidence/ci/dev01/result.json) 同时记录了 `automated_decision=pass`、`improved_decision=review` 和两项 `pending`。当时工作流使用自动检查的退出码，[GitHub 因此显示成功](https://github.com/lhh010/hci-agent-review/actions/runs/46707766062)。对“强制审查证据缺失”的输入，这构成一次漏放。
 
-v2 将 CI 的最终退出码交给 `gate.py`。在**同一个样例 01 的 SHA** 上保留相同测试、日志与输入包，仅移除 Agent 回答，复跑得到 [review，退出码 2](evidence/iteration/missing-review.json)。恢复该提交的实际回答后得到 [pass，退出码 0](submissions/dev01/gate.json)。另外覆盖旧输入指纹、改动的日志、过期人工决定，以及人工批准无法覆盖确定性失败等情形。回归命令为 `python -X utf8 -m unittest discover -s tests -v`，现为 13 项，课程 CI 的 framework job 每次运行先执行。
+v2 将 CI 的最终退出码交给 `gate.py`。在**同一个样例 01 的 SHA** 上保留相同测试、日志与输入包，仅移除 Agent 回答，复跑得到 [review，退出码 2](evidence/iteration/missing-review.json)。恢复该提交的实际回答后得到 [pass，退出码 0](submissions/dev01/gate.json)。另外覆盖旧输入指纹、改动的日志、过期人工决定，以及人工批准无法覆盖确定性失败等情形。回归命令为 `python -X utf8 -m unittest discover -s tests -v`，现为 20 项，课程 CI 的 framework job 每次运行先执行。
+
+## 统一报告的生成
+
+`FinalReport.pdf` 由 `FinalReport.md` 经 `scripts/build_report.py` 排版。ReportLab 不是项目依赖，用隔离环境生成：`uv run --no-project --python 3.12 --with "reportlab==4.4.9" python -X utf8 scripts/build_report.py`，需要 Windows 微软雅黑字体。
 
 ## 托管 CI 验收记录
 
